@@ -1,7 +1,124 @@
 {
-  "lastUpdated": "2026-11-28T00:17:13.267Z",
+  "lastUpdated": "2026-11-29T00:10:06.624Z",
   "totalCount": 50,
   "items": [
+    {
+      "number": 60045,
+      "title": "Use key-value order and group in the remaining API docs and guides {#pr-60045}",
+      "url": "https://github.com/rails/rails/pull/60045",
+      "mergedAt": "2026-11-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、Active Record の API ドキュメントおよびガイド内で、`order` や `group` に “ついでに” 渡していた生SQL文字列の例を、原則としてキー・バリュー形式（ハッシュ形式）に置き換えたものです。例示しているSQLも、テーブル名付き（table-qualified）な出力に合うように更新されています。"
+    },
+    {
+      "number": 60024,
+      "title": "Reuse the connection for cached association statements {#pr-60024}",
+      "url": "https://github.com/rails/rails/pull/60024",
+      "mergedAt": "2026-11-28T00:00:00.000Z",
+      "author": "thomasklemm",
+      "authorUrl": "https://github.com/thomasklemm",
+      "summary": "1. 概要 (1-2文で)  \n関連ロード時のステートメントキャッシュの扱いを見直し、同一の `with_connection` ブロック内でキャッシュ取得とクエリ実行を行うことで、不要なコネクションプール参照・チェックアウトを削減するパフォーマンス改善です。SQLの内容や返るレコードは一切変えずに、`belongs_to` / `has_one` / `has_many` の読み込みを数％ほど高速化します。"
+    },
+    {
+      "number": 60032,
+      "title": "Don't convert `last_modified` to UTC in place in `http_cache_forever` {#pr-60032}",
+      "url": "https://github.com/rails/rails/pull/60032",
+      "mergedAt": "2026-11-28T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \n`http_cache_forever` に `last_modified:` オプションで渡した `Time` オブジェクトを、その場で UTC に変換しないようにする修正です。これにより、呼び出し元の `Time`（特に凍結された `Time`）が書き換えられて `FrozenError` になる問題を防ぎ、`fresh_when` / `stale?` と挙動を揃えています。"
+    },
+    {
+      "number": 60031,
+      "title": "Find exclusion constraints by name alone when removing them {#pr-60031}",
+      "url": "https://github.com/rails/rails/pull/60031",
+      "mergedAt": "2026-11-28T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \nPostgreSQL の排他制約（exclusion constraint）を削除する際、`where:` 句まで含めて条件一致を要求していたためロールバックできなくなるバグを、「名前だけで削除対象を特定する」ように直した PR です。Rails 8.2 系で発生していた問題で、8.1 でできていた「追加と同じオプションで削除」が再び機能するようになります。"
+    },
+    {
+      "number": 60042,
+      "title": "Use a class name in the `wrapper_exceptions` example in the configuring guide [ci skip] {#pr-60042}",
+      "url": "https://github.com/rails/rails/pull/60042",
+      "mergedAt": "2026-11-28T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \n`config.action_dispatch.wrapper_exceptions` の設定例が実際の挙動と食い違っていたため、ガイド中のサンプルを「例外クラスそのもの」から「クラス名文字列」に修正するドキュメント修正のPRです。これにより、`ExceptionWrapper` が想定どおりラップ元の例外を返す設定例になります。"
+    },
+    {
+      "number": 60033,
+      "title": "Don't remove `:prompt` from the options given to `select_tag` {#pr-60033}",
+      "url": "https://github.com/rails/rails/pull/60033",
+      "mergedAt": "2026-11-28T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \n`select_tag` に渡した options ハッシュから `:prompt` キーを削除しないようにするバグ修正です。これにより、同じハッシュを再利用した際に `FrozenError` が発生したり、2回目以降の `select_tag` で `prompt` が消える問題が解消されます。"
+    },
+    {
+      "number": 60034,
+      "title": "Don't modify the headers given to `follow_redirect!` {#pr-60034}",
+      "url": "https://github.com/rails/rails/pull/60034",
+      "mergedAt": "2026-11-28T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \n`follow_redirect!` に渡した `headers` ハッシュを書き換えないようにした修正です。これにより、凍結されたハッシュや再利用しているヘッダーハッシュでも安全に `follow_redirect!` が使えるようになりつつ、リダイレクト先リクエストには引き続き `Referer` が付与されます。"
+    },
+    {
+      "number": 60035,
+      "title": "Fix bind variables with `Arel.sql` in `sanitize_sql_array` and `find_by_sql` {#pr-60035}",
+      "url": "https://github.com/rails/rails/pull/60035",
+      "mergedAt": "2026-11-28T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \n`where` では既に対応済みだった「`Arel.sql` + プレースホルダ付き配列引数」が、`sanitize_sql_array` / `sanitize_sql` / `find_by_sql` / `count_by_sql` / `async_count_by_sql` でも正しく動くように修正された PR です。これにより、これらのメソッドで `Arel.sql(\"... ? ...\")` を使ったときに「bind variables の数が不正」という例外が出なくなります。"
+    },
+    {
+      "number": 60038,
+      "title": "Fix `bin/rails credentials:keys` showing a backtrace for an invalid key length {#pr-60038}",
+      "url": "https://github.com/rails/rails/pull/60038",
+      "mergedAt": "2026-11-28T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \n`bin/rails credentials:keys` 実行時にマスターキーの長さが不正な場合、これまでフルスタックトレースが表示されていた挙動を修正し、他の credentials コマンドと同様に「1行のエラーメッセージ＋ステータス1で終了」するように統一した PR です。主に UX と一貫性の改善であり、暗号化ロジック自体の仕様変更はありません。"
+    },
+    {
+      "number": 60039,
+      "title": "Fix `remove_column` ignoring `algorithm:` and `lock:` on MySQL {#pr-60039}",
+      "url": "https://github.com/rails/rails/pull/60039",
+      "mergedAt": "2026-11-28T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \nMySQL アダプタで `remove_column` を実行した際に、指定した `algorithm:` と `lock:` オプションが無視されていたバグを修正し、他のカラム操作メソッド (`add_column` など) と同様に SQL に反映・バリデーションされるようにした PR です。これにより、MySQL でのオンライン DDL の制御が `remove_column` でも正しく行えるようになります。"
+    },
+    {
+      "number": 60040,
+      "title": "Fix the nested layout example in the Action View Overview guide [ci skip] {#pr-60040}",
+      "url": "https://github.com/rails/rails/pull/60040",
+      "mergedAt": "2026-11-28T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \nRailsガイド「Action View Overview」に載っているネストされたレイアウトのサンプルコードが、実際には `<main>` 要素を空でレンダリングしてしまう誤りを修正したPRです。`yield :content` とすべき場所が `yield :main` となっておらず、`content_for` の使い方の例として矛盾していた点を正しています。"
+    },
+    {
+      "number": 60041,
+      "title": "Remove `Rack::Sendfile` from the default middleware stacks in the guides [ci skip] {#pr-60041}",
+      "url": "https://github.com/rails/rails/pull/60041",
+      "mergedAt": "2026-11-28T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \nRailsの各種ガイドが「デフォルトのミドルウェアスタック」に `Rack::Sendfile` を含めて記載していたのを、現状の挙動に合わせて削除したドキュメント修正です。`Rack::Sendfile` 自体は `config.action_dispatch.x_sendfile_header` を設定した場合には引き続き利用可能です。"
+    },
+    {
+      "number": 60037,
+      "title": "Fix the return type annotation of SchemaContext#build_default_attributes {#pr-60037}",
+      "url": "https://github.com/rails/rails/pull/60037",
+      "mergedAt": "2026-11-28T00:00:00.000Z",
+      "author": "amatsuda",
+      "authorUrl": "https://github.com/amatsuda",
+      "summary": "1. 概要 (1-2文で)  \n`ActiveRecord::ModelSchema::SchemaContext#build_default_attributes` の RBS 型注釈が、実際の戻り値と食い違っていた問題を修正し、`ActiveModel::AttributeSet` と `ActiveModel::ReadOnlyAttributeSet` のユニオン型として正しく記述し直した PR です。挙動は一切変えず、型チェックや将来の型ベース最適化に影響するメタ情報のみを修正しています。"
+    },
     {
       "number": 60036,
       "title": "Fix the status code for `:unprocessable_content` in the Layouts and Rendering guide [ci skip] {#pr-60036}",
@@ -334,123 +451,6 @@
       "author": "wintan1418",
       "authorUrl": "https://github.com/wintan1418",
       "summary": "1. 概要 (1-2文で)  \nActiveModel::AttributeMethods のドキュメント中にある `attribute_method_affix` のコード例が実際の動作と食い違っていたため、それを修正するドキュメント専用のPRです。`Person` インスタンスに対して `name` を事前にセットする1行を追加し、説明どおりの出力になるようにしています。"
-    },
-    {
-      "number": 59884,
-      "title": "Don't drop the STI type condition when joining {#pr-59884}",
-      "url": "https://github.com/rails/rails/pull/59884",
-      "mergedAt": "2026-11-27T00:00:00.000Z",
-      "author": "smyk-git",
-      "authorUrl": "https://github.com/smyk-git",
-      "summary": "1. 概要 (1-2文で)  \nRails 7（mainブランチ）で導入された回帰により、STI（単一テーブル継承）のサブクラス関連を `joins` / `eager_load` した際に、本来かかるべき `type` 条件が消えてしまう問題を修正するPRです。`Reflection#join_scope` 内で、関連スコープとのマージ時に失われた STI の `type` 条件を再適用するように変更しています。"
-    },
-    {
-      "number": 59936,
-      "title": "Fix the in-place modification example in `ActiveModel::Dirty` docs [ci skip] {#pr-59936}",
-      "url": "https://github.com/rails/rails/pull/59936",
-      "mergedAt": "2026-11-26T00:00:00.000Z",
-      "author": "55728",
-      "authorUrl": "https://github.com/55728",
-      "summary": "1. 概要 (1-2文で)  \nActiveModel::Dirty のクラスドキュメント内にある「破壊的変更（in-place modification）」の例が、実際の戻り値と食い違っていた問題を修正した PR です。コード本体の挙動は変えず、ドキュメント中のサンプル実行の流れを整えるだけの変更です。\n\n2. 変更内容の詳細  \n\n### 問題の背景\n\nActiveModel::Dirty のクラスドキュメントでは、1つの `person` オブジェクトを通して変更検知の挙動を説明する「通しのウォークスルー」があります。\n\nその直前のセクションで、`person.name` はすでに以下のように「Bill → Bob」への変更が保留状態になっています:\n\n```ruby\nperson.name = 'Bob'\nperson.changed # => [\"name\"]\nperson.changes # => {\"name\" => [\"Bill\", \"Bob\"]}\n```\n\nこの状態のまま、続けて「in-place modification」の例が示されています:\n\n```ruby\nperson.name_will_change!\nperson.name_change # => [\"Bill\", \"Bob\"]  (実際の戻り値 / ドキュメントでは [\"Bill\", \"Bill\"] と書かれていた)\nperson.name << 'y'\nperson.name_change # => [\"Bill\", \"Boby\"] (実際の戻り値 / ドキュメントでは [\"Bill\", \"Billy\"] と書かれていた)\n```\n\nつまり、**ドキュメントに書かれている `# =>` の期待値と、実際にそのままコードを実行した結果が一致していない**状態でした。\n\n### 具体的な修正内容\n\nこの PR では、上記「in-place modification」の例の冒頭に `person.rollback!` を1行追加しています:\n\n```ruby\nperson.rollback!\n\nperson.name_will_change!\nperson.name_change # => [\"Bill\", \"Bill\"]\nperson.name << 'y'\nperson.name_change # => [\"Bill\", \"Billy\"]\n```\n\nこうすることで:\n\n- `rollback!` により `person` の属性が「変更前の状態」に戻る  \n  - `name` は \"Bill\" にリセットされる\n- その状態から `name_will_change!` を呼ぶと  \n  - `name_change` は `[\"Bill\", \"Bill\"]` を返す\n- さらに `person.name << 'y'` と破壊的変更をすると  \n  - `name_change` は `[\"Bill\", \"Billy\"]` を返す\n\nという形で、**ドキュメント上に記載されていた期待値 (`[\"Bill\", \"Bill\"]`, `[\"Bill\", \"Billy\"]`) と、実際の挙動が一致する**ようになります。\n\nなお、以前のコミット (`2c8a4a53a8` より前) では、この2つの例の間に「属性をリセットする」ステップがあり、そこで `name` を \"Bill\" に戻していたため、当時はサンプル全体として整合していました。そのステップの削除により不整合が発生していた、という経緯です。\n\n3. 影響範囲・注意点  \n\n- 影響範囲は **ドキュメント (ActiveModel::Dirty のクラスコメント)** のみで、ライブラリコードの挙動・API 仕様には一切変更がありません。\n- main ブランチのクラスドキュメントに記載されている 23 個の `# =>` のうち、2つが実際の戻り値と食い違っていたのを、この変更によりすべて一致させています。\n- 実際にドキュメントのサンプルコードを上から順にコピペして実行するユーザにとって、**説明どおりの結果が得られる**ようになるため、学習・デバッグ時の混乱が減ります。\n- 既存アプリの挙動が変わることはないため、バージョンアップ時の互換性の懸念は不要です。\n\n4. 参考情報 (あれば)  \n\n- PR: https://github.com/rails/rails/pull/59936  \n- 該当ファイル: `activemodel/lib/active_model/dirty.rb`  \n- 関連メソッド:\n  - `name_will_change!`: 属性に「変更がある」ことを明示的にマークする\n  - `name_change`: `[変更前, 変更後]` を返す Dirty の標準的なインターフェイス\n  - `rollback!`: モデル全体の変更を取り消し、変更前の状態に戻す"
-    },
-    {
-      "number": 59913,
-      "title": "Fix the nested attributes `expect` example in Strong Parameters docs {#pr-59913}",
-      "url": "https://github.com/rails/rails/pull/59913",
-      "mergedAt": "2026-11-26T00:00:00.000Z",
-      "author": "55728",
-      "authorUrl": "https://github.com/55728",
-      "summary": "1. 概要 (1-2文で)  \n`ActionController::StrongParameters` のドキュメント中にある `accepts_nested_attributes_for` の例が誤っており、ネストされた `has_many` のレコードがすべてフィルタされてしまう問題を修正した PRです。正しい `expect` の書き方（配列の二重ブラケット）に修正し、その挙動を保証するテストが追加されています。"
-    },
-    {
-      "number": 59911,
-      "title": "Treat a missing namespaced class as a MessagePack cache miss too {#pr-59911}",
-      "url": "https://github.com/rails/rails/pull/59911",
-      "mergedAt": "2026-11-26T00:00:00.000Z",
-      "author": "55728",
-      "authorUrl": "https://github.com/55728",
-      "summary": "1. 概要 (1-2文で)  \nMessagePack シリアライザがキャッシュ復元時に参照するクラスが「ネームスペース付き」で存在しない場合でも、`NameError` をそのまま投げずに「キャッシュミス」として扱うようにした修正です。これにより、ロールリングデプロイ時のモデルリネーム・削除に伴う `NameError` が避けられ、トップレベルクラスと同じ挙動になります。"
-    },
-    {
-      "number": 59908,
-      "title": "Fix `Response` raising when the Content-Type header is not a String {#pr-59908}",
-      "url": "https://github.com/rails/rails/pull/59908",
-      "mergedAt": "2026-11-26T00:00:00.000Z",
-      "author": "55728",
-      "authorUrl": "https://github.com/55728",
-      "summary": "1. 概要 (1-2文で)  \n`ActionDispatch::Response` の `Content-Type` ヘッダーに `Mime::Type` など「文字列以外」の値をセットした場合に `NoMethodError` が発生してしまう不具合を修正し、Rails 8.1.4.1 と同様に問題なく扱えるようにした PR です。メモ化導入(#59096, #58966)によるリグレッションを解消し、挙動を 8.1 系と互換に戻しています。"
-    },
-    {
-      "number": 59903,
-      "title": "Fix `ConnectionPoolFiberTest` leaking a connection from pool maintenance {#pr-59903}",
-      "url": "https://github.com/rails/rails/pull/59903",
-      "mergedAt": "2026-11-26T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \n`ConnectionPoolFiberTest` が `ActiveSupport::IsolatedExecutionState.isolation_level` を変更する際に、非同期スレッド上で進行中のコネクションプールのメンテナンス処理と競合してコネクションがリークしていた問題を修正した PR です。テスト中にプールメンテナンスが完了するのを待ってから isolation level を切り替えるようにし、CI タイムアウトの原因となっていたリークと例外を防いでいます。"
-    },
-    {
-      "number": 59617,
-      "title": "Keep the UTC offset in Time#change for times with a zone object {#pr-59617}",
-      "url": "https://github.com/rails/rails/pull/59617",
-      "mergedAt": "2026-11-26T00:00:00.000Z",
-      "author": "thomasklemm",
-      "authorUrl": "https://github.com/thomasklemm",
-      "summary": "1. 概要 (1-2文で)  \n`Time#change` がサマータイム終了時の「同じローカル時刻が2回現れる」ケース（後ろ戻し）で、元の UTC オフセットをできる限り保持するように修正されました。これにより、`TZInfo::Timezone` や `ActiveSupport::TimeZone` を持つ `Time` で、曖昧時刻の処理がより直感的かつ一貫したものになります。"
-    },
-    {
-      "number": 59668,
-      "title": "Let a temporary SQLite table or view hide a permanent one in the schema readers {#pr-59668}",
-      "url": "https://github.com/rails/rails/pull/59668",
-      "mergedAt": "2026-11-26T00:00:00.000Z",
-      "author": "thomasklemm",
-      "authorUrl": "https://github.com/thomasklemm",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、SQLite で同名の「一時テーブル／ビュー」と「永続テーブル／ビュー」が共存する場合に、Rails のスキーマリーダーが SQLite 本体と同じ解決規則（temporary を優先）で情報を取得するように修正したものです。これにより、カラム・インデックス・主キー定義や CHECK / COLLATE などの情報が重複・誤解釈されてしまうバグが解消されます。"
-    },
-    {
-      "number": 59810,
-      "title": "Skip merging a blank relation into a relation without conditions {#pr-59810}",
-      "url": "https://github.com/rails/rails/pull/59810",
-      "mergedAt": "2026-11-26T00:00:00.000Z",
-      "author": "thomasklemm",
-      "authorUrl": "https://github.com/thomasklemm",
-      "summary": "1. 概要 (1-2文で)  \n`ActiveRecord::Relation::Merger` が「中身が空のリレーション」を「条件のないリレーション」にマージしようとした場合、処理をスキップして無駄なオブジェクト生成と処理を減らす最適化が入りました。これにより `post.comments.where(...)` のような関連スコープ構築が高速化・省メモリ化されます。"
-    },
-    {
-      "number": 59851,
-      "title": "Don't compare owner conditions when joining an association without a scope {#pr-59851}",
-      "url": "https://github.com/rails/rails/pull/59851",
-      "mergedAt": "2026-11-26T00:00:00.000Z",
-      "author": "thomasklemm",
-      "authorUrl": "https://github.com/thomasklemm",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 で導入された `join_scope` の「オーナー側条件検出ロジック」が、スコープなしの関連に対しても無駄な比較を行い、`ActiveModel::RangeError` を引き起こしていた問題を修正する PR です。関連側に out-of-range なデフォルトスコープ条件があっても、単純な `joins` では例外を出さず「マッチなし」として扱われるようになります。"
-    },
-    {
-      "number": 59976,
-      "title": "Keep adapter-specific index readers on every `IndexDefinition` {#pr-59976}",
-      "url": "https://github.com/rails/rails/pull/59976",
-      "mergedAt": "2026-11-26T00:00:00.000Z",
-      "author": "thomasklemm",
-      "authorUrl": "https://github.com/thomasklemm",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、抽象クラス `ActiveRecord::ConnectionAdapters::IndexDefinition` に、アダプタ固有クラスへ移動していた index 関連のリーダーメソッド（`lengths`, `opclasses`, `type`, `include`, `nulls_not_distinct`）を再度定義し直し、全アダプタで共通して呼び出せるようにする修正です。これにより、Rails 8.1 では動いていた既存ツール／アプリのマイグレーションヘルパが、main ブランチで `NoMethodError` になる退行を解消します。"
-    },
-    {
-      "number": 59832,
-      "title": "Return no messages for an attribute when a model has no errors {#pr-59832}",
-      "url": "https://github.com/rails/rails/pull/59832",
-      "mergedAt": "2026-11-26T00:00:00.000Z",
-      "author": "thomasklemm",
-      "authorUrl": "https://github.com/thomasklemm",
-      "summary": "1. 概要 (1-2文で)  \nモデルにエラーが一切ない場合に `errors[attribute]` を呼び出したとき、内部で無駄な配列・ハッシュ生成を行わず、即座に空配列を返すようにしたパフォーマンス改善のPRです。フォームビルダーやビューで頻繁に呼ばれるエラーメッセージ参照が大幅に高速化・省メモリ化されます。"
-    },
-    {
-      "number": 59986,
-      "title": "Note in the upgrade guide that Action Mailer no longer loads Active Job {#pr-59986}",
-      "url": "https://github.com/rails/rails/pull/59986",
-      "mergedAt": "2026-11-26T00:00:00.000Z",
-      "author": "thomasklemm",
-      "authorUrl": "https://github.com/thomasklemm",
-      "summary": "1. 概要 (1–2文で)  \nRails 8.2 では、Action Mailer が自動的に Active Job をロードしなくなったため、`action_mailer/railtie` だけを読み込んでいるアプリで `config.active_job` を設定するとブート時にエラーになる場合があります。今回の PR は、この仕様変更をアップグレードガイド（8.1 → 8.2）に明記し、必要なら Active Job railtie を明示的に require するよう案内するものです。"
     }
   ]
 }
