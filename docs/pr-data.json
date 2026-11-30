@@ -1,7 +1,25 @@
 {
-  "lastUpdated": "2026-11-29T00:10:06.624Z",
+  "lastUpdated": "2026-11-30T00:08:15.228Z",
   "totalCount": 50,
   "items": [
+    {
+      "number": 60053,
+      "title": "Fix the `open` example in the Active Storage guide [ci skip] {#pr-60053}",
+      "url": "https://github.com/rails/rails/pull/60053",
+      "mergedAt": "2026-11-29T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \nActive Storage ガイド内の「ファイルをディスクにダウンロードする」サンプルコードが誤って `has_many_attached` に対して `open` を呼んでいた問題を修正し、`open` が実際に使える `has_one_attached` の例 (`user.profile_photo`) に差し替えたドキュメント修正です。挙動そのものには変更はなく、ガイドのコード例だけが直されています。"
+    },
+    {
+      "number": 60048,
+      "title": "Fix flaky test_find_with_a_multiple_sets_of_composite_primary_key_wrapped_in_an_array_ordered {#pr-60048}",
+      "url": "https://github.com/rails/rails/pull/60048",
+      "mergedAt": "2026-11-29T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nPostgreSQL 上でときどき失敗していた `FinderTest#test_find_with_a_multiple_sets_of_composite_primary_key_wrapped_in_an_array_ordered` のフレークテストを安定させる修正です。複合主キーの find 結果の順序が不定になっていたテストに、決定的な order 条件を追加しています。"
+    },
     {
       "number": 60045,
       "title": "Use key-value order and group in the remaining API docs and guides {#pr-60045}",
@@ -433,24 +451,6 @@
       "author": "thomasklemm",
       "authorUrl": "https://github.com/thomasklemm",
       "summary": "1. 概要 (1-2文で)  \nAction Mailer を Active Job なしでも安全に使えるようにするため、`ActionMailer::TestHelper` から Active Job への必須依存を外し、Active Job に紐づくメールキュー系テストヘルパは Active Job 側 (`ActiveJob::ActionMailerTestHelper`) に分離されました。これにより、`activejob` gem を入れていないアプリでも Integration Test や Mailer Test の読み込みで `LoadError` が出なくなります。"
-    },
-    {
-      "number": 60008,
-      "title": "Bump the minimum supported SQLite version to 3.37.0 {#pr-60008}",
-      "url": "https://github.com/rails/rails/pull/60008",
-      "mergedAt": "2026-11-27T00:00:00.000Z",
-      "author": "thomasklemm",
-      "authorUrl": "https://github.com/thomasklemm",
-      "summary": "1. 概要 (1-2文で)  \nRails の SQLite アダプタが内部で利用している `pragma_table_list` が SQLite 3.37.0 以降でしか存在しないため、Rails がサポートする SQLite の最小バージョンを 3.37.0 に引き上げる PR です。これにより、古い SQLite (3.35〜3.36) を使っている環境では接続時に分かりやすいエラーで弾かれるようになります。"
-    },
-    {
-      "number": 59999,
-      "title": "Fix the `attribute_method_affix` example in Active Model docs [ci skip] {#pr-59999}",
-      "url": "https://github.com/rails/rails/pull/59999",
-      "mergedAt": "2026-11-27T00:00:00.000Z",
-      "author": "wintan1418",
-      "authorUrl": "https://github.com/wintan1418",
-      "summary": "1. 概要 (1-2文で)  \nActiveModel::AttributeMethods のドキュメント中にある `attribute_method_affix` のコード例が実際の動作と食い違っていたため、それを修正するドキュメント専用のPRです。`Person` インスタンスに対して `name` を事前にセットする1行を追加し、説明どおりの出力になるようにしています。"
     }
   ]
 }
