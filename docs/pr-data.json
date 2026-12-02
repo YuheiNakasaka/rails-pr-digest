@@ -1,7 +1,106 @@
 {
-  "lastUpdated": "2026-12-01T00:21:25.464Z",
+  "lastUpdated": "2026-12-02T00:10:41.329Z",
   "totalCount": 50,
   "items": [
+    {
+      "number": 60082,
+      "title": "Fix `interrupt_job_during_step` with non-primitive cursors {#pr-60082}",
+      "url": "https://github.com/rails/rails/pull/60082",
+      "mergedAt": "2026-12-01T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \n`ActiveJob::Continuable` 用のテストヘルパ `interrupt_job_during_step` が、Date/Time/Symbol/Hash/GlobalID など「非プリミティブな」カーソルを使った場合にジョブを中断できなくなっていた不具合を修正する PR です。これにより、ActiveJob がシリアライズ可能な任意のオブジェクトをステップカーソルに使っても、期待どおり中断・再開のテストが行えるようになります。"
+    },
+    {
+      "number": 60072,
+      "title": "Validate only the requested formats when expanding */* {#pr-60072}",
+      "url": "https://github.com/rails/rails/pull/60072",
+      "mergedAt": "2026-12-01T00:00:00.000Z",
+      "author": "thomasklemm",
+      "authorUrl": "https://github.com/thomasklemm",
+      "summary": "1. 概要 (1-2文で)  \n`Accept: */*` が送られてくるリクエストのときに、`ActionView::LookupContext#formats=` が毎回すべての登録 MIME タイプを検証していた処理を見直し、「呼び出し側が明示した format だけ」検証するようにしてパフォーマンスを改善する変更です。これにより `*/*` 展開時のオーバーヘッドが減り、1リクエストあたりの固定コストが小さくなります。"
+    },
+    {
+      "number": 60075,
+      "title": "Make `OrderedOptions#_get` public {#pr-60075}",
+      "url": "https://github.com/rails/rails/pull/60075",
+      "mergedAt": "2026-12-01T00:00:00.000Z",
+      "author": "thomasklemm",
+      "authorUrl": "https://github.com/thomasklemm",
+      "summary": "1. 概要 (1-2文で)  \n`ActiveSupport::OrderedOptions` の内部メソッド `_get` を `protected` から `public` に変更し、`InheritableOptions` などからの継承設定読み出しを高速化した PR です。これにより、コントローラ/ビュー設定の多段継承読み出しが若干効率化され、JIT 有無にかかわらずごく小さいながら性能改善が見込めます。"
+    },
+    {
+      "number": 60084,
+      "title": "Relax Action View's Prism version constraint {#pr-60084}",
+      "url": "https://github.com/rails/rails/pull/60084",
+      "mergedAt": "2026-12-01T00:00:00.000Z",
+      "author": "northeastprince",
+      "authorUrl": "https://github.com/northeastprince",
+      "summary": "1. 概要 (1-2文で)  \nAction View が依存している Prism のバージョン制約（`~> 1.0`）を撤廃し、Prism 2.x など新しいバージョンも利用できるようにした PR です。Railties 側で既に「バージョン指定なし」の依存関係になっていた状態と揃える変更です。"
+    },
+    {
+      "number": 60083,
+      "title": "Fix typo in security guide {#pr-60083}",
+      "url": "https://github.com/rails/rails/pull/60083",
+      "mergedAt": "2026-12-01T00:00:00.000Z",
+      "author": "aseroff",
+      "authorUrl": "https://github.com/aseroff",
+      "summary": "1. 概要 (1-2文で)  \nRailsガイド（security.md）の英語文中に含まれていた余分な \"the\" を削除する、誤字修正のみのPRです。機能や挙動には一切影響しないドキュメント上の微修正です。\n\n2. 変更内容の詳細  \n- 対象ファイル: `guides/source/security.md`  \n- 変更内容: 英文の中に二重に書かれていた \"the\" を1つ削除し、自然な英語表現に修正。\n\n例（イメージ・擬似的な例です）:\n\n```diff\n- This protects the the application from X.\n+ This protects the application from X.\n```\n\n実際の変更もこれと同様に、文章の意味は変えず、冗長な \"the\" を取り除いただけです。\n\n3. 影響範囲・注意点  \n- コード、設定、API仕様、挙動には一切変更はありません。  \n- 影響範囲は Rails ガイド（Security Guide）のテキスト表示のみです。  \n- 既存アプリケーション側での対応・修正は不要です。  \n- 翻訳版ガイド（日本語など）には、この英語表現の修正が後追いで反映される可能性はありますが、意味自体は変わっていないため注意する点は特にありません。\n\n4. 参考情報 (あれば)  \n- PR: https://github.com/rails/rails/pull/60083  \n- 対象ガイド: Rails Guides – Security (最新版のオンラインガイドにも順次反映されます)"
+    },
+    {
+      "number": 60081,
+      "title": "Fix the SQL string literals in the Querying guide examples [ci skip] {#pr-60081}",
+      "url": "https://github.com/rails/rails/pull/60081",
+      "mergedAt": "2026-12-01T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \nActive Record Queryingガイド内のSQLサンプルコードで、文字列リテラルを誤ってダブルクオートで書いていた箇所をシングルクオートに修正したPRです。これにより、SQLiteやPostgreSQLで実行時エラーになっていたガイドのサンプルが、実際の挙動に沿った正しい形になります。"
+    },
+    {
+      "number": 60080,
+      "title": "Fix the `schema_dump` example in the Multiple Databases guide [ci skip] {#pr-60080}",
+      "url": "https://github.com/rails/rails/pull/60080",
+      "mergedAt": "2026-12-01T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \nMultiple Databases ガイド内の `schema_dump` 設定例が誤っており、そのまま真似すると `bin/rails db:migrate` が失敗する問題を修正したドキュメント更新 PRです。`schema_dump` が期待するパス指定の挙動に合わせて、例示されるファイル名を正しい形に変更しています。"
+    },
+    {
+      "number": 60079,
+      "title": "Fix the `retry_on` example in the Active Job guide [ci skip] {#pr-60079}",
+      "url": "https://github.com/rails/rails/pull/60079",
+      "mergedAt": "2026-12-01T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \nActive Jobガイドの Solid Queue セクションに載っていた `retry_on` のサンプルコードが、現行Railsでは動かない記述になっていたため、実際にロード可能でAPIドキュメントと整合する内容に修正したPRです。例外クラスと `wait` オプションの値を、実在かつサポートされているものに置き換えています。"
+    },
+    {
+      "number": 60078,
+      "title": "Fix the cursor example in the Active Job guide [ci skip] {#pr-60078}",
+      "url": "https://github.com/rails/rails/pull/60078",
+      "mergedAt": "2026-12-01T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \nActive Job ガイド中の「カーソルを使う」サンプルコードが実行時に例外を起こしていたため、正しくカーソル位置を更新する記述に修正したドキュメントPRです。`step.advance!` を `step.advance! from: record.id` に変更し、ガイド本文の説明および API ドキュメントと整合させています。"
+    },
+    {
+      "number": 60077,
+      "title": "Render the alt text of Action Text remote image attachments {#pr-60077}",
+      "url": "https://github.com/rails/rails/pull/60077",
+      "mergedAt": "2026-12-01T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \nAction Text の「リモート画像」添付に対しても `alt` 属性が正しくレンダリングされるようにした PR です。これにより、Active Storage の Blob 添付とリモート画像添付で `alt` の扱いが揃い、アクセシビリティが改善されます。"
+    },
+    {
+      "number": 60076,
+      "title": "[ci skip][docs] Fix incorrect link style {#pr-60076}",
+      "url": "https://github.com/rails/rails/pull/60076",
+      "mergedAt": "2026-12-01T00:00:00.000Z",
+      "author": "hachi8833",
+      "authorUrl": "https://github.com/hachi8833",
+      "summary": "1. 概要 (1-2文で)  \nRailsガイド（Active Storage Overview）の中で、Markdownのリンク記法が誤っていた箇所を1行だけ修正したドキュメント専用PRです。コードや挙動には一切影響せず、ドキュメントの表示品質だけを改善しています。\n\n2. 変更内容の詳細(あればサンプルコードも含めて)  \n- 対象ファイル: `guides/source/active_storage_overview.md`  \n- 変更行数: 1行（+1 / -1）\n\n具体的な内容は、「Markdown のリンクスタイルが誤っていた箇所を、正しいリンク記法に修正」というものです。\n\n典型的には、例えば以下のような誤りを:\n\n```markdown\n[Active Storage Guide](guides/source/active_storage_overview.md\n```\n\nのようにカッコが閉じていなかったり、逆に HTML 形式と混ざっていたり:\n\n```markdown\n<a href=\"https://example.com[link]\">Example</a>\n```\n\nのような状態になっていたものを、正しい Markdown リンク形式に統一する修正です:\n\n```markdown\n[Active Storage Overview](https://example.com/active_storage_overview)\n```\n\n実際のURLやテキストはPR本文からは分かりませんが、趣旨としては「ドキュメント中の1つのリンク記法の乱れを正しただけ」の変更です。\n\nメタ情報として:\n\n- タイトル先頭の `[ci skip]` は、CIを実行せずにマージしてよい（コードに影響しない）ドキュメント変更であることを示します。\n- `[docs]` は、PR種別がドキュメント更新であることを明示するためのタグです。\n\n3. 影響範囲・注意点  \n- 影響範囲:\n  - Rails ガイドの Active Storage 概要ページの1箇所のリンク表示のみ。\n  - Rails本体のコード、Active Storageの機能、挙動、APIには一切影響しません。\n- 注意点:\n  - ドキュメント生成時（`guides` のビルド）に、該当部分のリンクが正しくレンダリングされるようになります。\n  - アプリケーション開発者側で対応・修正が必要な点はありません。\n  - バージョンアップ時の互換性にも関係しないため、changelog レベルで意識する必要はほぼありません。\n\n4. 参考情報 (あれば)  \n- このPRは「ガイドのMarkdown表記の統一・修正」という文脈の一部である可能性が高く、Railsガイドに対する軽微なドキュメント改善に属します。\n- `[ci skip]` を使う運用をしているプロジェクトでは、同様のドキュメント専用PRはテストジョブの節約目的でこのタグを付ける慣習があります。"
+    },
     {
       "number": 48711,
       "title": "Change form template to use button tag {#pr-48711}",
@@ -352,105 +451,6 @@
       "author": "kamipo",
       "authorUrl": "https://github.com/kamipo",
       "summary": "1. 概要 (1-2文で)  \nPostgreSQL のインデックス定義に含まれる `WITH (...)` 形式のストレージパラメータを、`PostgreSQL::IndexDefinition` オブジェクトとして正しく保持・出力するようにした修正です。#59819 で一度「読み取り時にパラメータを切り捨てていた」挙動を見直し、スキーマダンプなどでストレージパラメータが失われないようにしています。"
-    },
-    {
-      "number": 60053,
-      "title": "Fix the `open` example in the Active Storage guide [ci skip] {#pr-60053}",
-      "url": "https://github.com/rails/rails/pull/60053",
-      "mergedAt": "2026-11-29T00:00:00.000Z",
-      "author": "55728",
-      "authorUrl": "https://github.com/55728",
-      "summary": "1. 概要 (1-2文で)  \nActive Storage ガイド内の「ファイルをディスクにダウンロードする」サンプルコードが誤って `has_many_attached` に対して `open` を呼んでいた問題を修正し、`open` が実際に使える `has_one_attached` の例 (`user.profile_photo`) に差し替えたドキュメント修正です。挙動そのものには変更はなく、ガイドのコード例だけが直されています。"
-    },
-    {
-      "number": 60048,
-      "title": "Fix flaky test_find_with_a_multiple_sets_of_composite_primary_key_wrapped_in_an_array_ordered {#pr-60048}",
-      "url": "https://github.com/rails/rails/pull/60048",
-      "mergedAt": "2026-11-29T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \nPostgreSQL 上でときどき失敗していた `FinderTest#test_find_with_a_multiple_sets_of_composite_primary_key_wrapped_in_an_array_ordered` のフレークテストを安定させる修正です。複合主キーの find 結果の順序が不定になっていたテストに、決定的な order 条件を追加しています。"
-    },
-    {
-      "number": 60045,
-      "title": "Use key-value order and group in the remaining API docs and guides {#pr-60045}",
-      "url": "https://github.com/rails/rails/pull/60045",
-      "mergedAt": "2026-11-28T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、Active Record の API ドキュメントおよびガイド内で、`order` や `group` に “ついでに” 渡していた生SQL文字列の例を、原則としてキー・バリュー形式（ハッシュ形式）に置き換えたものです。例示しているSQLも、テーブル名付き（table-qualified）な出力に合うように更新されています。"
-    },
-    {
-      "number": 60024,
-      "title": "Reuse the connection for cached association statements {#pr-60024}",
-      "url": "https://github.com/rails/rails/pull/60024",
-      "mergedAt": "2026-11-28T00:00:00.000Z",
-      "author": "thomasklemm",
-      "authorUrl": "https://github.com/thomasklemm",
-      "summary": "1. 概要 (1-2文で)  \n関連ロード時のステートメントキャッシュの扱いを見直し、同一の `with_connection` ブロック内でキャッシュ取得とクエリ実行を行うことで、不要なコネクションプール参照・チェックアウトを削減するパフォーマンス改善です。SQLの内容や返るレコードは一切変えずに、`belongs_to` / `has_one` / `has_many` の読み込みを数％ほど高速化します。"
-    },
-    {
-      "number": 60032,
-      "title": "Don't convert `last_modified` to UTC in place in `http_cache_forever` {#pr-60032}",
-      "url": "https://github.com/rails/rails/pull/60032",
-      "mergedAt": "2026-11-28T00:00:00.000Z",
-      "author": "55728",
-      "authorUrl": "https://github.com/55728",
-      "summary": "1. 概要 (1-2文で)  \n`http_cache_forever` に `last_modified:` オプションで渡した `Time` オブジェクトを、その場で UTC に変換しないようにする修正です。これにより、呼び出し元の `Time`（特に凍結された `Time`）が書き換えられて `FrozenError` になる問題を防ぎ、`fresh_when` / `stale?` と挙動を揃えています。"
-    },
-    {
-      "number": 60031,
-      "title": "Find exclusion constraints by name alone when removing them {#pr-60031}",
-      "url": "https://github.com/rails/rails/pull/60031",
-      "mergedAt": "2026-11-28T00:00:00.000Z",
-      "author": "55728",
-      "authorUrl": "https://github.com/55728",
-      "summary": "1. 概要 (1-2文で)  \nPostgreSQL の排他制約（exclusion constraint）を削除する際、`where:` 句まで含めて条件一致を要求していたためロールバックできなくなるバグを、「名前だけで削除対象を特定する」ように直した PR です。Rails 8.2 系で発生していた問題で、8.1 でできていた「追加と同じオプションで削除」が再び機能するようになります。"
-    },
-    {
-      "number": 60042,
-      "title": "Use a class name in the `wrapper_exceptions` example in the configuring guide [ci skip] {#pr-60042}",
-      "url": "https://github.com/rails/rails/pull/60042",
-      "mergedAt": "2026-11-28T00:00:00.000Z",
-      "author": "55728",
-      "authorUrl": "https://github.com/55728",
-      "summary": "1. 概要 (1-2文で)  \n`config.action_dispatch.wrapper_exceptions` の設定例が実際の挙動と食い違っていたため、ガイド中のサンプルを「例外クラスそのもの」から「クラス名文字列」に修正するドキュメント修正のPRです。これにより、`ExceptionWrapper` が想定どおりラップ元の例外を返す設定例になります。"
-    },
-    {
-      "number": 60033,
-      "title": "Don't remove `:prompt` from the options given to `select_tag` {#pr-60033}",
-      "url": "https://github.com/rails/rails/pull/60033",
-      "mergedAt": "2026-11-28T00:00:00.000Z",
-      "author": "55728",
-      "authorUrl": "https://github.com/55728",
-      "summary": "1. 概要 (1-2文で)  \n`select_tag` に渡した options ハッシュから `:prompt` キーを削除しないようにするバグ修正です。これにより、同じハッシュを再利用した際に `FrozenError` が発生したり、2回目以降の `select_tag` で `prompt` が消える問題が解消されます。"
-    },
-    {
-      "number": 60034,
-      "title": "Don't modify the headers given to `follow_redirect!` {#pr-60034}",
-      "url": "https://github.com/rails/rails/pull/60034",
-      "mergedAt": "2026-11-28T00:00:00.000Z",
-      "author": "55728",
-      "authorUrl": "https://github.com/55728",
-      "summary": "1. 概要 (1-2文で)  \n`follow_redirect!` に渡した `headers` ハッシュを書き換えないようにした修正です。これにより、凍結されたハッシュや再利用しているヘッダーハッシュでも安全に `follow_redirect!` が使えるようになりつつ、リダイレクト先リクエストには引き続き `Referer` が付与されます。"
-    },
-    {
-      "number": 60035,
-      "title": "Fix bind variables with `Arel.sql` in `sanitize_sql_array` and `find_by_sql` {#pr-60035}",
-      "url": "https://github.com/rails/rails/pull/60035",
-      "mergedAt": "2026-11-28T00:00:00.000Z",
-      "author": "55728",
-      "authorUrl": "https://github.com/55728",
-      "summary": "1. 概要 (1-2文で)  \n`where` では既に対応済みだった「`Arel.sql` + プレースホルダ付き配列引数」が、`sanitize_sql_array` / `sanitize_sql` / `find_by_sql` / `count_by_sql` / `async_count_by_sql` でも正しく動くように修正された PR です。これにより、これらのメソッドで `Arel.sql(\"... ? ...\")` を使ったときに「bind variables の数が不正」という例外が出なくなります。"
-    },
-    {
-      "number": 60038,
-      "title": "Fix `bin/rails credentials:keys` showing a backtrace for an invalid key length {#pr-60038}",
-      "url": "https://github.com/rails/rails/pull/60038",
-      "mergedAt": "2026-11-28T00:00:00.000Z",
-      "author": "55728",
-      "authorUrl": "https://github.com/55728",
-      "summary": "1. 概要 (1-2文で)  \n`bin/rails credentials:keys` 実行時にマスターキーの長さが不正な場合、これまでフルスタックトレースが表示されていた挙動を修正し、他の credentials コマンドと同様に「1行のエラーメッセージ＋ステータス1で終了」するように統一した PR です。主に UX と一貫性の改善であり、暗号化ロジック自体の仕様変更はありません。"
     }
   ]
 }
