@@ -1,7 +1,88 @@
 {
-  "lastUpdated": "2026-12-02T00:10:41.329Z",
+  "lastUpdated": "2026-12-03T00:15:00.582Z",
   "totalCount": 50,
   "items": [
+    {
+      "number": 60109,
+      "title": "Bound the Ractor proxy adapter's quoted name caches {#pr-60109}",
+      "url": "https://github.com/rails/rails/pull/60109",
+      "mergedAt": "2026-12-02T00:00:00.000Z",
+      "author": "flavorjones",
+      "authorUrl": "https://github.com/flavorjones",
+      "summary": "1. 概要 (1-2文で)  \nRactor 用の ActiveRecord プロキシアダプタが内部で保持しているカラム名・テーブル名のクォート結果キャッシュに上限がなく、ユーザー入力などによって無制限に増えうる問題を、サイズ制限付きのキャッシュに切り替えることで抑制した PR です。最大 1000 件まで、かつ 1 件あたり 1024 バイトを超えるクォート結果はキャッシュしないように変更されています。"
+    },
+    {
+      "number": 60107,
+      "title": "Bound quoted name cache keys by byte size {#pr-60107}",
+      "url": "https://github.com/rails/rails/pull/60107",
+      "mergedAt": "2026-12-02T00:00:00.000Z",
+      "author": "flavorjones",
+      "authorUrl": "https://github.com/flavorjones",
+      "summary": "1. 概要 (1–2文で)\n- `ActiveRecord::ConnectionAdapters#cache_quoted_name` のキャッシュキー（元の名前）と値（クォート済み名前）の両方にバイトサイズ上限を適用し、極端に長い識別子文字列がキャッシュに溜まり続けないようにする修正です。  \n- 特に PostgreSQL において、「クォート後は短いが元の名前は非常に長い」ケースでもキャッシュが暴走しないようにしています。"
+    },
+    {
+      "number": 60110,
+      "title": "Test that Action Text restores the located attachable {#pr-60110}",
+      "url": "https://github.com/rails/rails/pull/60110",
+      "mergedAt": "2026-12-02T00:00:00.000Z",
+      "author": "flavorjones",
+      "authorUrl": "https://github.com/flavorjones",
+      "summary": "1. 概要 (1-2文で)  \nAction Text の `with_located_attachable` と `render_attachments` 周りの「現在ロケートされている attachable（添付対象オブジェクト）」の扱いが正しく動作していることを保証するためのテスト強化 PRです。実装コードは変えず、既知の挙動が後から壊れないようにするための回帰テストを追加しています。"
+    },
+    {
+      "number": 60108,
+      "title": "[8.1] Fix duplicate `after_commit` callback registration for `destroy_async` in class inheritance {#pr-60108}",
+      "url": "https://github.com/rails/rails/pull/60108",
+      "mergedAt": "2026-12-02T00:00:00.000Z",
+      "author": "fatkodima",
+      "authorUrl": "https://github.com/fatkodima",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系に対して、`destroy_async` を使った関連削除の `after_commit` コールバックが、クラス継承時に重複登録されてしまう不具合を修正するバックポートです。STI や継承を伴うモデル構造で `destroy_async` を使う際に、同じジョブが複数回実行されてしまう問題を防ぎます。"
+    },
+    {
+      "number": 56612,
+      "title": "Fix duplicate after_commit callback registration for destroy_async in class inheritance {#pr-56612}",
+      "url": "https://github.com/rails/rails/pull/56612",
+      "mergedAt": "2026-12-02T00:00:00.000Z",
+      "author": "yujiteshima",
+      "authorUrl": "https://github.com/yujiteshima",
+      "summary": "1. 概要 (1-2文で)  \n親クラスと子クラスの両方で `dependent: :destroy_async` を宣言していると、同じレコード削除に対して `DestroyAssociationAsyncJob` が複数回 enqueue されてしまうバグを修正した PR です。`after_commit` コールバックの二重登録を防ぐため、コールバックの存在チェックを「モジュール単体」から「継承チェーン全体」に変更しています。"
+    },
+    {
+      "number": 60090,
+      "title": "Call `from_node` for Action Text attachables located in bulk {#pr-60090}",
+      "url": "https://github.com/rails/rails/pull/60090",
+      "mergedAt": "2026-12-02T00:00:00.000Z",
+      "author": "flavorjones",
+      "authorUrl": "https://github.com/flavorjones",
+      "summary": "1. 概要 (1-2文で)  \nAction Text がリッチテキスト内の添付オブジェクト（attachable）を「まとめて一括クエリで取得する」最適化は維持しつつ、各ノードごとに `ActionText::Attachable.from_node` / `ActionText::Attachment.from_node` が必ず呼ばれるように挙動を元に戻した PR です。これにより、アプリ側でこれらのメソッドをオーバーライドしてアクセス制御や `MissingAttachable` などを返すカスタマイズが、バルクロード環境でも期待通り動作するようになります。"
+    },
+    {
+      "number": 60103,
+      "title": "Fix line filtering of tests with a method call on their first line {#pr-60103}",
+      "url": "https://github.com/rails/rails/pull/60103",
+      "mergedAt": "2026-12-02T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \n`bin/rails test FILE:LINE` で、テスト定義の1行目にメソッド呼び出しを含むテスト（補間付きの test 名など）がある場合に、そのテスト本体の行を指定しても1件も実行されなくなっていた不具合を修正する PR です。これにより、そのようなテストでも従来どおりテスト内部の任意の行番号から正しく絞り込み実行できるようになります。"
+    },
+    {
+      "number": 60102,
+      "title": "Fix reverting `t.change_default` with `:from` and `:to` {#pr-60102}",
+      "url": "https://github.com/rails/rails/pull/60102",
+      "mergedAt": "2026-12-02T00:00:00.000Z",
+      "author": "55728",
+      "authorUrl": "https://github.com/55728",
+      "summary": "1. 概要 (1-2文で)  \n`change_table` ブロック内での `t.change_default` や、`change_column_default` / `change_column_comment` / `change_table_comment` に `from` / `to` を Hash で渡した場合でも、マイグレーションが正しく `revert` できるようにするバグ修正です。Rails 8.1 ではできていた「from/to ありのデフォルト値変更のロールバック」が、main ブランチで壊れていたのを元に戻しています。"
+    },
+    {
+      "number": 60096,
+      "title": "Fix first(n) on ordered disable_joins association scopes {#pr-60096}",
+      "url": "https://github.com/rails/rails/pull/60096",
+      "mergedAt": "2026-12-02T00:00:00.000Z",
+      "author": "yorzi",
+      "authorUrl": "https://github.com/yorzi",
+      "summary": "1. 概要 (1-2文で)  \n`disable_joins: true` を使った has_many :through / has_one :through の関連に対して、並び順付きスコープに `first(n)` を呼ぶと `NoMethodError` が発生するバグを修正した PR です。中間テーブル側で指定した `order` が Ruby 上で適用されるケースでも、`first(n)` が正しく動くようになりました。"
+    },
     {
       "number": 60082,
       "title": "Fix `interrupt_job_during_step` with non-primitive cursors {#pr-60082}",
@@ -370,87 +451,6 @@
       "author": "55728",
       "authorUrl": "https://github.com/55728",
       "summary": "1. 概要 (1-2文で)  \n`edit_polymorphic_path` / `new_polymorphic_path` およびその `_url` 版が、オプション引数なしで呼ばれた場合でも必ず `polymorphic_path` / `polymorphic_url` を経由するように戻した PR です。これにより、アプリやライブラリで行っている `polymorphic_path` / `polymorphic_url` のオーバーライドが、全てのケースで正しく効くようになります。"
-    },
-    {
-      "number": 60052,
-      "title": "Don't leave an empty line before the closing `end` in generated tasks {#pr-60052}",
-      "url": "https://github.com/rails/rails/pull/60052",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "55728",
-      "authorUrl": "https://github.com/55728",
-      "summary": "1. 概要 (1-2文で)  \nRails のタスクジェネレータが生成する Rake タスクファイルから、「namespace ブロックの末尾直前に入ってしまう余計な空行」を取り除く修正です。これにより、新規アプリのデフォルト RuboCop 設定（rubocop-rails-omakase）で生成直後のタスクファイルが違反とならなくなります。"
-    },
-    {
-      "number": 60054,
-      "title": "Fix the `mailer` helper example in the Action Mailer guide [ci skip] {#pr-60054}",
-      "url": "https://github.com/rails/rails/pull/60054",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "55728",
-      "authorUrl": "https://github.com/55728",
-      "summary": "1. 概要 (1-2文で)  \nAction Mailer ガイド内の `mailer` ビューヘルパー使用例が誤っており、実行時に例外が発生する問題を、正しいメソッド呼び出し（`mailer.mailer_name`）を使うように修正したドキュメント更新のPRです。  \n実装コードではなくガイドのみの変更で、動作仕様に合わせてサンプルを直しています。"
-    },
-    {
-      "number": 60061,
-      "title": "Fix scaffold `--model-name` for a non-namespaced controller {#pr-60061}",
-      "url": "https://github.com/rails/rails/pull/60061",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \nRails の scaffold_controller ジェネレータで `--model-name` オプションを使った際、コントローラに名前空間がない場合に壊れたルーティングヘルパやリソース名が生成されるバグを修正する PR です。空の名前空間（`controller_class_path` が空）を正しくスキップし、`--model-name` なしの場合と同じコードが生成されるようになりました。"
-    },
-    {
-      "number": 60060,
-      "title": "Scrub the invalid parameter key before using it in the error {#pr-60060}",
-      "url": "https://github.com/rails/rails/pull/60060",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \nRails の `ParamBuilder#store_nested_param` が、UTF-8 でない不正なクエリ文字列／フォームのキーを扱う際に、そのキーをエラーメッセージに埋め込む前に「スクラブ（無効バイト除去）」するようになりました。これにより、エラーメッセージ自体が不正なエンコーディングになって二次的な `ArgumentError` を起こす問題が解消されます。"
-    },
-    {
-      "number": 60028,
-      "title": "Check the keys of JSON request parameters for valid encoding {#pr-60028}",
-      "url": "https://github.com/rails/rails/pull/60028",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "darronschall",
-      "authorUrl": "https://github.com/darronschall",
-      "summary": "1. 概要 (1-2文で)  \nRails の JSON リクエストパラメータにおいて、「値」だけでなく「キー」の文字エンコーディングも検証するようにし、不正な UTF-8 を含むキーが 500 エラーを起こさず `ActionController::BadRequest` として扱われるようにした修正です。これにより、パラメータフィルタ設定有無にかかわらず、不正なキーでアプリケーションが内部エラーになる問題が解消されます。"
-    },
-    {
-      "number": 59889,
-      "title": "Raise MissingAttributeError when validating a column that was not selected {#pr-59889}",
-      "url": "https://github.com/rails/rails/pull/59889",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "bruno-costanzo",
-      "authorUrl": "https://github.com/bruno-costanzo",
-      "summary": "1. 概要 (1-2文で)  \nActive Record のバリデーション時に「クエリで SELECT していないカラム」を参照した場合、再び `ActiveModel::MissingAttributeError` を投げるように戻した PR です。これにより、部分的なカラムだけを SELECT して `update` / `update!` した際に、サイレントに失敗する挙動が修正されます。"
-    },
-    {
-      "number": 60059,
-      "title": "Add the STI type condition after merging the scope when preloading {#pr-60059}",
-      "url": "https://github.com/rails/rails/pull/60059",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、関連のプリロード時（`Preloader`）における STI（Single Table Inheritance）の type 条件の付与順序を修正し、継承カラムに独自条件を持つスコープを使っても正しくプリロードできるようにしたものです。結果として、`ActiveRecord::SubclassNotFound` が不必要に発生していたケースが解消されます。"
-    },
-    {
-      "number": 60058,
-      "title": "Add the STI type conditions after merging the association scope {#pr-60058}",
-      "url": "https://github.com/rails/rails/pull/60058",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、RailsのSTI（Single Table Inheritance）における type 条件の付与タイミングを修正し、関連スコープとのマージ時にSTI条件が壊れたり上書きされたりしないようにするものです。特に has_many :through で複数クラスが絡む場合に、STIの type 条件が正しく AND 条件として残るように挙動を戻しつつ整理しています。"
-    },
-    {
-      "number": 60057,
-      "title": "Don't throw away PostgreSQL index storage parameters {#pr-60057}",
-      "url": "https://github.com/rails/rails/pull/60057",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \nPostgreSQL のインデックス定義に含まれる `WITH (...)` 形式のストレージパラメータを、`PostgreSQL::IndexDefinition` オブジェクトとして正しく保持・出力するようにした修正です。#59819 で一度「読み取り時にパラメータを切り捨てていた」挙動を見直し、スキーマダンプなどでストレージパラメータが失われないようにしています。"
     }
   ]
 }
