@@ -1,7 +1,142 @@
 {
-  "lastUpdated": "2026-12-04T00:14:59.020Z",
+  "lastUpdated": "2026-12-05T00:09:41.612Z",
   "totalCount": 50,
   "items": [
+    {
+      "number": 60150,
+      "title": "Delete comments inserted by FixturesTest insert_fixtures_set tests {#pr-60150}",
+      "url": "https://github.com/rails/rails/pull/60150",
+      "mergedAt": "2026-12-04T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nMySQL系アダプタでテスト順序によって `StrictLoadingTest` が不安定に失敗していた問題を、`FixturesTest` が挿入したコメントレコードを明示的に削除することで解消するPRです。トランザクションを使わないフィクスチャのテストがDBに「ゴミデータ」を残していたことが原因でした。"
+    },
+    {
+      "number": 60131,
+      "title": "Align the CHANGELOG rule in AGENTS.md with the contributing guide {#pr-60131}",
+      "url": "https://github.com/rails/rails/pull/60131",
+      "mergedAt": "2026-12-04T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nRails のエージェント向けドキュメント `AGENTS.md` に書かれている「CHANGELOG に追記すべき条件」を、既存の Contributing Guide（貢献ガイド）と同じ内容に揃えるためのドキュメント修正 PR です。コードや挙動の変更はなく、記述の不一致を解消するだけの内容です。"
+    },
+    {
+      "number": 60130,
+      "title": "Fix outdated instructions in the contributing guide [ci skip] {#pr-60130}",
+      "url": "https://github.com/rails/rails/pull/60130",
+      "mergedAt": "2026-12-04T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nRails のコントリビューションガイドに書かれていた「単一テストの実行方法」と「新しい framework default のドキュメント場所」が、現在の実装やファイル構成と食い違っていたため、それらを最新状況に合わせて修正した PR です。テストランナーのオプション表記と、設定ガイドの参照先を正しいものに更新しています。"
+    },
+    {
+      "number": 60146,
+      "title": "Don't send validators on Active Storage proxy errors {#pr-60146}",
+      "url": "https://github.com/rails/rails/pull/60146",
+      "mergedAt": "2026-12-04T00:00:00.000Z",
+      "author": "izaguirrejoe",
+      "authorUrl": "https://github.com/izaguirrejoe",
+      "summary": "1. 概要 (1-2文で)  \nActive Storage のプロキシコントローラで、まだファイルが存在しないタイミングで発生する 404/500 応答から `ETag` / `Last-Modified` を取り除く変更です。これにより、ブラウザや CDN が「失敗した 404 応答」を恒久的にキャッシュしてしまう問題が解消されます。"
+    },
+    {
+      "number": 60149,
+      "title": "[8.1] Fix `distinct.count` for models with a composite primary key {#pr-60149}",
+      "url": "https://github.com/rails/rails/pull/60149",
+      "mergedAt": "2026-12-04T00:00:00.000Z",
+      "author": "fatkodima",
+      "authorUrl": "https://github.com/fatkodima",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系に対して、「複合主キーを持つモデルで `distinct.count` が正しく動かない」不具合を修正したバックポートPRです。`ActiveRecord::Relation#count` の内部ロジックを調整し、複合主キー環境でも正しい DISTINCT COUNT が取得できるようになりました。"
+    },
+    {
+      "number": 60148,
+      "title": "Backport #60107 to 8-0-stable {#pr-60148}",
+      "url": "https://github.com/rails/rails/pull/60148",
+      "mergedAt": "2026-12-04T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.0 系ブランチに対して、「カラム名やテーブル名などの quoted name をキャッシュする処理」に上限を設ける修正 (#60107) をバックポートした PR です。入力名とクオート後の文字列の「バイトサイズ」に基づいてキャッシュ対象を制限し、PostgreSQL 向けに巨大入力用テストを追加しています。"
+    },
+    {
+      "number": 60147,
+      "title": "Backport #60107 to 8-1-stable {#pr-60147}",
+      "url": "https://github.com/rails/rails/pull/60147",
+      "mergedAt": "2026-12-04T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系ブランチに対して、識別子(テーブル名など)のクォート結果をキャッシュする処理に「サイズチェック」を追加し、PostgreSQL で「長すぎるテーブル名だが、クォート後は短くなる」ケースのテストを追加したバックポートです。巨大な名前を無制限にキャッシュしてしまう問題や、PostgreSQL の識別子長制限まわりの挙動をテストでカバーすることが目的です。"
+    },
+    {
+      "number": 57652,
+      "title": "Fix `distinct.count` for models with a composite primary key {#pr-57652}",
+      "url": "https://github.com/rails/rails/pull/57652",
+      "mergedAt": "2026-12-04T00:00:00.000Z",
+      "author": "augustocbx",
+      "authorUrl": "https://github.com/augustocbx",
+      "summary": "1. 概要 (1-2文で)  \n複合主キー(composite primary key, CPK)を持つモデルに対して `Model.distinct.count`（および `distinct.limit(n).count`）を実行すると `ActiveRecord::StatementInvalid` が発生していた不具合を修正する PR です。単一主キーのモデルの挙動は維持したまま、CPK モデルでは内部的にサブクエリ経由の `COUNT` を使うようにしてエラーを回避しています。"
+    },
+    {
+      "number": 57746,
+      "title": "Clarify DDL transactions in Active Record Migrations docs [ci skip] {#pr-57746}",
+      "url": "https://github.com/rails/rails/pull/57746",
+      "mergedAt": "2026-12-04T00:00:00.000Z",
+      "author": "davidjb",
+      "authorUrl": "https://github.com/davidjb",
+      "summary": "1. 概要 (1-2文で)  \nActive Record Migrations ガイドの「トランザクション」節で、DDL トランザクションに関する英文の文法・表現を修正し、「DB が何をサポートしている必要があるか」が誤解されないようにしたドキュメント修正 PR です。機能や挙動の変更は一切なく、説明文だけが明確化されています。"
+    },
+    {
+      "number": 60139,
+      "title": "Accept an empty double splat in tag.attributes {#pr-60139}",
+      "url": "https://github.com/rails/rails/pull/60139",
+      "mergedAt": "2026-12-04T00:00:00.000Z",
+      "author": "amalrik",
+      "authorUrl": "https://github.com/amalrik",
+      "summary": "1. 概要 (1-2文で)  \n`tag.attributes` に対して空のダブルスプラット（`**{}`）を渡した際に `ArgumentError` が発生していた不具合を修正し、他のタグヘルパー同様に空スプラットを受け付けて空文字列を返すようにした PR です。これにより、オプションをフォワードするヘルパー等で条件分岐なしに `**options` を渡しても安全に動作します。"
+    },
+    {
+      "number": 60145,
+      "title": "Backport #56612 to 8-0-stable {#pr-60145}",
+      "url": "https://github.com/rails/rails/pull/60145",
+      "mergedAt": "2026-12-04T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.0系に対して、`destroy_async` のコールバック登録条件の不備を修正するバックポートです。  \n継承関係（サブクラス）で `destroy_async` を使ったときに正しくコールバックが登録されるようにし、その挙動を担保する回帰テストが追加されています。"
+    },
+    {
+      "number": 59860,
+      "title": "Read by name for attributes whose slot moved after reset_column_information {#pr-59860}",
+      "url": "https://github.com/rails/rails/pull/59860",
+      "mergedAt": "2026-12-04T00:00:00.000Z",
+      "author": "MIbtehajNasar",
+      "authorUrl": "https://github.com/MIbtehajNasar",
+      "summary": "1. 概要 (1-2文で)  \nActive Record が属性リーダーを「スロット参照方式」に切り替えた (#59141) ことで、`reset_column_information` 実行後に既存レコードのレイアウトと新しく生成されたリーダーメソッドのスロットがずれて、誤った値を読むバグが発生していました。  \nこのPRは「スロットが変動した属性だけは名前で読む」ようにし、既存レコードでも常に正しいカラムを読むように修正しています。"
+    },
+    {
+      "number": 60099,
+      "title": "Generate scaffold partials where model rendering looks {#pr-60099}",
+      "url": "https://github.com/rails/rails/pull/60099",
+      "mergedAt": "2026-12-04T00:00:00.000Z",
+      "author": "yorzi",
+      "authorUrl": "https://github.com/yorzi",
+      "summary": "1. 概要 (1-2文で)  \nscaffold コントローラが別モデルを扱うケースで、自動生成される部分テンプレート（partial）の配置場所が不適切なために発生していた「missing partial」エラーを解消する変更です。モデルのポリモーフィックな描画規約に合わせて、scaffold 生成時の partial 出力先と削除時の扱いを見直しています。"
+    },
+    {
+      "number": 60098,
+      "title": "Align scaffold route helpers with the selected model {#pr-60098}",
+      "url": "https://github.com/rails/rails/pull/60098",
+      "mergedAt": "2026-12-04T00:00:00.000Z",
+      "author": "yorzi",
+      "authorUrl": "https://github.com/yorzi",
+      "summary": "1. 概要 (1-2文で)  \n`rails generate scaffold_controller Account --model-name=User` のように「コントローラ名とモデル名が異なる」ケースで、生成されるコードが `User` のルートヘルパーを期待するのに、実際には `account_*` しか定義されないという不整合を解消する PR です。  \nスキャフォルド系ジェネレータが作る resource 定義に「モデル名ベースのルートヘルパーのエイリアス」を自動で付けるようになり、生成されたコントローラテストや Location ヘッダ生成が素の状態で動作するようになります。"
+    },
+    {
+      "number": 56714,
+      "title": "Fix explicit nil ignored for nullable columns with default functions {#pr-56714}",
+      "url": "https://github.com/rails/rails/pull/56714",
+      "mergedAt": "2026-12-04T00:00:00.000Z",
+      "author": "maxromaniv",
+      "authorUrl": "https://github.com/maxromaniv",
+      "summary": "1. 概要 (1-2文で)  \nnullable かつ DB 側にデフォルト関数があるカラムに対して、`partial_inserts = false` なモデルで「明示的に `nil` を渡したのに DB のデフォルト値が入ってしまう」不具合を修正した PR です。明示的に `nil` を指定した場合は、INSERT 文にそのカラムを含めて `NULL` を保存するようになります。"
+    },
     {
       "number": 60118,
       "title": "Remove a stray comma from the markup in the Product Reviews guide [ci skip] {#pr-60118}",
@@ -316,141 +451,6 @@
       "author": "55728",
       "authorUrl": "https://github.com/55728",
       "summary": "1. 概要 (1-2文で)  \nMultiple Databases ガイド内の `schema_dump` 設定例が誤っており、そのまま真似すると `bin/rails db:migrate` が失敗する問題を修正したドキュメント更新 PRです。`schema_dump` が期待するパス指定の挙動に合わせて、例示されるファイル名を正しい形に変更しています。"
-    },
-    {
-      "number": 60079,
-      "title": "Fix the `retry_on` example in the Active Job guide [ci skip] {#pr-60079}",
-      "url": "https://github.com/rails/rails/pull/60079",
-      "mergedAt": "2026-12-01T00:00:00.000Z",
-      "author": "55728",
-      "authorUrl": "https://github.com/55728",
-      "summary": "1. 概要 (1-2文で)  \nActive Jobガイドの Solid Queue セクションに載っていた `retry_on` のサンプルコードが、現行Railsでは動かない記述になっていたため、実際にロード可能でAPIドキュメントと整合する内容に修正したPRです。例外クラスと `wait` オプションの値を、実在かつサポートされているものに置き換えています。"
-    },
-    {
-      "number": 60078,
-      "title": "Fix the cursor example in the Active Job guide [ci skip] {#pr-60078}",
-      "url": "https://github.com/rails/rails/pull/60078",
-      "mergedAt": "2026-12-01T00:00:00.000Z",
-      "author": "55728",
-      "authorUrl": "https://github.com/55728",
-      "summary": "1. 概要 (1-2文で)  \nActive Job ガイド中の「カーソルを使う」サンプルコードが実行時に例外を起こしていたため、正しくカーソル位置を更新する記述に修正したドキュメントPRです。`step.advance!` を `step.advance! from: record.id` に変更し、ガイド本文の説明および API ドキュメントと整合させています。"
-    },
-    {
-      "number": 60077,
-      "title": "Render the alt text of Action Text remote image attachments {#pr-60077}",
-      "url": "https://github.com/rails/rails/pull/60077",
-      "mergedAt": "2026-12-01T00:00:00.000Z",
-      "author": "55728",
-      "authorUrl": "https://github.com/55728",
-      "summary": "1. 概要 (1-2文で)  \nAction Text の「リモート画像」添付に対しても `alt` 属性が正しくレンダリングされるようにした PR です。これにより、Active Storage の Blob 添付とリモート画像添付で `alt` の扱いが揃い、アクセシビリティが改善されます。"
-    },
-    {
-      "number": 60076,
-      "title": "[ci skip][docs] Fix incorrect link style {#pr-60076}",
-      "url": "https://github.com/rails/rails/pull/60076",
-      "mergedAt": "2026-12-01T00:00:00.000Z",
-      "author": "hachi8833",
-      "authorUrl": "https://github.com/hachi8833",
-      "summary": "1. 概要 (1-2文で)  \nRailsガイド（Active Storage Overview）の中で、Markdownのリンク記法が誤っていた箇所を1行だけ修正したドキュメント専用PRです。コードや挙動には一切影響せず、ドキュメントの表示品質だけを改善しています。\n\n2. 変更内容の詳細(あればサンプルコードも含めて)  \n- 対象ファイル: `guides/source/active_storage_overview.md`  \n- 変更行数: 1行（+1 / -1）\n\n具体的な内容は、「Markdown のリンクスタイルが誤っていた箇所を、正しいリンク記法に修正」というものです。\n\n典型的には、例えば以下のような誤りを:\n\n```markdown\n[Active Storage Guide](guides/source/active_storage_overview.md\n```\n\nのようにカッコが閉じていなかったり、逆に HTML 形式と混ざっていたり:\n\n```markdown\n<a href=\"https://example.com[link]\">Example</a>\n```\n\nのような状態になっていたものを、正しい Markdown リンク形式に統一する修正です:\n\n```markdown\n[Active Storage Overview](https://example.com/active_storage_overview)\n```\n\n実際のURLやテキストはPR本文からは分かりませんが、趣旨としては「ドキュメント中の1つのリンク記法の乱れを正しただけ」の変更です。\n\nメタ情報として:\n\n- タイトル先頭の `[ci skip]` は、CIを実行せずにマージしてよい（コードに影響しない）ドキュメント変更であることを示します。\n- `[docs]` は、PR種別がドキュメント更新であることを明示するためのタグです。\n\n3. 影響範囲・注意点  \n- 影響範囲:\n  - Rails ガイドの Active Storage 概要ページの1箇所のリンク表示のみ。\n  - Rails本体のコード、Active Storageの機能、挙動、APIには一切影響しません。\n- 注意点:\n  - ドキュメント生成時（`guides` のビルド）に、該当部分のリンクが正しくレンダリングされるようになります。\n  - アプリケーション開発者側で対応・修正が必要な点はありません。\n  - バージョンアップ時の互換性にも関係しないため、changelog レベルで意識する必要はほぼありません。\n\n4. 参考情報 (あれば)  \n- このPRは「ガイドのMarkdown表記の統一・修正」という文脈の一部である可能性が高く、Railsガイドに対する軽微なドキュメント改善に属します。\n- `[ci skip]` を使う運用をしているプロジェクトでは、同様のドキュメント専用PRはテストジョブの節約目的でこのタグを付ける慣習があります。"
-    },
-    {
-      "number": 48711,
-      "title": "Change form template to use button tag {#pr-48711}",
-      "url": "https://github.com/rails/rails/pull/48711",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "shouichi",
-      "authorUrl": "https://github.com/shouichi",
-      "summary": "1. 概要 (1-2文で)  \nRails の scaffold が生成するフォームテンプレートで、送信ボタンを `input` ではなく `button` 要素に変更した PR です。Turbo による `disabled` 付与と組み合わせて、送信中テキストの切り替えなどがしやすくなります。"
-    },
-    {
-      "number": 58511,
-      "title": "Adds locals when rendering ActionText attachments {#pr-58511}",
-      "url": "https://github.com/rails/rails/pull/58511",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "excid3",
-      "authorUrl": "https://github.com/excid3",
-      "summary": "1. 概要 (1-2文で)  \nAction Text で `ActionText::Content` を `render` する際に、`locals` を添付ファイル（attachments）のパーシャルへ伝播できるようにした変更です。加えて、エディタ用 HTML 生成時に `in_editor: true` というデフォルトローカル変数が渡されるようになり、同一パーシャルを閲覧用／編集用で出し分けしやすくなりました。"
-    },
-    {
-      "number": 56735,
-      "title": "Raise a more descriptive error when file cannot be decrypted {#pr-56735}",
-      "url": "https://github.com/rails/rails/pull/56735",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "excid3",
-      "authorUrl": "https://github.com/excid3",
-      "summary": "1. 概要 (1-2文で)  \nRailsの暗号化設定ファイル（credentials など）が復号に失敗したときに、**どのファイルが復号できなかったのかを含む専用のエラー (`DecryptionError`) を投げるようにした変更です。これにより、鍵の取り違えや環境別 credentials のミスなどを素早く特定しやすくなります。"
-    },
-    {
-      "number": 60070,
-      "title": "Backport #59980 to 8-0-stable {#pr-60070}",
-      "url": "https://github.com/rails/rails/pull/60070",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.0 系 (`8-0-stable`) に対して、カラム名などの「引用済み名前（quoted names）」をキャッシュする際のサイズ上限を 1,024 バイトに制限する変更 (#59980) をバックポートした PR です。これにより、極端に長い名前をキャッシュしてしまうことによるメモリ使用量増大などを防ぎつつ、その挙動を確認するテストが追加されています。"
-    },
-    {
-      "number": 60069,
-      "title": "Backport #59980 to 8-1-stable {#pr-60069}",
-      "url": "https://github.com/rails/rails/pull/60069",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1系に対して、カラム名などの「クオート済み名前」のキャッシュを「最大 1024 バイトまで」に制限する変更をバックポートした PR です。あわせて、キャッシュ対象外となる「巨大なカラム名」に関するテストが追加されています。"
-    },
-    {
-      "number": 60068,
-      "title": "Backport #59960 to 8-1-stable {#pr-60068}",
-      "url": "https://github.com/rails/rails/pull/60068",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系ブランチ（8-1-stable）に対して、`ActiveModel::Type::DateTime` のドキュメント中のサンプル日時を UTC ベースの例に修正するバックポートです。コードの挙動は変えず、ドキュメント上の例示（時刻とタイムゾーン）のみを `3:00 EAT` から `0:00 UTC` に揃えています。"
-    },
-    {
-      "number": 60067,
-      "title": "Backport #59958 to 8-1-stable {#pr-60067}",
-      "url": "https://github.com/rails/rails/pull/60067",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1-stable ブランチに対して、#59958 の内容（`dup` 時の dirty-tracker のリセット位置調整と lock_version 関連のテスト追加）がバックポートされています。ActiveModel の変更トラッキングと ActiveRecord の楽観的ロックを組み合わせた場合の挙動をより安全にする修正です。"
-    },
-    {
-      "number": 54946,
-      "title": "Extract `Or#or` from `WhereClause` {#pr-54946}",
-      "url": "https://github.com/rails/rails/pull/54946",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "skipkayhil",
-      "authorUrl": "https://github.com/skipkayhil",
-      "summary": "1. 概要 (1-2文で)  \n`WhereClause` に埋め込まれていた `OR` 結合ロジックを、`Arel::Nodes::Or` 自身のメソッド（`Or#or`）として切り出し、`WhereClause` をシンプルにした PR です。加えて、`Grouping` の展開に伴い `SqlLiteral`（SQL文字列）にも `#or` を定義し、`OR` 結合処理の取り扱いを統一しています。"
-    },
-    {
-      "number": 58260,
-      "title": "Add named lock strengths to lock, lock! and with_lock {#pr-58260}",
-      "url": "https://github.com/rails/rails/pull/58260",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "mhenrixon",
-      "authorUrl": "https://github.com/mhenrixon",
-      "summary": "1. 概要 (1-2文で)  \n`lock` / `lock!` / `with_lock` にシンボルを渡すことで、DBアダプタごとに適切な行ロック強度（FOR UPDATE / FOR NO KEY UPDATE / FOR SHARE / FOR KEY SHARE など）を名前付きで指定できるようになりました。あわせて、これまでシンボルを渡すとロックが「暗黙に無効化されていた」危険な挙動が修正され、サポートされないロック強度を指定した場合は `ArgumentError` を投げるようになっています。"
-    },
-    {
-      "number": 60051,
-      "title": "Make renderers added with `ActionController::Renderers.add` callable from non-main Ractors {#pr-60051}",
-      "url": "https://github.com/rails/rails/pull/60051",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "mhenrixon",
-      "authorUrl": "https://github.com/mhenrixon",
-      "summary": "1. 概要 (1-2文で)  \n`Rails.application.ractorize!` を有効にした環境で、`render json:` や `Renderers.add` で追加したレンダラーがメイン Ractor 以外から呼べず落ちていた問題を修正する PRです。`Renderers.add` が定義するメソッドを Ractor 間で共有可能な Proc 経由で定義することで、非メイン Ractor でもカスタムレンダラーを利用できるようにしています。"
-    },
-    {
-      "number": 60065,
-      "title": "Backport #59957 to 8-1-stable {#pr-60065}",
-      "url": "https://github.com/rails/rails/pull/60065",
-      "mergedAt": "2026-11-30T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系ブランチに対して、`ActionController::Live` が内部で生成するスレッドにも「リクエストの EventReporter コンテキストとタグ」を引き継ぐ変更 (#59957) をバックポートした PR です。これにより、ストリーミングレスポンスなど別スレッドで実行される処理でも、一貫したイベントロギング／計測コンテキストを扱えるようになります。"
     }
   ]
 }
