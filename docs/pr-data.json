@@ -1,7 +1,250 @@
 {
-  "lastUpdated": "2026-12-08T00:19:11.505Z",
+  "lastUpdated": "2026-12-09T00:18:16.126Z",
   "totalCount": 50,
   "items": [
+    {
+      "number": 60250,
+      "title": "Wait for streaming responses before tearing down a system test {#pr-60250}",
+      "url": "https://github.com/rails/rails/pull/60250",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、Rails のシステムテスト終了時に「ストリーミング中のレスポンス」が残っている場合でも、レスポンス完了（ボディ close）まで待つようにする変更です。これにより `ActionController::Live` などのストリーミング処理がテストトランザクションの外でDBを書き換えてしまう不具合を防ぎます。"
+    },
+    {
+      "number": 60176,
+      "title": "Honor literal test paths containing glob characters {#pr-60176}",
+      "url": "https://github.com/rails/rails/pull/60176",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "yorzi",
+      "authorUrl": "https://github.com/yorzi",
+      "summary": "1. 概要 (1-2文で)  \n`bin/rails test` にファイル／ディレクトリパスを渡したとき、そのパスに `*`, `?`, `[`, `{` などのグロブ文字が含まれていても、「実在するパス」であればグロブとして展開せずリテラルに扱うように修正した PR です。これにより、`app[` や `[ab]` といった名前のディレクトリ配下のテストを、意図どおりに実行できるようになります。"
+    },
+    {
+      "number": 60246,
+      "title": "Close tempfile if copying local_io fails in ActiveStorage::Blob#open_local_io {#pr-60246}",
+      "url": "https://github.com/rails/rails/pull/60246",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "ken3ypa",
+      "authorUrl": "https://github.com/ken3ypa",
+      "summary": "1. 概要 (1-2文で)  \nActiveStorage::Blob#open_local_io で、`local_io` を一時ファイルにコピーする途中で例外が起きた場合でも、確実に Tempfile を close/unlink するようにしたバグ修正です。ブロック形式・非ブロック形式のどちらの呼び出しでも、例外時に一時ファイルがディスク上に残り続ける問題を防ぎます。"
+    },
+    {
+      "number": 60262,
+      "title": "Keep the pinned connection's lock out of the pool's monitor {#pr-60262}",
+      "url": "https://github.com/rails/rails/pull/60262",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nActive Record のコネクションプールで、「ピン留めされた接続 (pinned connection)」に関連するロック取得順序の問題により発生していたデッドロックを解消するため、プールのモニターロックと接続ロックの扱いを見直した PR です。主にトランザクション付きテスト（transactional tests）などで使われる pinned connection 向けに、`disconnect` 系や `reap` 時の挙動が変更されています。"
+    },
+    {
+      "number": 60237,
+      "title": "Honor fallback_order in ActiveRecord::FinderMethods#find_some {#pr-60237}",
+      "url": "https://github.com/rails/rails/pull/60237",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "ken3ypa",
+      "authorUrl": "https://github.com/ken3ypa",
+      "summary": "1. 概要 (1–2文で)  \n`ActiveRecord::FinderMethods#find_some` が `fallback_order` を正しく考慮するようにし、複数IDで `find` したときも `fallback_order` による並び順や `LIMIT/OFFSET` が SQL レベルで適切に効くようにしたバグ修正です。`fallback_order` 導入時 (#60019) に発生した、実際にはソートがあるのに「ソートなし」と誤判定されていた挙動を修正しています。"
+    },
+    {
+      "number": 60261,
+      "title": "Backport #60255 to 8-0-stable {#pr-60261}",
+      "url": "https://github.com/rails/rails/pull/60261",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.0-stable ブランチの Action View に対し、`ActionView::I18nProxy` に関するバグ修正 (#60255) をバックポートした PR です。I18n 経由でテンプレートを探索する際の挙動を修正し、その再現テストと CHANGELOG 追記が含まれています。"
+    },
+    {
+      "number": 60260,
+      "title": "Backport #60255 to 8-1-stable {#pr-60260}",
+      "url": "https://github.com/rails/rails/pull/60260",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系ブランチ（8-1-stable）に、`ActionView::I18nProxy` 周りのバグ修正 (#60255) をバックポートした PR です。Action View のレンダリング処理と I18n ロケール切り替えに関する不具合を修正し、それを担保するテストと CHANGELOG の追記が含まれています。"
+    },
+    {
+      "number": 60258,
+      "title": "Keep the pinned connection in the pool on clear_reloadable_connections {#pr-60258}",
+      "url": "https://github.com/rails/rails/pull/60258",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \n`ActiveRecord::ConnectionAdapters::ConnectionPool#clear_reloadable_connections` が「ピン留めされた接続（pinned connection）」をプールから見失ってしまい、`max_connections` を超えて接続が払い出される不具合を修正する PR です。`clear_reloadable_connections` 実行後も、ピン留めされた接続を `@connections` から削除せずに保持するように挙動を揃えています。"
+    },
+    {
+      "number": 60259,
+      "title": "Bias the pool queue to the execution context, not the thread {#pr-60259}",
+      "url": "https://github.com/rails/rails/pull/60259",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nActiveRecord のコネクションプール内で「優先的にキューから起こされる対象」を、スレッドではなく「実行コンテキスト（IsolatedExecutionState.context）」に紐づけるように変更した PR です。これにより、`isolation_level = :fiber` の場合でも `disconnect` / `clear_reloadable_connections` が他の待機中チェックアウトより優先して既存接続を回収できるようになり、タイムアウト例外が発生しなくなります。"
+    },
+    {
+      "number": 60247,
+      "title": "Fix `fresh_when`/`stale?` raising `Ractor::IsolationError` when building an ETag in non-main Ractors {#pr-60247}",
+      "url": "https://github.com/rails/rails/pull/60247",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "kehra",
+      "authorUrl": "https://github.com/kehra",
+      "summary": "1. 概要 (1-2文で)  \nRails の `fresh_when` / `stale?` が、マルチ Ractor 実行時に非メイン Ractor から ETag を組み立てると `Ractor::IsolationError` を起こしていた問題を修正する PRです。コントローラが持つ `etaggers` を `Rails.application.ractorize!` 実行時に「共有可能オブジェクト」にしておくことで、非メイン Ractor でも安全に ETag を生成できるようにしています。"
+    },
+    {
+      "number": 60257,
+      "title": "Wait for other threads' connections when disconnecting a pinned pool {#pr-60257}",
+      "url": "https://github.com/rails/rails/pull/60257",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRails のコネクションプールで「ピン留めされた接続」（pinned connection）が存在する場合に、`disconnect` / `clear_reloadable_connections!` が他スレッドの接続を待たずに奪ってしまう、あるいは無限ループして戻ってこないバグを修正した PR です。これにより、ピン留め有無にかかわらず、既存の「全接続を一定時間待ってから `ActiveRecord::ExclusiveConnectionTimeoutError` を投げる」という挙動に揃えられます。"
+    },
+    {
+      "number": 60256,
+      "title": "Count down maintaining connections when returning them fails {#pr-60256}",
+      "url": "https://github.com/rails/rails/pull/60256",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、コネクションプールのメンテナンス処理が例外で終了した場合に、内部カウンタ `@maintaining` が減らされないことで起きる「プールは空なのに `ConnectionTimeoutError` が出る」バグを修正します。`return_from_maintenance` 内で `@maintaining` を `ensure` で確実にデクリメントすることで、プールの状態が破壊されないようにしています。"
+    },
+    {
+      "number": 60249,
+      "title": "Don't let a connection checkout wait on a pool that has room {#pr-60249}",
+      "url": "https://github.com/rails/rails/pull/60249",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nActive Record のコネクションプールで、「プールにまだ空きがあるのに checkout が `checkout_timeout` まで待ち続けて `ActiveRecord::ConnectionTimeoutError` を投げてしまう」レースコンディションを修正する PR です。  \n待機スレッドが「起こされ損ねる(stranded)」パターンを2つ潰し、`flush` の挙動も `remove` に揃えることで、待機スレッドが確実に起床できるようにしています。"
+    },
+    {
+      "number": 60255,
+      "title": "Don't let a copy of ActionView::I18nProxy change the locale of the request {#pr-60255}",
+      "url": "https://github.com/rails/rails/pull/60255",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "MIbtehajNasar",
+      "authorUrl": "https://github.com/MIbtehajNasar",
+      "summary": "1. 概要 (1-2文で)  \nActionView 内で使われる `ActionView::I18nProxy` がスレッド／ファイバーにコピーされたとき、コピー側での `I18n.locale=` 呼び出しが元のリクエストのロケールまで書き換えてしまう不具合を修正したPRです。コピーされた `I18nProxy` は、リクエスト本体とは独立した i18n 設定を持ち、リクエストのロケールを汚染しないようになります。"
+    },
+    {
+      "number": 60252,
+      "title": "Backport #60223 to 8-0-stable {#pr-60252}",
+      "url": "https://github.com/rails/rails/pull/60252",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1–2文で)  \nRails 8.0 系 (`8-0-stable`) に、`find_each` / `in_batches` まわりのバッチ処理に関する修正 (#60223) をバックポートした PR です。オフセット指定とカーソルベースのバッチ処理が正しく連動するように調整し、`load: true` 使用時の挙動も含めてテストを追加しています。"
+    },
+    {
+      "number": 60251,
+      "title": "Backport #60223 to 8-1-stable {#pr-60251}",
+      "url": "https://github.com/rails/rails/pull/60251",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系ブランチに対して、本来 main にマージされた #60223 の「バッチ処理まわりの不具合修正」をバックポートした PRです。`find_each` / `in_batches` のようなバッチ処理で、`offset` を使ったケースや `load: true` 指定時の挙動を、このブランチの実装に合わせて正しく動くように調整しています。"
+    },
+    {
+      "number": 60238,
+      "title": "Mark collector as non-retryable when visiting Arel::Nodes::Lock {#pr-60238}",
+      "url": "https://github.com/rails/rails/pull/60238",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "ken3ypa",
+      "authorUrl": "https://github.com/ken3ypa",
+      "summary": "1. 概要 (1-2文で)  \nArel の `Lock` ノードを SQL に変換する際、シンボル指定のロック強度（`lock(:update)` など）でも collector を「リトライ不可（non-retryable）」として扱うようにした修正です。これにより、ロック句の指定方法（文字列 / boolean / シンボル）による `retryable` フラグの不整合が解消されます。"
+    },
+    {
+      "number": 59180,
+      "title": "Deprecate schema-qualified extension names in favor of `schema:` {#pr-59180}",
+      "url": "https://github.com/rails/rails/pull/59180",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、PostgreSQL拡張機能の有効化・無効化で「スキーマ名.拡張名」の形を非推奨にし、新たに `schema:` オプションを導入して「拡張そのものはスキーマに属さない」ことを明示的に扱えるようにした変更です。あわせて `db/schema.rb` のダンプ形式やガイドもこの新記法に対応しています。"
+    },
+    {
+      "number": 60222,
+      "title": "Annotate more predicates in AS {#pr-60222}",
+      "url": "https://github.com/rails/rails/pull/60222",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "fxn",
+      "authorUrl": "https://github.com/fxn",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、Active Support 内の「述語メソッド (〜?)」のうち、実際には真偽値ではなく「シングルトンオブジェクト（例: `self` や固定インスタンス）」を返しているものに対して、型情報（RBS/注釈）を明示する変更です。これにより、型チェックや補完などの静的解析が、これらのメソッドの戻り値をより正確に扱えるようになります。"
+    },
+    {
+      "number": 60223,
+      "title": "Fix `in_batches` on a relation with an offset {#pr-60223}",
+      "url": "https://github.com/rails/rails/pull/60223",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`Relation#in_batches` を offset 付きの Relation に対して使ったとき、各バッチクエリに offset がそのまま残り続ける不具合が修正され、想定どおり「最初の一回だけ offset を適用し、その後は offset なしでバッチ処理」されるようになりました。これにより、`update_all` や `delete_all` をバッチに対して行った際にレコードがスキップされてしまう問題が解消されています。"
+    },
+    {
+      "number": 60216,
+      "title": "Preserve nested Active Job deserialization errors {#pr-60216}",
+      "url": "https://github.com/rails/rails/pull/60216",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "yorzi",
+      "authorUrl": "https://github.com/yorzi",
+      "summary": "1. 概要 (1-2文で)  \nActive Job の引数デシリアライズ時に、既に `ActiveJob::DeserializationError` が発生している場合に、それを新たな `DeserializationError` で包み直さず、そのまま再送出するようにした変更です。これにより、ネストされた引数内で発生した `DeserializationError::RecordNotFound` などの例外種別が正しく保たれ、`retry_on` / `discard_on` の制御が期待どおり動作します。"
+    },
+    {
+      "number": 60218,
+      "title": "Fix MySQL `algorithm:` and `lock:` being ignored by `remove_timestamps` {#pr-60218}",
+      "url": "https://github.com/rails/rails/pull/60218",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "kehra",
+      "authorUrl": "https://github.com/kehra",
+      "summary": "1. 概要 (1-2文で)  \nMySQL を利用している場合に、`remove_timestamps` が `algorithm:` / `lock:` オプションを無視していた不具合を修正する PR です。これにより、`remove_timestamps`（およびそれを経由する `change_table` や `add_timestamps` のロールバック）でも、MySQL に対して適切な `ALGORITHM` / `LOCK` 句が付いた `ALTER TABLE` が発行されるようになります。"
+    },
+    {
+      "number": 60215,
+      "title": "[8-1-stable] Use `utf8mb3` for the MySQL `key_tests` test table {#pr-60215}",
+      "url": "https://github.com/rails/rails/pull/60215",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.1 のテスト用 MySQL テーブル `key_tests` の文字コードを `utf8mb3` に固定するバックポート PRです。MariaDB 13.1.1 以降で `SchemaDumperTest#test_schema_dumps_index_type` が落ちる問題を解消するための、テストスキーマ定義のみの変更です。"
+    },
+    {
+      "number": 60214,
+      "title": "[8-1-stable] Fix foreign key test for MariaDB 12.1.1+ error message format {#pr-60214}",
+      "url": "https://github.com/rails/rails/pull/60214",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nMariaDB 12.1.1 以降でエラーメッセージの文言が変わったため、`ActiveRecord::Migration::ForeignKeyTest` 内の外部キー関連テストが落ちていた問題を、テスト側の期待メッセージを修正して対応した PR です。Rails 8.1 系の安定ブランチを、より新しい MariaDB（`mariadb:latest`）でも CI が通るようにするためのバックポートです。"
+    },
+    {
+      "number": 60219,
+      "title": "[8-0-stable] Fix foreign key test for MariaDB 12.1.1+ error message format {#pr-60219}",
+      "url": "https://github.com/rails/rails/pull/60219",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nMariaDB 12.1.1以降でエラーメッセージ形式が変わったことにより落ちていた `ActiveRecord::Migration::ForeignKeyTest` の1テストを、実際のエラーメッセージに合わせて修正したPRです。8-0-stableブランチに対する、既存修正 (#56121) のバックポートになります。"
+    },
+    {
+      "number": 60221,
+      "title": "[8-0-stable] Fix Mysql2Adapter#discard! corrupting parent connection after fork {#pr-60221}",
+      "url": "https://github.com/rails/rails/pull/60221",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nMySQL 用アダプタ (`Mysql2Adapter`) が `fork` 後に子プロセス側で `discard!` を呼ぶと、親プロセスのコネクション上の prepared statement まで壊してしまう不具合を 8-0-stable にバックポートで修正した PRです。これにより、CI で発生していた「Unknown prepared statement handler」や「Lost connection to MySQL server during query」といった断続的なエラーが解消されます。"
+    },
+    {
+      "number": 60220,
+      "title": "[8-0-stable] Use `utf8mb3` for the MySQL `key_tests` test table {#pr-60220}",
+      "url": "https://github.com/rails/rails/pull/60220",
+      "mergedAt": "2026-12-08T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.0系のテスト用 MySQL テーブル `key_tests` の文字セットを `utf8mb3` に固定することで、MariaDB 13.1.1 以降で発生していた `SchemaDumperTest#test_schema_dumps_index_type` の失敗を防ぐためのバックポートです。`mysql2` アダプタと `trilogy` アダプタ双方のテストスキーマに同じ修正を適用しています。"
+    },
     {
       "number": 60213,
       "title": "Backport #60177 to 8-0-stable {#pr-60213}",
@@ -208,249 +451,6 @@
       "author": "rails-bot",
       "authorUrl": "https://github.com/rails-bot",
       "summary": "1. 概要 (1-2文で)  \nRails 8.1 安定ブランチの Action View に、`render` 呼び出しに対する依存関係トラッキングの改善 (#59084) をバックポートした PR です。`render` のオプション解析ロジックを見直し、ダブルスプラットや非シンボルキーを含む呼び出しでも可能な範囲で正しくトラッキングできるようにしています。"
-    },
-    {
-      "number": 59084,
-      "title": "Stop skipping render calls with unknown options in the `:ruby` render tracker {#pr-59084}",
-      "url": "https://github.com/rails/rails/pull/59084",
-      "mergedAt": "2026-12-07T00:00:00.000Z",
-      "author": "josefarias",
-      "authorUrl": "https://github.com/josefarias",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 以降でデフォルトになっている `:ruby` テンプレート依存関係トラッカーが、「未知のオプションを渡した `render` 呼び出し」を無視してしまい、キャッシュ用ダイジェストに一部パーシャルが含まれない不具合を修正する PR です。  \n`RenderParser` が `render` 呼び出しをオプションに関係なく全て追跡するように変更され、`cached:`, `locale:`, `variants:`, `handlers:` などを指定した `render` でもパーシャルが正しく依存関係に含まれるようになります。"
-    },
-    {
-      "number": 60123,
-      "title": "Clarify how SQLite handles named row-lock strengths {#pr-60123}",
-      "url": "https://github.com/rails/rails/pull/60123",
-      "mergedAt": "2026-12-07T00:00:00.000Z",
-      "author": "yorzi",
-      "authorUrl": "https://github.com/yorzi",
-      "summary": "1. 概要 (1-2文で)  \nSQLite における「名前付き行ロック強度」（`:update`, `:no_key_update` など）の挙動について、実装に合わせてドキュメントを修正した PR です。PostgreSQL / MySQL では未対応のロック強度が `ArgumentError` を投げる一方で、SQLite ではロック指定が完全に無視されることを明示する内容になっています。"
-    },
-    {
-      "number": 60193,
-      "title": "Remove the requested PostgreSQL unique constraint when given `using_index` {#pr-60193}",
-      "url": "https://github.com/rails/rails/pull/60193",
-      "mergedAt": "2026-12-07T00:00:00.000Z",
-      "author": "yorzi",
-      "authorUrl": "https://github.com/yorzi",
-      "summary": "1. 概要 (1-2文で)  \nPostgreSQL 用の `remove_unique_constraint` が、`using_index:` だけを指定した場合に「無関係な一意制約」を削除してしまうバグを修正する PR です。`using_index` 経由で指定された制約名を `add_unique_constraint` と同じ規則で再現し、正しい制約のみを削除するようになります。"
-    },
-    {
-      "number": 58262,
-      "title": "[RF-DOCS] Rewrite and restructure the Action Cable Overview guide {#pr-58262}",
-      "url": "https://github.com/rails/rails/pull/58262",
-      "mergedAt": "2026-12-07T00:00:00.000Z",
-      "author": "ayushn21",
-      "authorUrl": "https://github.com/ayushn21",
-      "summary": "1. 概要 (1-2文で)  \nAction Cable Overview ガイドが、WebSocket/ Pub/Sub の基礎からアプリ全体の利用フローを順に追えるように大幅に書き換え・再構成されました。新アーキテクチャ（サーバーのアダプタ化、Solid Cable デフォルト化など）と実践的な使用方法（`stream_from` / `stream_for` など）が、より体系的に説明されるようになっています。"
-    },
-    {
-      "number": 58861,
-      "title": "[RF DOCS] Update Autoloading and Reloading Rails Guide {#pr-58861}",
-      "url": "https://github.com/rails/rails/pull/58861",
-      "mergedAt": "2026-12-07T00:00:00.000Z",
-      "author": "bhumi1102",
-      "authorUrl": "https://github.com/bhumi1102",
-      "summary": "1. 概要 (1-2文で)  \nRails の「Autoloading and Reloading」ガイドが大幅に書き換えられ、Ruby の定数と `require` の基礎から、Zeitwerk を用いた autoload / eager load / reload の挙動や違いが、より丁寧かつ実務的な観点で解説されるようになりました。特に main/once autoloader の違い、`autoload_once_paths` の使い方、リロード時の「古いオブジェクト」問題とその対処が明示的に説明されています。"
-    },
-    {
-      "number": 60196,
-      "title": "Improve untypeds in AS {#pr-60196}",
-      "url": "https://github.com/rails/rails/pull/60196",
-      "mergedAt": "2026-12-07T00:00:00.000Z",
-      "author": "fxn",
-      "authorUrl": "https://github.com/fxn",
-      "summary": "1. 概要 (1–2文で)  \nActive Support 内のいくつかのヘルパーメソッドやモジュールに対し、「型が付いていない(untyped)」箇所を改善するための小規模なリファクタリングです。主に型情報ツール（Sorbet / RBS / 静的解析など）との整合性を高めるための変更で、振る舞い自体は基本的に変わりません。"
-    },
-    {
-      "number": 60192,
-      "title": "Honor MySQL `algorithm:` and `lock:` when removing multiple columns {#pr-60192}",
-      "url": "https://github.com/rails/rails/pull/60192",
-      "mergedAt": "2026-12-07T00:00:00.000Z",
-      "author": "yorzi",
-      "authorUrl": "https://github.com/yorzi",
-      "summary": "1. 概要 (1-2文で)  \nMySQL アダプタにおいて、複数カラム削除時（`remove_columns` や `change_table(bulk: true)` での `t.remove`）でも `algorithm:` と `lock:` オプションが正しく反映されるようにした PR です。これにより、単一カラム削除 (`remove_column`) と同様に、MySQL の `ALTER TABLE` 文に `ALGORITHM = ...` と `LOCK = ...` が付与され、誤った値も正しく検証されるようになります。"
-    },
-    {
-      "number": 60190,
-      "title": "Fix flaky Action Text system tests after a form submit {#pr-60190}",
-      "url": "https://github.com/rails/rails/pull/60190",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "flavorjones",
-      "authorUrl": "https://github.com/flavorjones",
-      "summary": "1. 概要 (1-2文で)  \nAction Text の system test がフォーム送信後に時々 Selenium / Chrome の `UnknownError` で落ちていた問題を解消するため、テスト内の `within` のスコープ指定をより安定したセレクタ（`#content`）に変更した PR です。ページ遷移中に古い DOM ノードへアクセスしてしまうことで発生していた不安定さを回避しています。"
-    },
-    {
-      "number": 60187,
-      "title": "Backport #60182 to 8-0-stable {#pr-60187}",
-      "url": "https://github.com/rails/rails/pull/60187",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.0 系向けに、本来 main ブランチで入った接続プールまわりの修正 (#60182) をそのままバックポートした PR です。接続プールとクエリキャッシュが「借用中(borrowed)のコネクション」をより正しく扱えるようにし、その振る舞いをテストで保証しています。"
-    },
-    {
-      "number": 60186,
-      "title": "Backport #60182 to 8-1-stable {#pr-60186}",
-      "url": "https://github.com/rails/rails/pull/60186",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1系（8-1-stable）に対して、本家 PR #60182 の内容をコンフリクトなしでそのままバックポートしたものです。Active Record の接続プールとクエリキャッシュ、抽象アダプタ周りの挙動をより安全・一貫したものにし、接続管理関連のテストを追加・強化しています。"
-    },
-    {
-      "number": 59707,
-      "title": "Don't parenthesize an ordered CTE term in a UNION on SQLite {#pr-59707}",
-      "url": "https://github.com/rails/rails/pull/59707",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "MIbtehajNasar",
-      "authorUrl": "https://github.com/MIbtehajNasar",
-      "summary": "1. 概要 (1-2文で)  \nSQLite で再帰 CTE (`with_recursive`) の再帰項に `ORDER BY` が含まれる場合に、`UNION ALL` のオペランドがカッコで囲まれてしまい不正な SQL になるバグを修正した PR です。SQLite の仕様に合わせて、`UNION`/`UNION ALL` の各 SELECT オペランドを括弧でくくらずに出力するようにしています。"
-    },
-    {
-      "number": 59777,
-      "title": "Batch over several columns with a row value comparison {#pr-59777}",
-      "url": "https://github.com/rails/rails/pull/59777",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "ceritium",
-      "authorUrl": "https://github.com/ceritium",
-      "summary": "1. 概要 (1–2文で)\n- 複数カラムを使ったバッチ処理（複合主キーや `cursor: [:col1, :col2]` など）時に、PostgreSQL と SQLite でバッチが進むほどクエリがどんどん遅くなる問題を、SQL を「行値比較（row value comparison）」に書き換えることで劇的に高速化する変更です。  \n- 既存の public API は変えず、対応しているアダプタでは内部的により効率的なカーソル条件を使うようにしています。"
-    },
-    {
-      "number": 60182,
-      "title": "Release a borrowed pinned connection at the end of a unit of work {#pr-60182}",
-      "url": "https://github.com/rails/rails/pull/60182",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "rickychilcott",
-      "authorUrl": "https://github.com/rickychilcott",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、テスト用トランザクションから「借りている(pinned)接続」を、1ユニット・オブ・ワーク（リクエスト処理など）の終了時に正しく解放するようにし、システムテストで「テストのトランザクション外の接続」が使われてしまう不具合と、それに伴う接続プールの異常 (`Cannot expire connection, it is not currently leased`) を解消するものです。  \nスレッド間でピン留めされた接続を借用している場合に、その借用側スレッドの lease だけを解除し、オーナー側スレッドの lease は維持するように振る舞いを調整しています。"
-    },
-    {
-      "number": 60185,
-      "title": "Annotate a bunch of predicates {#pr-60185}",
-      "url": "https://github.com/rails/rails/pull/60185",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "fxn",
-      "authorUrl": "https://github.com/fxn",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、Active Support にある多数の「述語メソッド」（`?` で終わるメソッド）の返り値を `true`/`false` のシングルトンに統一し、型として `bool` であることをドキュメント・シグネチャ・テストに明示したものです。あわせて、`acts_like?` や `multiple_of?` などの引数型の意図を明文化し、関連するテストやタイポグラフィ（ドキュメント表記）も整理しています。"
-    },
-    {
-      "number": 60178,
-      "title": "Return empty string from ActionText::RichText#render_in when body is nil {#pr-60178}",
-      "url": "https://github.com/rails/rails/pull/60178",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "ken3ypa",
-      "authorUrl": "https://github.com/ken3ypa",
-      "summary": "1. 概要 (1-2文で)  \nActionText::RichText の `body` が `nil` の場合に `render_in` を呼び出すと DelegationError で落ちていた問題を修正し、空文字列 (`\"\"`) を返すようにした PR です。これにより、空の `has_rich_text` を view から安全に `render` できるようになります。"
-    },
-    {
-      "number": 60183,
-      "title": "Backport #60129 to 8-1-stable {#pr-60183}",
-      "url": "https://github.com/rails/rails/pull/60183",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系 (8-1-stable) に対して、本番ブランチ向けの PR #60129 をバックポートし、`filtered_env` にクレジットカード番号などの機微情報が生で残ってしまう問題を修正するパッチです。`rack.request.form_pairs` をフィルタ対象に追加することで、パラメータフィルタリングが期待どおりに機能するようにしています。"
-    },
-    {
-      "number": 60184,
-      "title": "Backport #60129 to 8-0-stable {#pr-60184}",
-      "url": "https://github.com/rails/rails/pull/60184",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.0-stable ブランチに、クレジットカード番号などの機密情報が `filtered_env` にそのまま残ってしまう不具合を修正する PR (#60129) をバックポートしたものです。`rack.request.form_pairs` をフィルタリング対象に追加し、テストと CHANGELOG をそれにあわせて更新しています。"
-    },
-    {
-      "number": 60129,
-      "title": "Filter rack.request.form_pairs from Request#filtered_env {#pr-60129}",
-      "url": "https://github.com/rails/rails/pull/60129",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "lostapathy",
-      "authorUrl": "https://github.com/lostapathy",
-      "summary": "1. 概要 (1-2文で)  \nRack 3 環境で `request.filtered_env` を表示した際に、`rack.request.form_pairs` にキャッシュされた生の POST フォームデータ（クレカ番号やパスワード等）がマスクされずに露出していた問題を修正する PR です。`rack.request.form_pairs` を従来の `rack.request.form_vars` と同じ扱いでフィルタリングすることで、`config.filter_parameters` が期待どおりに効くようになります。"
-    },
-    {
-      "number": 58902,
-      "title": "Combine except_on from both levels like on {#pr-58902}",
-      "url": "https://github.com/rails/rails/pull/58902",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "carlosdanielpohlod",
-      "authorUrl": "https://github.com/carlosdanielpohlod",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、バリデーションオプション `:except_on` が `:on` や `:if` / `:unless` と同様に「外側と内側でマージされる」ように修正し、各種バリデータとドキュメント・テスト・CHANGELOGをそれに合わせて更新するものです。これにより、`validates` のトップレベルと個別バリデータの両方で `:except_on` を指定したときの挙動が一貫し、期待どおりにバリデーションを除外できるようになります。"
-    },
-    {
-      "number": 60093,
-      "title": "Preserve an empty alt on Action Text attachments {#pr-60093}",
-      "url": "https://github.com/rails/rails/pull/60093",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "yorzi",
-      "authorUrl": "https://github.com/yorzi",
-      "summary": "1. 概要 (1-2文で)  \nAction Text の画像添付で `alt=\"\"`（空文字）が指定された場合にも、HTML 上で `alt=\"\"` がそのまま出力されるようにし、装飾的画像を正しく表現できるようにした変更です。あわせて、`alt` 属性が意図せず空文字として保存されてしまう挙動を修正し、`nil` は属性自体を持たない状態として扱うようにしています。"
-    },
-    {
-      "number": 60180,
-      "title": "Annotate Object#duplicable? {#pr-60180}",
-      "url": "https://github.com/rails/rails/pull/60180",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "fxn",
-      "authorUrl": "https://github.com/fxn",
-      "summary": "1. 概要 (1-2文で)  \n`Object#duplicable?` に RBS 型シグネチャが追加され、戻り値が `bool`（真偽値）として型的に明示されました。  \nこれに合わせてテストも更新されましたが、挙動自体は変わらず後方互換です。"
-    },
-    {
-      "number": 60179,
-      "title": "Introduce assert_true and assert_false {#pr-60179}",
-      "url": "https://github.com/rails/rails/pull/60179",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "fxn",
-      "authorUrl": "https://github.com/fxn",
-      "summary": "1. 概要 (1-2文で)  \n`assert_true` と `assert_false` という新しいアサーションメソッドが Rails のテストヘルパーに導入され、`true` / `false` を厳密に検証しやすくなりました。これに伴い、既存のテストコードの多くが `assert_equal true, obj` などから新メソッドを使う形にリファクタリングされています。"
-    },
-    {
-      "number": 60170,
-      "title": "[8-0-stable] Fix `ActionCable::Server::Socket` tests with websocket-driver 0.9.0 {#pr-60170}",
-      "url": "https://github.com/rails/rails/pull/60170",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.0 向けに、Action Cable のソケット関連テストが `websocket-driver` 0.9 系でハング・失敗する問題を修正するためのバックポート PRです。8.1 向けに既にマージ済みの修正 (#59835) を 8-0-stable に適用し、`websocket-driver` 0.8.0 / 0.9.2 の両方でテストが通るようにしています。"
-    },
-    {
-      "number": 60169,
-      "title": "[8-0-stable] Fix order dependent failure of `ActionCable::Server::Socket::StreamTest` {#pr-60169}",
-      "url": "https://github.com/rails/rails/pull/60169",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \nRuby 3.3 + Linux 環境で、テストの実行順によって `ActionCable::Connection::StreamTest` が失敗する問題を解消するための修正を、Rails 8.0 ステーブルブランチにバックポートした PR です。WebSocket ソケットペアのクローズ方法を調整し、`client_gone` コールバックが期待どおり呼ばれるようにしています。"
-    },
-    {
-      "number": 60168,
-      "title": "Fix batched constraint introspection on MariaDB {#pr-60168}",
-      "url": "https://github.com/rails/rails/pull/60168",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \nMariaDB において複数テーブルをまとめて制約情報を取得する際、同名の CHECK 制約や外部キーが異なるテーブル間で混ざってしまう不具合を修正した PR です。制約情報のカタログ結合条件にテーブル名を含めることで、各テーブルの制約を正しく区別できるようにしています。"
-    },
-    {
-      "number": 60100,
-      "title": "Support enforced option of add_check_constraint on MySQL 8.0.16+ {#pr-60100}",
-      "url": "https://github.com/rails/rails/pull/60100",
-      "mergedAt": "2026-12-06T00:00:00.000Z",
-      "author": "JuanitoFatas",
-      "authorUrl": "https://github.com/JuanitoFatas",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、MySQL 8.0.16以降で `CHECK ... NOT ENFORCED` をサポートしていることを踏まえ、Rails の `add_check_constraint` および `t.check_constraint` に `enforced:` オプションを追加し、MySQL でも制約の「有効/無効」を扱えるようにしたものです。あわせて、MySQLにおける `check_constraints` の読み取りロジックを修正し、重複取得や誤った `enforced` 値を返す問題も解消しています。"
-    },
-    {
-      "number": 59262,
-      "title": "Add the `identity: true` column option to the PostgreSQL adapter {#pr-59262}",
-      "url": "https://github.com/rails/rails/pull/59262",
-      "mergedAt": "2026-12-05T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \nPostgreSQL アダプタに `identity: true` カラムオプションが追加され、Rails のマイグレーション DSL と `schema.rb` から標準 SQL の IDENTITY カラム（`GENERATED BY DEFAULT AS IDENTITY`）を扱えるようになりました。これにより、従来 `serial` に依存していた自動採番カラムに対して、PostgreSQL が推奨する IDENTITY を Rails から正式に選択できるようになります。"
     }
   ]
 }
