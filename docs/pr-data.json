@@ -1,7 +1,295 @@
 {
-  "lastUpdated": "2026-12-11T00:28:24.976Z",
+  "lastUpdated": "2026-12-12T00:21:28.982Z",
   "totalCount": 50,
   "items": [
+    {
+      "number": 60422,
+      "title": "Close the Redis listener's races on connect, acknowledgement and shutdown {#pr-60422}",
+      "url": "https://github.com/rails/rails/pull/60422",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)\n- Action Cable の Redis サブスクリプションアダプタ（`Listener`）周りに残っていた6種類のレースコンディションを、ロック順序の整理・接続処理の見直し・シャットダウンフラグの導入などで潰した PR です。  \n- これにより、チャンネル購読の取りこぼし、`NoMethodError` の発生、シャットダウンが戻ってこない問題など、開発／本番の両方で起こりうる微妙な不具合が解消されます。"
+    },
+    {
+      "number": 60398,
+      "title": "Reject unpermitted parameters in has_json writers {#pr-60398}",
+      "url": "https://github.com/rails/rails/pull/60398",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "gmcgibbon",
+      "authorUrl": "https://github.com/gmcgibbon",
+      "summary": "1. 概要 (1-2文で)  \n`has_json` / `has_delegated_json` の書き込み処理で、Strong Parameters の未許可パラメータがそのまま保存されてしまう問題と、`?` / `=` を含むキーが誤ってスキーマキーにマッピングされる問題を修正したPRです。これにより、他の mass assignment と同様に未許可パラメータは `ActiveModel::ForbiddenAttributesError` で拒否され、`?` / `=` は末尾 1 文字だけがアクセサ用サフィックスとして扱われます。"
+    },
+    {
+      "number": 59043,
+      "title": "Restore Redis subscriptions when restarting a dead listener {#pr-59043}",
+      "url": "https://github.com/rails/rails/pull/59043",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "maxazure",
+      "authorUrl": "https://github.com/maxazure",
+      "summary": "1. 概要 (1-2文で)  \nAction Cable の Redis アダプタで、Redis リスナーが再接続回数を使い切って「死んだ」あとに別のチャンネルがリスナーを再起動した場合でも、既存チャンネルが正しく再購読されるようにする修正です。あわせて「古い死んだ client オブジェクト」が残ることで起きるタイミング依存バグや、二重購読などを防ぐための制御とテストが追加されています。"
+    },
+    {
+      "number": 60412,
+      "title": "Backport #58490 to 8-0-stable {#pr-60412}",
+      "url": "https://github.com/rails/rails/pull/60412",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.0 系（8-0-stable ブランチ）に対して、`ConnectionPool` 周りのデッドロック不具合を修正する PR #58490 をバックポートしたものです。未修正の 8-0-stable では特定条件でスレッドがデッドロックする問題があり、それを避けるための本流の修正とテストを 8.0 用に調整して取り込んでいます。"
+    },
+    {
+      "number": 60407,
+      "title": "Backport d4ec909 to 8-0-stable {#pr-60407}",
+      "url": "https://github.com/rails/rails/pull/60407",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.0 系の `ActiveRecord::ConnectionAdapters::ConnectionPool` に対して、「破棄済み(discarded)のコネクションプール」に対する追加の防御的チェックをバックポートした PR です。これにより、シャットダウン時などに既に破棄されたプールを再度操作してしまい `NoMethodError` が発生する問題を防ぎます。"
+    },
+    {
+      "number": 59023,
+      "title": "Fix Action Cable Redis adapter confirmations consumed by the wrong subscription after reconnect {#pr-59023}",
+      "url": "https://github.com/rails/rails/pull/59023",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "azmi2409",
+      "authorUrl": "https://github.com/azmi2409",
+      "summary": "1. 概要 (1-2文で)  \nAction Cable の Redis アダプタで、再接続後に「別の購読(subscription)が SUBSCRIBE ACK を消費してしまい、本来の購読が永遠に confirmed されない」ことがあるバグを修正した PRです。  \n再接続時に保持される確認用コールバック(@subscribe_callbacks)の扱いとロック順序を見直し、複数回の切断・再接続が起きても正しく購読が確定されるようにしています。"
+    },
+    {
+      "number": 60399,
+      "title": "Fix inverted unsafe_load default in YAMLColumn#coder Marshal fallback {#pr-60399}",
+      "url": "https://github.com/rails/rails/pull/60399",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "gmcgibbon",
+      "authorUrl": "https://github.com/gmcgibbon",
+      "summary": "1. 概要 (1-2文で)  \nYAMLColumn が古いバージョンの Rails で Marshal ダンプされたデータを復元する際、`unsafe_load` フラグの意味が反転して解釈されていたバグを修正した PR です。これにより、復元後も元のレコードが持っていた `unsafe_load` の挙動（もしくはアプリ全体の `ActiveRecord.use_yaml_unsafe_load` 設定への委譲）が正しく再現されます。"
+    },
+    {
+      "number": 60411,
+      "title": "Backport #58490 to 8-1-stable {#pr-60411}",
+      "url": "https://github.com/rails/rails/pull/60411",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.1系（8-1-stable）に対して、`ConnectionPool` 周りのデッドロック不具合修正 (#58490) をバックポートしたPRです。未適用の8-1-stableでは新規テストがタイムアウトする形でデッドロックが再現し、この修正で解消されます。"
+    },
+    {
+      "number": 60410,
+      "title": "Add a tool to track annotation progress {#pr-60410}",
+      "url": "https://github.com/rails/rails/pull/60410",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "fxn",
+      "authorUrl": "https://github.com/fxn",
+      "summary": "1. 概要 (1-2文で)  \nRuby on Rails の各コンポーネントにおける「インライン RBS アノテーション」の進捗を可視化するための集計ツール `tools/rbs_progress.rb` が追加されました。あわせて、ごく小さなメソッドに型アノテーションを 1 つ追加し、ツールのカウンタが減ることを確認するための変更が行われています。"
+    },
+    {
+      "number": 59969,
+      "title": "Run Action Cable async subscriber map changes in order {#pr-59969}",
+      "url": "https://github.com/rails/rails/pull/59969",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "saddestmartian",
+      "authorUrl": "https://github.com/saddestmartian",
+      "summary": "1. 概要 (1-2文で)  \nAction Cable の async アダプタにおいて、`stream_from` の購読追加と削除がスレッドプール上で逆順に実行され得ていたため、拒否されたサブスクリプションがその後もブロードキャストを受け続けるバグがありました。  \nこの PR は `SubscriberMap::Async` 内の購読追加・削除処理を `Concurrent::SerializedExecution` で直列化し、要求順に確実に処理されるようにしてこの不具合を修正します。"
+    },
+    {
+      "number": 60409,
+      "title": "Backport #59751 to 8-0-stable {#pr-60409}",
+      "url": "https://github.com/rails/rails/pull/60409",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.0 系 (8-0-stable) に対して、Action Cable の購読確認( subscription confirmation )が並行実行時に二重送信される問題を修正する PR #59751 をバックポートしたものです。並行性まわりの挙動に関するテスト追加と、その挙動に合わせた `ActionCable::Channel::Base` の修正、および CHANGELOG 追記が行われています。"
+    },
+    {
+      "number": 60408,
+      "title": "Backport #59751 to 8-1-stable {#pr-60408}",
+      "url": "https://github.com/rails/rails/pull/60408",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、mainブランチの #59751 で行われた Action Cable の修正を Rails 8.1 系（8-1-stable）にバックポートしたものです。主な目的は、Action Cable のチャンネル購読時の「確認メッセージが二重に送られる」ような並行実行まわりの不具合を修正し、テストと CHANGELOG を整備することです。"
+    },
+    {
+      "number": 58490,
+      "title": "Fix deadlock in ConnectionPool#checkout when pinned connection is replaced {#pr-58490}",
+      "url": "https://github.com/rails/rails/pull/58490",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "nicolasva",
+      "authorUrl": "https://github.com/nicolasva",
+      "summary": "1. 概要 (1-2文で)  \nRails の `ActiveRecord::ConnectionAdapters::ConnectionPool#checkout` が、テスト時などに使われる「ピン留めされた接続の差し替え」によって起こり得た ABBA デッドロックを解消する修正です。ピン留めされた接続の扱い方とロック順序を見直し、デッドロックを回避するようにしています。"
+    },
+    {
+      "number": 59751,
+      "title": "Send Action Cable's subscription confirmation only once {#pr-59751}",
+      "url": "https://github.com/rails/rails/pull/59751",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "sampokuokkanen",
+      "authorUrl": "https://github.com/sampokuokkanen",
+      "summary": "1. 概要 (1-2文で)  \nAction Cable のチャネル購読確定メッセージ（`confirm_subscription` フレーム）が、マルチスレッド環境で二重送信され得るバグを修正し、必ず 1 回だけ送信されるようにしました。CRuby だけでなく GVL のない JRuby / TruffleRuby でも安全に動作するように同期処理が強化されています。"
+    },
+    {
+      "number": 60406,
+      "title": "Annotate some predicates in AJ {#pr-60406}",
+      "url": "https://github.com/rails/rails/pull/60406",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "fxn",
+      "authorUrl": "https://github.com/fxn",
+      "summary": "1. 概要 (1-2文で)  \nActive Job 内のいくつかの「? メソッド」（述語メソッド）が「bool」を返すことを型注釈で明示し、それに合わせてテストの構成と網羅性を整理・改善した PR です。挙動変更はほぼなく、主に型情報とテストの品質向上が目的です。"
+    },
+    {
+      "number": 60400,
+      "title": "Backport #60350 to 8-1-stable {#pr-60400}",
+      "url": "https://github.com/rails/rails/pull/60400",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系ブランチ（8-1-stable）に対して、#60350 の修正内容（セッションの CacheStore 利用時に不要な2回目のデシリアライズが発生する問題の修正）をバックポートした PR です。  \nこれにより、Redis/Memcached を使ったセッションストアで、キャッシュ読み出し時のデシリアライズ回数が正しく 1 回に抑えられます。"
+    },
+    {
+      "number": 60390,
+      "title": "Backport #60332 to 8-1-stable {#pr-60390}",
+      "url": "https://github.com/rails/rails/pull/60390",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系の `8-1-stable` ブランチに、main でマージ済みの PR #60332 の修正をバックポートした PR です。主な内容は、destroy のロールバック時に関連情報が正しく復元されず、カウンタキャッシュや `destroyed_by_association` の状態が不整合になる問題を修正するものです。"
+    },
+    {
+      "number": 60391,
+      "title": "Backport #60332 to 8-0-stable {#pr-60391}",
+      "url": "https://github.com/rails/rails/pull/60391",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.0 系の `8-0-stable` ブランチに対して、本家 PR #60332 のバグ修正（主に関連とトランザクション周り）がバックポートされたものです。`destroy` をロールバックした場合の状態復元や、`counter_cache` と関連の整合性に関する不具合を修正し、その挙動をテストで保証しています。"
+    },
+    {
+      "number": 60396,
+      "title": "Let ractorize! share the decorator of an enum {#pr-60396}",
+      "url": "https://github.com/rails/rails/pull/60396",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "yshmarov",
+      "authorUrl": "https://github.com/yshmarov",
+      "summary": "1. 概要 (1-2文で)  \n`ractorize!` を有効にした際に、`enum` を定義しているモデルで `Ractor::IsolationError` が発生していた問題を修正し、`enum` のデコレータ（バリデーション含む）が Ractor で共有可能になるようにした PR です。Rails の実験的機能である `ActiveSupport::Ractors.ractorize!` が `enum` を使うモデルでも安全に動くようになります。"
+    },
+    {
+      "number": 60350,
+      "title": "Don't deserialize the session again when CacheStore checks it exists {#pr-60350}",
+      "url": "https://github.com/rails/rails/pull/60350",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "bearded",
+      "authorUrl": "https://github.com/bearded",
+      "summary": "1. 概要 (1-2文で)  \nRails の `ActionDispatch::Session::CacheStore` が、1リクエスト中に同じセッションを2回デシリアライズしてしまっていた問題を解消し、パフォーマンスを改善する PR です。セッション削除検知の安全性は維持したまま、キャッシュ存在チェック時に「生の値(raw)」で確認することで、不要なデシリアライズを避けています。"
+    },
+    {
+      "number": 58670,
+      "title": "[RF-DOCS] Active Support Core Extensions guide updates {#pr-58670}",
+      "url": "https://github.com/rails/rails/pull/58670",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "bhumi1102",
+      "authorUrl": "https://github.com/bhumi1102",
+      "summary": "1. 概要 (1-2文で)  \nActive Support Core Extensionsガイド全体を、Rails Foundation ドキュメントプロジェクトの一環として大幅に書き直し・再構成したPRです。内容の整理、最新Rails/Ruby仕様への追随、実用的なサンプルコードの追加・更新、日付/時刻拡張の集約など、開発者が実務で参照しやすい形にすることが主目的です。"
+    },
+    {
+      "number": 60377,
+      "title": "Let verbose reporters print the test a dead parallel worker was running {#pr-60377}",
+      "url": "https://github.com/rails/rails/pull/60377",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nRails の並列テスト実行中にワーカーが死んだ場合、verbose モード (`-v` や `Rails::TestUnitReporter`) で `TypeError` が発生してサマリが出ない問題を修正する PRです。結果が報告されなかったテストに対して実行時間を 0 秒として扱うことで、エラー内容とテストサマリを正常に出力できるようにしています。"
+    },
+    {
+      "number": 60392,
+      "title": "Add PostgreSQL 19 types to the well-known OID map {#pr-60392}",
+      "url": "https://github.com/rails/rails/pull/60392",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nPostgreSQL 19で追加された新しい型 `oid8` / `regdatabase`（およびそれらの配列型）のOIDを、Rails の「well-known OID マップ」に登録した PR です。あわせて、このマップを自動生成するスクリプトのヘッダコメント形式を Markdown に統一しています。"
+    },
+    {
+      "number": 60228,
+      "title": "Add `postgresql_adapter_unqualified_extension_names` {#pr-60228}",
+      "url": "https://github.com/rails/rails/pull/60228",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nPostgreSQL アダプタの `extensions` メソッドが返す拡張機能名について、「スキーマなしの名前（unqualified）」を返すかどうかを制御する新しい設定 `config.active_record.postgresql_adapter_unqualified_extension_names` が追加されました。Rails 8.2 の新フレームワークデフォルトでは、拡張機能名のみ（スキーマなし）を返す挙動に切り替わります。"
+    },
+    {
+      "number": 60393,
+      "title": "Remove the stale TODO on PostgreSQL lookup_cast_type {#pr-60393}",
+      "url": "https://github.com/rails/rails/pull/60393",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nPostgreSQL アダプタの `lookup_cast_type` を「Rails 8.1 以降で private にする」という古い TODO コメントだけを削除した PRです。メソッドは引き続き public のままで、挙動や挙動テストには一切影響しません。"
+    },
+    {
+      "number": 60336,
+      "title": "Fix adding a PostgreSQL extension array column with a default {#pr-60336}",
+      "url": "https://github.com/rails/rails/pull/60336",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "Halvanhelv",
+      "authorUrl": "https://github.com/Halvanhelv",
+      "summary": "1. 概要 (1-2文で)  \nPostgreSQL 拡張型（ltree / citext / hstore など）の「配列カラム + default」を追加すると `TypeError: can't quote Array` になる回 regress を修正する PRです。`lookup_cast_type` が未ロードの拡張型 OID に対して正しく型情報をロードしてからクォートするように変更されています。"
+    },
+    {
+      "number": 60368,
+      "title": "Close the response body when the router passes a cascaded response {#pr-60368}",
+      "url": "https://github.com/rails/rails/pull/60368",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "gmcgibbon",
+      "authorUrl": "https://github.com/gmcgibbon",
+      "summary": "1. 概要 (1-2文で)  \nRails のルータ (`ActionDispatch::Journey::Router#serve`) が `X-Cascade: \"pass\"` を返したレスポンスをスキップするときに、レスポンスボディを `close` しておらずリソースリークが起き得た問題を修正する PR です。Rack SPEC に従い、「サーバに返さないレスポンスボディ」は必ず `close` するようにし、特に `Rack::Lock` などでロックが解放されない不具合を防ぎます。"
+    },
+    {
+      "number": 60381,
+      "title": "Handle nil adapter on async query fallback checkout failures {#pr-60381}",
+      "url": "https://github.com/rails/rails/pull/60381",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "Halvanhelv",
+      "authorUrl": "https://github.com/Halvanhelv",
+      "summary": "1. 概要 (1-2文で)  \n非同期クエリのフォールバック実行（同期側）で接続取得に失敗した際、`@adapter` が `nil` のまま後続処理が走って `NoMethodError` で本来のエラーが隠れてしまう問題を修正した PR です。接続チェックアウトに失敗した場合に、意図的に「もう再実行もログ記録もしない完了状態」としてマークし、本来の接続エラーをそのまま呼び出し側に伝播させます。"
+    },
+    {
+      "number": 60386,
+      "title": "Don't carry over `marked_for_destruction?` to a duplicated record {#pr-60386}",
+      "url": "https://github.com/rails/rails/pull/60386",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`dup` で複製した Active Record オブジェクトに、元オブジェクトの `marked_for_destruction?` フラグがコピーされてしまう問題を修正し、複製レコードが意図せず「削除対象」として扱われないようにしたPRです。これにより、autosave付き関連に `dup` したレコードを追加したときに、保存時に勝手に破棄される・バリデーションを飛ばしてしまうといった不具合が解消されます。"
+    },
+    {
+      "number": 60332,
+      "title": "Fix skipped counter cache decrements after a dependent destroy {#pr-60332}",
+      "url": "https://github.com/rails/rails/pull/60332",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "RemiKG",
+      "authorUrl": "https://github.com/RemiKG",
+      "summary": "1. 概要 (1-2文で)  \n親レコードの `dependent: :destroy` による削除がロールバックされたり、一部だけ失敗したり、レコード複製が行われた場合に、「カウンターキャッシュが 1 多いままになる」不整合バグを修正した PR です。  \nロールバックや複製時に、子レコード側に残ってしまっていた「関連経由で destroy 済み」という内部フラグを正しくクリアすることで、カウンターキャッシュのデクリメントがスキップされないようにしています。"
+    },
+    {
+      "number": 60244,
+      "title": "Don't mark a has_many as loaded from a cached counter of 0 {#pr-60244}",
+      "url": "https://github.com/rails/rails/pull/60244",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "tbsvttr",
+      "authorUrl": "https://github.com/tbsvttr",
+      "summary": "1. 概要 (1–2文で)  \n`has_many` に counter cache が付いていて値が 0 のとき、`size` / `empty?` / `any?` 呼び出しによって関連が「空としてロード済み」と誤って扱われ、後続の `to_a` / `each` / `first` が DB を読まずに空を返してしまうバグを修正する PR です。  \ncounter cache の値が 0 であっても「DB から 0 件と確認できた」とはみなさず、実際のレコード読み込み時には必ずクエリを発行するよう挙動を修正しています。"
+    },
+    {
+      "number": 59724,
+      "title": "Fix ProxyConnectionPool#with_connection clearing a sticky lease set by #lease_connection {#pr-59724}",
+      "url": "https://github.com/rails/rails/pull/59724",
+      "mergedAt": "2026-12-11T00:00:00.000Z",
+      "author": "kehra",
+      "authorUrl": "https://github.com/kehra",
+      "summary": "1. 概要 (1-2文で)  \nProxyConnectionPool（Ractor 用のプロキシ接続プール）の `with_connection` が、事前に `lease_connection` で確保された「sticky（恒久）」なリースを誤って解放してしまうバグを修正した PR です。実際の ConnectionPool と同じ挙動になるよう修正し、その回帰テストを追加しています。"
+    },
     {
       "number": 60374,
       "title": "Backport #57037 to 8-1-stable {#pr-60374}",
@@ -163,294 +451,6 @@
       "author": "gmcgibbon",
       "authorUrl": "https://github.com/gmcgibbon",
       "summary": "1. 概要 (1-2文で)  \n`ActionDispatch::Journey::Router::Utils.normalize_path` が「連続したスラッシュを 1 つに潰す」挙動を既に持っていたことを、ドキュメントとテストで明示した PR です。コードの挙動変更は一切なく、仕様をはっきりさせるためのドキュメント・テスト追加のみです。"
-    },
-    {
-      "number": 60357,
-      "title": "Backport #60354 to 8-0-stable {#pr-60357}",
-      "url": "https://github.com/rails/rails/pull/60357",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.0 系の Active Storage に対して、本家 PR #60354 の修正がバックポートされています。既存の blob に添付されたファイルが別の処理で上書きされてしまう不具合を防ぐための修正と、その挙動を保証するテスト追加が主な内容です。"
-    },
-    {
-      "number": 60356,
-      "title": "Backport #60354 to 8-1-stable {#pr-60356}",
-      "url": "https://github.com/rails/rails/pull/60356",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1系（8-1-stable）に対して、Active Storage::Blob まわりのバグ修正 PR (#60354) をバックポートした PR です。既存の Blob に紐づくファイルが誤って上書きされてしまう問題を防ぐための修正と、その回帰テスト、CHANGELOG 追記が含まれています。"
-    },
-    {
-      "number": 60345,
-      "title": "hotfix: skip JSON_SCHEMA_VALID on unsupported MySQL/MariaDB. {#pr-60345}",
-      "url": "https://github.com/rails/rails/pull/60345",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "ruyrocha",
-      "authorUrl": "https://github.com/ruyrocha",
-      "summary": "1. 概要 (1-2文で)  \nMySQL / MariaDB の古いバージョンでテストが落ちていた `JSON_SCHEMA_VALID` を使うチェック制約テストについて、サーバーのバージョンに応じてスキップするようにしたテスト専用のホットフィックスです。Active Record 本体の挙動は変えず、テストスイートを対応 DB バージョンでグリーンに保つための変更です。"
-    },
-    {
-      "number": 60351,
-      "title": "Don't drop a transaction that already sent queries when reconnecting {#pr-60351}",
-      "url": "https://github.com/rails/rails/pull/60351",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nトランザクション中に接続が切れた場合に、既にクエリを発行しているトランザクションを暗黙に捨ててしまう挙動を修正し、「復元不可能な状態なら再接続ではなくエラーを投げてロールバックに任せる」ようにした PR です。これにより、特にトランザクションを使ったテストで、意図せずコミットされたデータが後続テストにリークする問題を防ぎます。"
-    },
-    {
-      "number": 60354,
-      "title": "Save the composed blob before writing its file to the service {#pr-60354}",
-      "url": "https://github.com/rails/rails/pull/60354",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "gmcgibbon",
-      "authorUrl": "https://github.com/gmcgibbon",
-      "summary": "1. 概要 (1–2文で)  \n`ActiveStorage::Blob.compose` の処理順序を見直し、「サービス(ストレージ)にファイルを書き込む前に Blob レコードを保存する」ように変更した PRです。これにより、保存失敗時にストレージ上に孤立ファイルが残る問題や、既存 Blob と同じ key を指定した場合にそのファイルが上書きされる問題を防ぎます。"
-    },
-    {
-      "number": 60353,
-      "title": "Backport #60349 to 8-0-stable {#pr-60353}",
-      "url": "https://github.com/rails/rails/pull/60353",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.0 系の安定ブランチに、SAVEPOINT 周りのトランザクション制御を修正する PR (#60349) をバックポートしたものです。トランザクション内部での SAVEPOINT の張り方・復元の挙動を整理し、例外ハンドリングや接続障害検知が期待どおりに動くようにしています。"
-    },
-    {
-      "number": 60352,
-      "title": "Backport #60349 to 8-1-stable {#pr-60352}",
-      "url": "https://github.com/rails/rails/pull/60352",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 の安定ブランチに対して、トランザクション内の SAVEPOINT 処理を修正する変更 (#60349) をバックポートした PR です。トランザクション自身の SAVEPOINT を「復元可能なまま」に保ちつつ、アプリ側が発行する SAVEPOINT による「トランザクションの汚れ」とを正しく分離し、例外ハンドリングも含めた挙動を安定させています。"
-    },
-    {
-      "number": 57137,
-      "title": "Add `ActiveSupport::Duration#in_quarters` {#pr-57137}",
-      "url": "https://github.com/rails/rails/pull/57137",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "seanpdoyle",
-      "authorUrl": "https://github.com/seanpdoyle",
-      "summary": "1. 概要 (1-2文で)  \n`ActiveSupport::Duration` に、期間を「四半期数(quarter)」として取得する `#in_quarters` メソッドが追加されました。これにより、`months` や `years` などの Duration を四半期単位に正規化して扱えるようになります。"
-    },
-    {
-      "number": 60275,
-      "title": "Preserve the storage service in structured events {#pr-60275}",
-      "url": "https://github.com/rails/rails/pull/60275",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "yorzi",
-      "authorUrl": "https://github.com/yorzi",
-      "summary": "1. 概要 (1–2文で)  \nActive Storage の構造化イベントからストレージサービス名（Disk, Mirror など）が抜け落ちていた回帰を修正し、ログやイベントから再びどのサービスが使われたか分かるようにした PR です。`main` ブランチ限定の未リリース不具合であり、既存リリース(8.1など)には影響しません。"
-    },
-    {
-      "number": 60347,
-      "title": "fix: ractors test that disabled eager loading before ractorize! {#pr-60347}",
-      "url": "https://github.com/rails/rails/pull/60347",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "ruyrocha",
-      "authorUrl": "https://github.com/ruyrocha",
-      "summary": "1. 概要 (1-2文で)  \nRails の Ractors 関連テストが、`ractorize!` に「eager_load 必須」という新しい制約と衝突して落ちていたのを、テスト側を修正して整合を取った PRです。アプリ本体の挙動変更はなく、`ApplicationTests::RactorsTest` のテスト条件だけが更新されています。"
-    },
-    {
-      "number": 60329,
-      "title": "Fix enum predicates on encrypted attributes {#pr-60329}",
-      "url": "https://github.com/rails/rails/pull/60329",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "kha-wogi",
-      "authorUrl": "https://github.com/kha-wogi",
-      "summary": "1. 概要 (1-2文で)  \n`encrypts` が付いた enum 属性に対して、`published?` などの enum プレディケットメソッドが常に `false` を返していた不具合を修正する PR です。暗号化されている enum でも、非暗号化と同様に正しく高速にプレディケットが動作するよう、`ActiveRecord::Enum` 周りの実装が見直されています。"
-    },
-    {
-      "number": 60338,
-      "title": "Fix last and second_to_last on distinct_on relations {#pr-60338}",
-      "url": "https://github.com/rails/rails/pull/60338",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "ken3ypa",
-      "authorUrl": "https://github.com/ken3ypa",
-      "summary": "1. 概要 (1-2文で)  \n`distinct_on` を使ったクエリに対して `last`, `last(n)`, `second_to_last` を呼び出したときに、リレーションに含まれないレコードを返す可能性があったバグを修正しています。`distinct_on` が指定されている場合は、`reverse_order` による最適化をやめてレコードをロードした上で末尾を取得するように変更されました。"
-    },
-    {
-      "number": 60349,
-      "title": "Keep an application's savepoint from being lost by a restart or restore {#pr-60349}",
-      "url": "https://github.com/rails/rails/pull/60349",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nアプリケーションが自前で作成した SAVEPOINT が、接続の再確立（reconnect / restart / restore）を挟むと失われてしまう問題を修正した PR です。内部用のトランザクション SAVEPOINT と、アプリケーションが利用する公開 API の SAVEPOINT を振る舞いとして分離し、前者だけを「クリーンなまま」扱うようにしています。"
-    },
-    {
-      "number": 60285,
-      "title": "Honor MySQL `algorithm:` and `lock:` when removing a reference {#pr-60285}",
-      "url": "https://github.com/rails/rails/pull/60285",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "bastin27",
-      "authorUrl": "https://github.com/bastin27",
-      "summary": "1. 概要 (1-2文で)  \nMySQL アダプタで `remove_reference` を使ったときに、これまで無視されていた `algorithm:` と `lock:` オプションを正しく `ALTER TABLE ... DROP COLUMN` に反映する変更です。あわせて、無効な値が渡された場合には `remove_column` と同様に `ArgumentError` を発生させるような一貫した挙動になります。"
-    },
-    {
-      "number": 60337,
-      "title": "Improve the type of Array#including {#pr-60337}",
-      "url": "https://github.com/rails/rails/pull/60337",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "fxn",
-      "authorUrl": "https://github.com/fxn",
-      "summary": "1. 概要 (1-2文で)  \nこのPRでは、Active Support が拡張する `Array#including` メソッドの型シグネチャ（型注釈）がより正確になるように修正されています。実装ロジックは変えず、型レベルでの「戻り値の型推論の精度」を高める変更です。"
-    },
-    {
-      "number": 60335,
-      "title": "Annotate predicates in AS {#pr-60335}",
-      "url": "https://github.com/rails/rails/pull/60335",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "fxn",
-      "authorUrl": "https://github.com/fxn",
-      "summary": "1. 概要 (1-2文で)  \nActive Support 内の「述語メソッド (〜?)」に対して、戻り値がシングルトン（true/false など特定クラスの単一インスタンス）であることを型注釈で明示しつつ、テスト・ドキュメントの表記もそれに揃えた PR です。あわせて、`TimeZone#match?` の引数名を実際の仕様に合わせてリネームするなど、公開インターフェースの意図をより明確にしています。"
-    },
-    {
-      "number": 60334,
-      "title": "Backport #60330 to 8-0-stable {#pr-60334}",
-      "url": "https://github.com/rails/rails/pull/60334",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.0-stable ブランチに対して、トランザクション関連の計装(Instrumentation)が再接続時に壊れる問題を修正した PR (#60330) をバックポートしたものです。トランザクション周りの内部実装を少し修正し、その動作を検証するためのアダプタテストを追加しています。"
-    },
-    {
-      "number": 60333,
-      "title": "Backport #60330 to 8-1-stable {#pr-60333}",
-      "url": "https://github.com/rails/rails/pull/60333",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系（8-1-stable ブランチ）に、トランザクションのインストゥルメンテーションまわりの修正 (#60330) をバックポートした PR です。再接続時に `InstrumentationAlreadyStartedError` が発生してしまう問題を修正し、その挙動を担保するテストが追加されています。"
-    },
-    {
-      "number": 60331,
-      "title": "Fix parallel tests hanging when a worker dies before it registers {#pr-60331}",
-      "url": "https://github.com/rails/rails/pull/60331",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails の並列テスト実行機構で「ワーカーが `start_worker` を呼ぶ前に死ぬ」「起動が遅れたワーカーがテスト中に死ぬ」といったケースで、テストがハングしたりテスト結果が消失したりする 2 つのバグを修正した PR です。  \nワーカーのライフサイクル管理を「fork 直後から親プロセス側で一元管理」するように変更し、全テストが必ず何らかの結果にカウントされ、シャットダウンが完了することを TLA+ モデルで確認しています。"
-    },
-    {
-      "number": 60325,
-      "title": "Disallow distinct_on in update_all and delete_all {#pr-60325}",
-      "url": "https://github.com/rails/rails/pull/60325",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "ken3ypa",
-      "authorUrl": "https://github.com/ken3ypa",
-      "summary": "1. 概要 (1-2文で)  \n`ActiveRecord::Relation#distinct_on` を使ったリレーションに対して `update_all` / `delete_all` を呼び出した場合、これまで無視されていた `distinct_on` を「禁止対象」にし、例外を発生させるようにした PR です。`distinct` と同様の振る舞いに揃えることで、意図しない大量更新・削除を防ぎます。"
-    },
-    {
-      "number": 60330,
-      "title": "Don't send a restored SAVEPOINT twice {#pr-60330}",
-      "url": "https://github.com/rails/rails/pull/60330",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails の ActiveRecord において、接続再確立 (`reconnect!(restore_transactions: true)`) 時に SAVEPOINT が二重に送信されてエラーになるバグを修正した PR です。トランザクションの復元処理と「遅延マテリアライズ（lazy transactions）」が干渉し、復元済みの SAVEPOINT をもう一度送ってしまう問題を、ガードフラグの扱いを見直すことで解消しています。"
-    },
-    {
-      "number": 60328,
-      "title": "Backport #60324 to 8-0-stable {#pr-60328}",
-      "url": "https://github.com/rails/rails/pull/60328",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1–2文で)  \nRails 8.0-stable ブランチに対し、autosave 関連のテストが他テストへ副作用（レコードの取り残し）を与えていた不具合修正 (#60324) をバックポートした PR です。PostgreSQL 環境で特定のテスト順序・シード時にだけ発生していたテスト失敗を解消しています。"
-    },
-    {
-      "number": 60327,
-      "title": "Backport #60324 to 8-1-stable {#pr-60327}",
-      "url": "https://github.com/rails/rails/pull/60327",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、Rails本体のPR #60324 を 8-1-stable ブランチにバックポートし、Active Record の autosave 関連テストが PostgreSQL で順番によって失敗する問題（テストデータリーク）を修正するものです。テスト `TestDestroyAsPartOfAutosaveAssociation` の後処理不足により、後続の autosave テストの期待値が崩れていたのを解消しています。"
-    },
-    {
-      "number": 60323,
-      "title": "Fail parallel test runs when a worker exits with a non-zero status {#pr-60323}",
-      "url": "https://github.com/rails/rails/pull/60323",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1–2文で)  \nRails の並列テスト実行において、ワーカー子プロセスが非ゼロステータスで終了した場合にテストが「成功扱い」になってしまう問題を修正し、必ずテスト失敗として扱うようにした PR です。これにより、assert 失敗や `NotImplementedError`、`exit!`、OOM・segfault などでワーカーが異常終了しても、テストラン全体が正しく失敗で終了します。"
-    },
-    {
-      "number": 60322,
-      "title": "Backport #60319 to 8-0-stable {#pr-60322}",
-      "url": "https://github.com/rails/rails/pull/60322",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.0 系（8-0-stable）に対して、トランザクションと SAVEPOINT 周りの不具合修正 (#60319) をバックポートした PR です。`SAVEPOINT` 実行経路やテスト用ヘルパーを 8-0-stable の実装に合わせて調整し、複数アダプタでの動作検証も含めて整えています。"
-    },
-    {
-      "number": 60321,
-      "title": "Backport #60319 to 8-1-stable {#pr-60321}",
-      "url": "https://github.com/rails/rails/pull/60321",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系の `8-1-stable` ブランチに対して、トランザクションと SAVEPOINT の扱いに関する修正 (#60319) をバックポートした PR です。SAVEPOINT 発行時の内部処理を修正し、それに対応するテストと CHANGELOG の更新を行っています。"
-    },
-    {
-      "number": 60324,
-      "title": "Delete leaked treasures and price estimates in the autosave teardown {#pr-60324}",
-      "url": "https://github.com/rails/rails/pull/60324",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \n`TestDestroyAsPartOfAutosaveAssociation` のテスト teardown で、作成した Treasure と PriceEstimate レコードを明示的に削除するようにして、DB にレコードが「漏れ」た結果ほかの autosave 関連テストが不安定になる問題を修正する PR です。トランザクションテストを使っていないために発生していたテストデータ汚染を防ぎます。"
-    },
-    {
-      "number": 60320,
-      "title": "Fix parallel tests hanging when a worker dies with tests left in its queue {#pr-60320}",
-      "url": "https://github.com/rails/rails/pull/60320",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails の parallel tests 実行時に、テストワーカーが異常終了した際、残りテストがそのワーカーのキューに残ったままになることでシャットダウン処理がハングする問題を修正した PR です。ワーカーの死活監視とキューのドレイン処理のタイミングを見直し、テスト実行終了時に永遠に待ち続けないようにしています。"
-    },
-    {
-      "number": 60319,
-      "title": "Don't let a SAVEPOINT dirty its transaction {#pr-60319}",
-      "url": "https://github.com/rails/rails/pull/60319",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \n`reconnect!(restore_transactions: true)` 実行時に、サーバ側で `SAVEPOINT` が消えていた場合でもトランザクション状態が正しく復元されるよう、`SAVEPOINT` 発行時にトランザクションを「dirty」にしないようにした修正です。これにより、アプリケーションのトランザクションブロック内と DB 側のトランザクション状態の食い違いで、意図せず即時コミットされてしまうバグを防ぎます。"
-    },
-    {
-      "number": 60318,
-      "title": "Backport #42724 to 8-0-stable {#pr-60318}",
-      "url": "https://github.com/rails/rails/pull/60318",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1–2文で)  \nRails 8.0-stable ブランチに対して、既存 PR #42724 の修正がバックポートされたものです。`has_many :through` の autosave 周りの不具合を防ぐためのバグ修正と、それを保証するリグレッションテスト追加が主な内容です。"
-    },
-    {
-      "number": 60317,
-      "title": "Backport #42724 to 8-1-stable {#pr-60317}",
-      "url": "https://github.com/rails/rails/pull/60317",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系ブランチ（8-1-stable）に対して、本家 PR #42724 の修正をそのままバックポートしたものです。`has_many :through` の autosave 関連の不具合を修正し、その挙動を保証する回帰テストが追加されています。"
-    },
-    {
-      "number": 59730,
-      "title": "Fix a worker whose `parallelize_teardown` raises not failing the test run {#pr-59730}",
-      "url": "https://github.com/rails/rails/pull/59730",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "azmi2409",
-      "authorUrl": "https://github.com/azmi2409",
-      "summary": "1. 概要 (1-2文で)  \n`parallelize_teardown` 中に例外を投げたワーカーが異常終了してもテスト全体が「成功」と報告されてしまう不具合が修正されました。  \nこれにより、並列テストのクリーンアップで発生したエラーも確実にテスト失敗としてカウントされ、プロセスの終了コードも非ゼロになります。"
     }
   ]
 }
