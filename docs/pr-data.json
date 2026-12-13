@@ -1,7 +1,106 @@
 {
-  "lastUpdated": "2026-12-12T00:21:28.982Z",
+  "lastUpdated": "2026-12-13T00:12:12.854Z",
   "totalCount": 50,
   "items": [
+    {
+      "number": 60395,
+      "title": "Cache association depths per Ractor {#pr-60395}",
+      "url": "https://github.com/rails/rails/pull/60395",
+      "mergedAt": "2026-12-12T00:00:00.000Z",
+      "author": "yshmarov",
+      "authorUrl": "https://github.com/yshmarov",
+      "summary": "1. 概要 (1-2文で)  \nRails の ActiveRecord において、トランザクションコミット時に利用している DeadlockPreventionOrder の「関連（association）の深さ」キャッシュを、クラス変数ではなく Ractor ごとのローカルストレージに保持するよう変更し、非メイン Ractor からトランザクションをコミットした際に発生していた `Ractor::IsolationError` を解消する PR です。  \nRactor 化されたアプリでワーカー Ractor からレコードをコミットしても安全に動作するようになります。"
+    },
+    {
+      "number": 60471,
+      "title": "Load DRb only when tests run in parallel processes {#pr-60471}",
+      "url": "https://github.com/rails/rails/pull/60471",
+      "mergedAt": "2026-12-12T00:00:00.000Z",
+      "author": "amatsuda",
+      "authorUrl": "https://github.com/amatsuda",
+      "summary": "1. 概要 (1-2文で)  \nDRb（`drb` / `drb/unix`）の読み込みを「プロセス並列実行が実際に使われたとき」に限定する変更です。これにより、プロセス並列化を使わないテスト実行ではDRbがロードされず、不要な依存やオーバーヘッドが減ります。"
+    },
+    {
+      "number": 60450,
+      "title": "Don't confirm a Redis subscription once the listener was shut down {#pr-60450}",
+      "url": "https://github.com/rails/rails/pull/60450",
+      "mergedAt": "2026-12-12T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRedis を使った Action Cable のサブスクリプションで、Listener が shutdown 済み（停止処理中/停止後）なのにクライアント側に `confirm_subscription` が送られてしまうケースを防ぐバグ修正です。停止済みリスナーに対してはサブスクリプション確定コールバックを実行しないようにし、テストと CHANGELOG が更新されています。"
+    },
+    {
+      "number": 60448,
+      "title": "Keep `try_make_shareable` warnings and `AdapterNotFound` on Ruby 4.1 {#pr-60448}",
+      "url": "https://github.com/rails/rails/pull/60448",
+      "mergedAt": "2026-12-12T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nRuby 4.1（Ruby master）での `Ractor.make_shareable` の挙動変更に追随し、Rails 側で従来通り `try_make_shareable` の警告と `ActiveRecord::AdapterNotFound` が発生するように修正した PRです。Ractor 用の shareable 化処理と Ractor 対応コネクションハンドラの例外処理を Ruby の仕様変更に合わせて調整しています。"
+    },
+    {
+      "number": 60432,
+      "title": "Quote the role name in PostgreSQLAdapter#session_auth= {#pr-60432}",
+      "url": "https://github.com/rails/rails/pull/60432",
+      "mergedAt": "2026-12-12T00:00:00.000Z",
+      "author": "gmcgibbon",
+      "authorUrl": "https://github.com/gmcgibbon",
+      "summary": "1. 概要 (1-2文で)  \nPostgreSQLAdapter の `session_auth=` が、渡されたロール名をそのまま `SET SESSION AUTHORIZATION` に埋め込んでいた問題に対し、ロール名を識別子としてクオートするように修正された PR です。これにより、スペースや大文字を含むロール名を安全かつ意図どおりに扱えるようになりつつ、`DEFAULT` キーワードだけは従来どおり特別扱いされます。"
+    },
+    {
+      "number": 60434,
+      "title": "Don't mutate the options hash passed to the cookie jar {#pr-60434}",
+      "url": "https://github.com/rails/rails/pull/60434",
+      "mergedAt": "2026-12-12T00:00:00.000Z",
+      "author": "gmcgibbon",
+      "authorUrl": "https://github.com/gmcgibbon",
+      "summary": "1. 概要 (1-2文で)  \n`ActionDispatch::Cookies::CookieJar` の `#[]=`, `#delete`, `#deleted?` が「渡された options ハッシュをその場で書き換えていた」問題を修正し、呼び出し側のハッシュを変更しないようにした PR です。これにより、`domain: :all` を再利用したり `freeze` したオプションハッシュを渡しても安全に扱えるようになります。"
+    },
+    {
+      "number": 60442,
+      "title": "Shut the pub/sub adapter down before the executor on server restart {#pr-60442}",
+      "url": "https://github.com/rails/rails/pull/60442",
+      "mergedAt": "2026-12-12T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRails の Action Cable において、開発環境などで `ActionCable::Server::Base#restart` が実行される際のシャットダウン順序を修正し、Redis Pub/Sub リスナーが `Concurrent::RejectedExecutionError` でクラッシュする問題を防ぐ変更です。具体的には、これまで「実行器（executor）→ Pub/Sub アダプタ」の順だった停止処理を、「Pub/Sub アダプタ→ executor」の順に入れ替えています。"
+    },
+    {
+      "number": 60441,
+      "title": "Keep the Redis adapter's listener stopped after a shutdown {#pr-60441}",
+      "url": "https://github.com/rails/rails/pull/60441",
+      "mergedAt": "2026-12-12T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nAction Cable の Redis アダプタにおいて、`Listener#shutdown` 実行後に再びリスナー用スレッドが勝手に復活しないよう挙動を修正し、開発環境などでの `ActionCable.server.restart` 時に「捨てられたアダプタがスレッドと Redis pub/sub 接続を持ち続ける」不具合を防ぐ PR です。  \nこれにより、再起動を繰り返すプロセスでのスレッド／Redis 接続リークや、再起動周りのクラッシュが解消されます（ただし完全な安全性には対になる PR #60442 も必要）。"
+    },
+    {
+      "number": 60439,
+      "title": "Fix the remaining Relation methods on distinct_on relations {#pr-60439}",
+      "url": "https://github.com/rails/rails/pull/60439",
+      "mergedAt": "2026-12-12T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \n`distinct_on` を使った Relation に対して、まだ挙動が破綻していた各種メソッド（find 系、集計、first/second、reverse_order、eager_load など）を一括で修正し、「実際に返るレコード集合」と矛盾しないようにした PR です。  \nあわせて、PostgreSQL 以外のアダプタでも `DISTINCT ON` の前提条件（ORDER BY の先頭が distinct_on カラムであること）を統一し、危険な操作（update_all 等）はエラーにするようにしています。"
+    },
+    {
+      "number": 60397,
+      "title": "Fix find_each and in_batches on distinct_on relations {#pr-60397}",
+      "url": "https://github.com/rails/rails/pull/60397",
+      "mergedAt": "2026-12-12T00:00:00.000Z",
+      "author": "sachinsujjainkar",
+      "authorUrl": "https://github.com/sachinsujjainkar",
+      "summary": "1. 概要 (1-2文で)  \n`distinct_on` を指定した ActiveRecord リレーションに対して `find_each` / `find_in_batches` / `in_batches` が正しく動かない不具合を修正し、全DBアダプタ（PostgreSQL / MySQL / SQLite）で安全にバッチ処理できるようにしたPRです。`distinct_on` の適用結果を一度サブクエリに閉じ込め、その結果集合に対してバッチ分割用のカーソルを適用する方式に変更しています。"
+    },
+    {
+      "number": 60427,
+      "title": "Fix include? on distinct_on relations {#pr-60427}",
+      "url": "https://github.com/rails/rails/pull/60427",
+      "mergedAt": "2026-12-12T00:00:00.000Z",
+      "author": "ken3ypa",
+      "authorUrl": "https://github.com/ken3ypa",
+      "summary": "1. 概要 (1-2文で)  \n`distinct_on` を使った Relation に対して `include?` を呼び出したとき、実際には結果セットに含まれないレコードにも `true` を返してしまう不具合が修正されました。`limit` や `offset` と同様に、`distinct_on` が指定されている場合はメンバーシップ判定を DB ではなく既にロード済みの `records` に対して行うように変更されています。"
+    },
     {
       "number": 60422,
       "title": "Close the Redis listener's races on connect, acknowledgement and shutdown {#pr-60422}",
@@ -352,105 +451,6 @@
       "author": "carlosdanielpohlod",
       "authorUrl": "https://github.com/carlosdanielpohlod",
       "summary": "1. 概要 (1-2文で)  \n`ActiveSupport::CurrentAttributes` で、親クラスに後から追加した `default` 値が、すでに独自の `defaults` コピーを持っているサブクラスにも反映されるようにした修正です。サブクラス側で自前定義している属性は上書きせず、足りない分だけ親の `default` をマージします。"
-    },
-    {
-      "number": 60358,
-      "title": "Pass attachments added to a parent down to existing subclasses {#pr-60358}",
-      "url": "https://github.com/rails/rails/pull/60358",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "carlosdanielpohlod",
-      "authorUrl": "https://github.com/carlosdanielpohlod",
-      "summary": "1. 概要 (1-2文で)  \nActive Storage の `has_one_attached` / `has_many_attached` で、親クラスに後から追加した添付定義が、既に独自の添付定義を持っているサブクラスにも正しく伝播されるようにした修正です。STIや継承を使うモデル階層で、添付の反映漏れが起きないようになります。"
-    },
-    {
-      "number": 60366,
-      "title": "Backport #60362 to 8-1-stable {#pr-60366}",
-      "url": "https://github.com/rails/rails/pull/60366",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系ブランチ（8-1-stable）に対して、本家 PR #60362 の内容をバックポートし、リダイレクト周りの挙動を修正して `UnsafeRedirectError` を適切に発生させるようにした変更です。これに伴い、CHANGELOG 追記とテストケースの追加が行われています。"
-    },
-    {
-      "number": 60367,
-      "title": "Backport #60362 to 8-0-stable {#pr-60367}",
-      "url": "https://github.com/rails/rails/pull/60367",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.0 系ブランチ (8-0-stable) に対して、main ブランチの PR #60362 で行われた「不正なリダイレクトヘッダ検知の強化」をバックポートした PR です。`Location` ヘッダのバリデーションに使われる正規表現を修正し、新たに追加されたテストが 8-0-stable でも通るようにしています。"
-    },
-    {
-      "number": 60362,
-      "title": "Reject the DEL (0x7F) control character in redirect_to URLs {#pr-60362}",
-      "url": "https://github.com/rails/rails/pull/60362",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "gmcgibbon",
-      "authorUrl": "https://github.com/gmcgibbon",
-      "summary": "1. 概要 (1-2文で)  \n`redirect_to` が Location ヘッダに含めてはいけない制御文字をチェックする際に、RFC 7230 §3.2.6 で禁止されている `DEL` (0x7F) が漏れていた問題を修正した PR です。今後は `DEL` を含む URL へ `redirect_to` すると `ActionController::Redirecting::UnsafeRedirectError` が発生します。"
-    },
-    {
-      "number": 50124,
-      "title": "Introduce `label_text` form helper {#pr-50124}",
-      "url": "https://github.com/rails/rails/pull/50124",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "seanpdoyle",
-      "authorUrl": "https://github.com/seanpdoyle",
-      "summary": "1. 概要 (1-2文で)  \n`label_text` という新しいフォームヘルパが追加され、`label` / `label_tag` が内部で自動決定していた「ラベルのテキスト部分だけ」を取得できるようになりました。これにより、`aria-label` などラベル要素を直接描画しないケースで、I18n 連動済みのラベル文言を安全に再利用できます。"
-    },
-    {
-      "number": 60363,
-      "title": "Fix parallel tests hanging when a worker stops early {#pr-60363}",
-      "url": "https://github.com/rails/rails/pull/60363",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails の並列テスト実行時に、ワーカーが例外などで途中終了するとテスト全体がハングしてしまう問題を修正した PR です。途中で止まったワーカーを正しく「異常終了」として検知・報告し、サーバー側が正常に終了処理できるようにしています。"
-    },
-    {
-      "number": 60365,
-      "title": "Backport #60361 to 8-0-stable {#pr-60365}",
-      "url": "https://github.com/rails/rails/pull/60365",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.0 系ブランチ (8-0-stable) に、Action View の `TagHelper#token_list` が不正な UTF-8 バイト列で例外を起こさないようにする修正 (#60361) をバックポートした PR です。`token_list` が扱う文字列に不正なエンコーディングが含まれていても安全に処理できるようになります。"
-    },
-    {
-      "number": 60364,
-      "title": "Backport #60361 to 8-1-stable {#pr-60364}",
-      "url": "https://github.com/rails/rails/pull/60364",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1系（8-1-stable）に対して、本家PR #60361 の修正をバックポートしたものです。`ActionView::Helpers::TagHelper#token_list` が、無効なUTF-8バイト列を含む入力で `ArgumentError: invalid byte sequence in UTF-8` を起こさないようにするバグ修正です。"
-    },
-    {
-      "number": 40525,
-      "title": "Extend CSP DSL to support both Content-Security-Policy and Content-Security-Policy-Report-Only headers {#pr-40525}",
-      "url": "https://github.com/rails/rails/pull/40525",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "pragmaticsc",
-      "authorUrl": "https://github.com/pragmaticsc",
-      "summary": "1. 概要 (1-2文で)  \nRails の CSP DSL が拡張され、`Content-Security-Policy`（強制）と `Content-Security-Policy-Report-Only`（レポート専用）を**同時にかつ別ポリシーで**送れるようになりました。これにより、既存ポリシーを維持しつつ、新しいより厳しいポリシーを「レポート専用」で安全にロールアウトできます。"
-    },
-    {
-      "number": 60361,
-      "title": "`token_list`: don't raise on invalid UTF-8 from character references {#pr-60361}",
-      "url": "https://github.com/rails/rails/pull/60361",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "gmcgibbon",
-      "authorUrl": "https://github.com/gmcgibbon",
-      "summary": "1. 概要 (1-2文で)  \nRails 7.1 以降で導入された `token_list` / `class_names` が、「無効な UTF-8 にデコードされる文字参照」（例: `&#xD800;`）を含む場合に `ArgumentError: invalid byte sequence in UTF-8` を投げていた不具合を修正した PRです。今後はそのような値は例外を出さず、「元の文字列を維持したまま、HTML としてエスケープして出力」する挙動に統一されます。"
-    },
-    {
-      "number": 60360,
-      "title": "Document and test that normalize_path collapses repeated slashes {#pr-60360}",
-      "url": "https://github.com/rails/rails/pull/60360",
-      "mergedAt": "2026-12-10T00:00:00.000Z",
-      "author": "gmcgibbon",
-      "authorUrl": "https://github.com/gmcgibbon",
-      "summary": "1. 概要 (1-2文で)  \n`ActionDispatch::Journey::Router::Utils.normalize_path` が「連続したスラッシュを 1 つに潰す」挙動を既に持っていたことを、ドキュメントとテストで明示した PR です。コードの挙動変更は一切なく、仕様をはっきりさせるためのドキュメント・テスト追加のみです。"
     }
   ]
 }
