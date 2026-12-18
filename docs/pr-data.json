@@ -1,7 +1,268 @@
 {
-  "lastUpdated": "2026-12-17T00:26:38.375Z",
+  "lastUpdated": "2026-12-18T00:18:54.929Z",
   "totalCount": 50,
   "items": [
+    {
+      "number": 60697,
+      "title": "Freeze some more constants that may be read from Ractors {#pr-60697}",
+      "url": "https://github.com/rails/rails/pull/60697",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "jhawthorn",
+      "authorUrl": "https://github.com/jhawthorn",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、Ractor（マルチスレッド並列実行用の仕組み）から読み取られる可能性がある一部の定数を `freeze` し、「共有可能 (shareable)」なオブジェクトにすることで、Ractor対応・並行実行時の安全性を高める変更です。ミドルウェアやヘルパー内の「実行時に変更されない前提の定数」に対して明示的に `freeze` を追加しています。"
+    },
+    {
+      "number": 60696,
+      "title": "Don't memoize Journey::Nodes::Node#to_s once the node is frozen {#pr-60696}",
+      "url": "https://github.com/rails/rails/pull/60696",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "jhawthorn",
+      "authorUrl": "https://github.com/jhawthorn",
+      "summary": "1. 概要 (1-2文で)  \n`ActionDispatch::Journey::Nodes::Node#to_s` の結果を「freeze 済みのノードに対してはメモ化しない」ように変更した PR です。ルートセットを freeze した状態でも `inspect` などから `to_s` が呼ばれた際に問題なく動作するようにしつつ、既存のパフォーマンス最適化（メモ化）との両立を図っています。"
+    },
+    {
+      "number": 60695,
+      "title": "Keep encryption on an attribute redeclared after encrypts {#pr-60695}",
+      "url": "https://github.com/rails/rails/pull/60695",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \n`encrypts :name` のあとに `attribute :name, :string` などで同じ属性を再定義しても、暗号化が外れずに維持されるようにした PR です。  \n暗号化タイプを「最外層(outermost)」として扱う仕組みを Active Model に導入し、後から付く型やデコレーションとの優先関係を整理しています。"
+    },
+    {
+      "number": 50754,
+      "title": "Allow named variants to evaluate dynamic transformation options {#pr-50754}",
+      "url": "https://github.com/rails/rails/pull/50754",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "xjunior",
+      "authorUrl": "https://github.com/xjunior",
+      "summary": "1. 概要 (1-2文で)  \nActive Storage の「名前付きバリアント(named variants)」で、変換オプションを動的に評価できるようにした PR です。ユーザー入力やDBの値に基づいて、トリミング座標やウォーターマークなどをバリアント定義側から柔軟に指定できるようになります。"
+    },
+    {
+      "number": 60686,
+      "title": "Fix generated attribute methods for subclasses with a different table {#pr-60686}",
+      "url": "https://github.com/rails/rails/pull/60686",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "fuzzyrichie",
+      "authorUrl": "https://github.com/fuzzyrichie",
+      "summary": "1. 概要 (1-2文で)  \nActive Record の「スロットベースの属性リーダー生成」が、別テーブルを使うサブクラスで誤ったカラムを読む不具合を修正する PR です。  \n祖先クラスとサブクラスでテーブル・カラムレイアウトがずれた場合、祖先側はスロットではなく「カラム名ベース」で属性メソッドを生成するように切り替える変更が入っています。"
+    },
+    {
+      "number": 60694,
+      "title": "Annotate remaining predicates as `bool` {#pr-60694}",
+      "url": "https://github.com/rails/rails/pull/60694",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "fxn",
+      "authorUrl": "https://github.com/fxn",
+      "summary": "1. 概要 (1-2文で)  \nRails の各コンポーネントにある「真偽値を返すことが自明なメソッド（述語メソッド）」に対して、戻り値型を `bool` として型注釈するパッチです。これにより、Rails 公開インターフェイスの約 10% に型注釈が付き、型情報に基づいた解析・補完がしやすくなりました。"
+    },
+    {
+      "number": 60691,
+      "title": "Say in AGENTS.md that API docs are written in Markdown {#pr-60691}",
+      "url": "https://github.com/rails/rails/pull/60691",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "minuteman3",
+      "authorUrl": "https://github.com/minuteman3",
+      "summary": "1. 概要 (1-2文で)  \nAGENTS.md の「ドキュメントの書き方」説明を、実態に合わせて「APIドキュメントは Markdown で書く」と明示するように修正した PR です。あわせて、プライベートメソッドにコメントは不要であることや、内部向けの public メソッドは `:nodoc:` で非公開化する方針も追記しています。\n\n2. 変更内容の詳細  \n\n**主な修正点（AGENTS.md）**\n\n- 「API ドキュメントは YARD/RDoc 形式を使う」と読めていた記述を、\n  - 「API ドキュメントは Markdown 形式で書かれている」  \n  - Rails 側で `--markup=markdown` オプションを使って生成している  \n という実態に沿った説明へ更新。\n\n- ドキュメント対象に関する方針を明文化:\n  - **private メソッドには API ドキュメント用のコメントは不要**  \n    → どうせ公開 API ドキュメントに出ないため、RDoc/Markdown でしっかり整形する必要はない、という整理。\n  - **内部的にしか使わない public メソッドは `:nodoc:` で隠す**  \n    → 例:\n      ```ruby\n      class SomeInternalClass\n        # :nodoc:\n        def internal_api_only\n          # ...\n        end\n      end\n      ```\n      このように `:nodoc:` を付けることで、public だが外部向け API ではないメソッドを API ドキュメントから除外する、という方針をガイドラインに明記しています。\n\n- 背景として、過去の状況が説明文に反映:\n  - 以前は AGENTS.md の記述に従って RDoc 記法（`+name+`, `<tt>...</tt>` など）で書く人が多く、  \n    しかも private メソッドにまで RDoc 記法で書いていた。\n  - しかし、実際にはドキュメント生成時に `--markup=markdown` が使われており、#59641 でファイルごとの Markdown 指示コメント（`# :markup: markdown` 的なもの）は削除済み。\n  - それにもかかわらず古い記述が残っていたため、この PR で AGENTS.md を実態に合わせた。\n\n変更そのものは AGENTS.md への +3 / -1 行の軽微なテキスト修正のみです。\n\n3. 影響範囲・注意点  \n\n- **開発者・コントリビュータへの影響**\n  - Rails の API コメントを書くときは、**Markdown 記法を前提**に考えればよい、という指針が明確になります。\n  - RDoc 記法（`+code+`, `<tt>code</tt>` など）は今後も使わない方向が明示されるため、新規コントリビューションでは Markdown を使うべきです。\n  - private メソッドには原則としてドキュメントコメントを頑張って整える必要がないため、レビューで「private メソッドにも RDoc 記法で整形して書いてください」といった指摘は不要になります。\n  - 内部実装用の public メソッドに `:nodoc:` を付け忘れると、意図せず「公開 API」として見えてしまうので、**public だが対外的にサポートしないメソッドには `:nodoc:` を付ける**運用が改めて推奨されます。\n\n- **コードや挙動への影響**\n  - 実行時の挙動や API の仕様は一切変わりません。  \n    ドキュメントポリシー（文章）だけの変更です。\n  - テストや CHANGELOG の更新も不要と判断されており、今回の PR では追加されていません。\n\n4. 参考情報 (あれば)  \n\n- この PR が参照している過去の変更:\n  - #59641: per-file の Markdown 指示コメントを削除した PR  \n- 指摘のきっかけになったレビュー:\n  - https://github.com/rails/rails/pull/60684#discussion_r4965979605  \n    → RDoc 記法でコメントが書かれていた点がレビューで問題視された。\n- なお、Rails の「API documentation guidelines」ガイドは依然として RDoc 記法を教えており、こちらは別 PR で更新予定と明記されています。"
+    },
+    {
+      "number": 60692,
+      "title": "Annotate 50 more predicates as `bool` {#pr-60692}",
+      "url": "https://github.com/rails/rails/pull/60692",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "fxn",
+      "authorUrl": "https://github.com/fxn",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、Rails内部で「真偽値を返すべきメソッド（predicate）」の型情報を `bool` として明示し、あわせてテストでの期待型も揃えることで、型チェックや静的解析の精度を高めた変更です。Active Model / Active Record / Active Support にまたがって約50個の述語メソッドが対象になっています。"
+    },
+    {
+      "number": 60688,
+      "title": "Handle stale responses during postponed subscribes {#pr-60688}",
+      "url": "https://github.com/rails/rails/pull/60688",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nAction Cable クライアントで `subscribeCooldownInterval > 0` のとき、即時再購読（unsubscribe → すぐ subscribe）に伴う「古い(ステール) confirm / reject メッセージ」によって状態が壊れる2つのバグを修正し、タイマー処理をヘルパーに切り出しつつ挙動は維持した PR です。これにより、クールダウン中の再購読が正しく処理され、`SubscriptionGuarantor` が無限リトライする状態や、まだ subscribe を送っていないのに rejected 扱いされる状態が解消されます。"
+    },
+    {
+      "number": 60676,
+      "title": "Include has_json attributes in partial inserts {#pr-60676}",
+      "url": "https://github.com/rails/rails/pull/60676",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "wtn",
+      "authorUrl": "https://github.com/wtn",
+      "summary": "1. 概要 (1-2文で)  \n`has_json` で定義された JSON 属性について、Active Record の「部分 INSERT (partial inserts)」でもデフォルト値が確実に保存されるようにしつつ、Dirty トラッキングや ActiveModel だけのクラスで例外が出ていた問題を解消する PR です。従来 `before_create` で無理やり「変更あり」にしていたアプローチをやめ、`attribute_names_for_partial_inserts` のオーバーライドで自然に INSERT 対象カラムに含めるよう変更しています。"
+    },
+    {
+      "number": 60690,
+      "title": "Annotate 50 more predicates as `bool` {#pr-60690}",
+      "url": "https://github.com/rails/rails/pull/60690",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "fxn",
+      "authorUrl": "https://github.com/fxn",
+      "summary": "1. 概要 (1-2文で)  \nActive Record の接続アダプタやマイグレーション関連で、「真偽値を返すメソッド（述語）」に対して `:bool` 型アノテーションが追加されました。これにより、型情報の明確化と `true/false` 以外を返さないことの保証が強くなり、インターフェイス仕様がよりはっきりします。"
+    },
+    {
+      "number": 60682,
+      "title": "Annotate 50 more predicates as `bool` {#pr-60682}",
+      "url": "https://github.com/rails/rails/pull/60682",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "fxn",
+      "authorUrl": "https://github.com/fxn",
+      "summary": "1. 概要 (1-2文で)  \nRails内部の「真偽値を返すメソッド（述語メソッド）」に対して、型シグネチャ上で `bool` と明示する注釈を約50個追加し、型情報の精度を上げたPRです。あわせて `ActionDispatch::Http::Headers#key?` がシンボルキーも受け付けるように型定義とテストを整合させています。"
+    },
+    {
+      "number": 60668,
+      "title": "Don't mutate the options passed to expires_in {#pr-60668}",
+      "url": "https://github.com/rails/rails/pull/60668",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "yorzi",
+      "authorUrl": "https://github.com/yorzi",
+      "summary": "1. 概要 (1-2文で)  \n`expires_in` メソッドが引数として受け取ったオプション Hash を破壊的に変更していた問題を修正し、オプションをコピーして扱うようにした PR です。これにより、`expires_in` に同じ Hash を再利用したり、凍結 (`freeze`) した Hash を渡しても安全に利用できるようになります。"
+    },
+    {
+      "number": 59513,
+      "title": "Only accept attachment or inline as streamed blob disposition {#pr-59513}",
+      "url": "https://github.com/rails/rails/pull/59513",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "fuzzyrichie",
+      "authorUrl": "https://github.com/fuzzyrichie",
+      "summary": "1. 概要 (1-2文で)  \nActive Storage のストリーミング経路（`send_blob_stream`・`send_blob_byte_range_data`）で、`disposition` パラメータとして `attachment` または `inline` 以外は受け付けないようにし、必ずこのどちらかに正規化する変更です。これにより、クエリパラメータを悪用して任意の `Content-Disposition` パラメータを差し込むことができていた問題を防ぎます。"
+    },
+    {
+      "number": 60679,
+      "title": "Remove the Method#duplicable? fallback for Rubies that can't dup methods {#pr-60679}",
+      "url": "https://github.com/rails/rails/pull/60679",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "abdullahjdev",
+      "authorUrl": "https://github.com/abdullahjdev",
+      "summary": "1. 概要 (1-2文で)  \nRailsがサポートするRubyバージョンでは `Method` / `UnboundMethod` オブジェクトが既に `dup` 可能であるため、それらに対する `duplicable?` の古いフォールバック実装と関連コメントを削除したPRです。機能的な挙動はサポート対象Ruby (>= 3.3.5) では変わらず、不要な分岐・コメントのクリーンアップのみが行われています。"
+    },
+    {
+      "number": 60678,
+      "title": "Fix the order in Class#descendants examples [ci skip] {#pr-60678}",
+      "url": "https://github.com/rails/rails/pull/60678",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "abdullahjdev",
+      "authorUrl": "https://github.com/abdullahjdev",
+      "summary": "1. 概要 (1-2文で)  \n`Class#descendants` の戻り値の順序に関するドキュメントと実際の挙動のズレを修正し、ガイドとメソッドコメントのサンプルコードを「実際の返り値の順序」に合わせた PR です。挙動そのものは変えておらず、あくまでドキュメントの整合性を取る変更です。"
+    },
+    {
+      "number": 60632,
+      "title": "Let `mysql_structure_client` choose the client for MySQL structure dumps and loads {#pr-60632}",
+      "url": "https://github.com/rails/rails/pull/60632",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、Rails が MySQL のスキーマダンプ／ロードに使うクライアント（`mysqldump`/`mysql` か `mariadb-dump`/`mariadb`）をアプリケーション側で明示的に選択できる設定 `ActiveRecord::Tasks::DatabaseTasks.mysql_structure_client` を追加するものです。これにより、MySQL と MariaDB のクライアントが両方インストールされている環境でも、意図しないクライアントの実行によるエラーを回避できます。"
+    },
+    {
+      "number": 60681,
+      "title": "Annotate 50 more predicates as `bool` {#pr-60681}",
+      "url": "https://github.com/rails/rails/pull/60681",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "fxn",
+      "authorUrl": "https://github.com/fxn",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、Rails内部の「述語メソッド（`?`で終わるメソッド）」の型情報を「`bool` を返す」と明示する注釈を約50個追加したものです。あわせて `Mime::Type#match?` の引数・挙動を整理し、`String | Symbol | nil` を想定したドキュメントとテストを整備しています。"
+    },
+    {
+      "number": 60675,
+      "title": "Add `association_scope_keeps_sti_type_condition` to keep the STI type conditions of associations {#pr-60675}",
+      "url": "https://github.com/rails/rails/pull/60675",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、STI(単一テーブル継承) を使った関連で自動的に付与される `type` 条件が、関連スコープ内の `unscope(where: :type)` や `rewhere` によって消えてしまう挙動を変更し、「原則として常に維持する」ための設定 `config.active_record.association_scope_keeps_sti_type_condition` を追加するものです。Rails 8.2 のデフォルトではこのオプションが有効になり、関連スコープから `type` 条件を外そうとすると非推奨 (deprecation) 警告が出るようになります。"
+    },
+    {
+      "number": 60655,
+      "title": "Pop RestartParentTransaction before restart events {#pr-60655}",
+      "url": "https://github.com/rails/rails/pull/60655",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "wtn",
+      "authorUrl": "https://github.com/wtn",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、トランザクションの「再スタート(:restart)」通知や `start_transaction.active_record` のサブスクライバが、誤ったトランザクション状態（特に `RestartParentTransaction` がまだスタック上にある状態）で実行される問題を修正し、ロールバック／再接続時の一連の不整合や例外を解消するものです。あわせて、その挙動を保証するためのテストが追加されています。"
+    },
+    {
+      "number": 60673,
+      "title": "Leave a connection unverified when a restore's subscriber loses it {#pr-60673}",
+      "url": "https://github.com/rails/rails/pull/60673",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \n`verify!` が接続復旧時にトランザクションを復元する際、サブスクライバ内で接続が失われたケースで不整合な状態（存在しない SAVEPOINT を RELEASE しようとする等）が起きないよう、`@needs_reconnect` フラグが立っている接続は「検証済み」に戻さず、そのまま未検証状態で返すようにした PR です。これにより、ロールバック/コミット時の再接続と SAVEPOINT 操作の順序が正しく保たれます。"
+    },
+    {
+      "number": 60674,
+      "title": "Keep the caller's interrupt mask in a restoring reconnect and ActiveSupport::ConnectionPool#with {#pr-60674}",
+      "url": "https://github.com/rails/rails/pull/60674",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)\nRails の DB 再接続処理 (`reconnect!(restore_transactions: true)`) と `ActiveSupport::ConnectionPool#with` が、呼び出し元スレッドの割り込みマスク（`Thread.handle_interrupt` 設定）を「弱めてしまう」問題を修正し、ブロックは常に呼び出し元と同じ割り込みマスクで実行されるようになりました。割り込み（`Thread#raise`, `Timeout` など）は、これまで通り行儀よく遅延・即時実行されますが、「どこで」発火するかが正しく呼び出し元の意図どおりになります。"
+    },
+    {
+      "number": 60672,
+      "title": "Cancel an async query whose session ends before anybody ran it {#pr-60672}",
+      "url": "https://github.com/rails/rails/pull/60672",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \n`load_async` などの非同期クエリで、クエリ実行前にセッションが終了してしまった場合に `NoMethodError` が発生していたレースコンディションを、正しく `FutureResult::Canceled` を投げるように修正した PR です。`QueryIntent` の状態遷移と `FutureResult` の生成条件を見直し、「誰もクエリを実行していないのにアダプタに触ってしまう」パスを潰しています。"
+    },
+    {
+      "number": 60671,
+      "title": "Don't notify Action Cable JS subscriptions a sibling's callback removed {#pr-60671}",
+      "url": "https://github.com/rails/rails/pull/60671",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nAction Cable の JavaScript クライアントで、1つのメッセージ処理中にコールバックが「兄弟」Subscriptionを `unsubscribe` しても、その兄弟が引き続き `connected` / `rejected` / `received` / `disconnected` コールバックを受けてしまう不具合を修正した PR です。Subscription が通知される直前に「まだ登録されているか」「状態が妥当か」を再チェックすることで、「unsubscribe したはずの Subscription にイベントが飛ぶ」状況を防いでいます。"
+    },
+    {
+      "number": 60661,
+      "title": "Fix regressions in `Parameters#deep_transform_keys!` {#pr-60661}",
+      "url": "https://github.com/rails/rails/pull/60661",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "smasry",
+      "authorUrl": "https://github.com/smasry",
+      "summary": "1. 概要 (1-2文で)  \n`ActionController::Parameters#deep_transform_keys!` に main ブランチ上で紛れ込んでいた2つのリグレッション（キー競合時の値消失と `request.parameters` など共有ハッシュの破壊的変更）を修正しつつ、元々のパフォーマンス改善は維持／強化した PR です。  \nin-place 変換用の独自実装をやめ、`deep_transform_keys` と同じ仕組みで階層ごとに新しい Hash を構築するように変更しています。"
+    },
+    {
+      "number": 60660,
+      "title": "Backport #60654 to 8-1-stable {#pr-60660}",
+      "url": "https://github.com/rails/rails/pull/60660",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1–2文で)  \nRails 8.1 系ブランチ（8-1-stable）に対して、`ActiveSupport::Concurrency::ThreadMonitor` 周りの修正（#60654）がバックポートされ、スレッド監視と Active Record のコネクションプールの挙動に関する不具合が修正されました。  \nこれにより、`AbstractAdapter#throw_away!` 実行時などに発生していたスレッド割り込みマスクまわりの問題が解消され、関連テストが安定して通るようになっています。"
+    },
+    {
+      "number": 60662,
+      "title": "[MEMORY ⬇️] Allocate less per callback chain and per after_* model callback {#pr-60662}",
+      "url": "https://github.com/rails/rails/pull/60662",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "fuzzyrichie",
+      "authorUrl": "https://github.com/fuzzyrichie",
+      "summary": "1. 概要 (1-2文で)  \nRails のコールバック内部実装を見直し、各コールバックチェーンごとの不要なオブジェクト生成（Mutex・ハッシュ・`after_*` 用の Conditionals::Value）を削減してメモリ使用量を下げる PR です。アプリの挙動は変えずに、大規模アプリで数 MB 規模の常駐メモリ削減が見込まれます。"
+    },
+    {
+      "number": 60658,
+      "title": "Keep transactions when a restore's start subscriber runs a statement {#pr-60658}",
+      "url": "https://github.com/rails/rails/pull/60658",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1–2文で)  \nこのPRは、「接続再確立時にトランザクションを復元する処理」と「start_transaction.active_record のサブスクライバが SQL を実行するケース」が組み合わさったときに、**Ruby 側ではトランザクションブロック内のつもりなのに、DB 側ではトランザクション外で自動コミットされてしまう**不整合を防ぐための修正です。  \n接続の再試行条件や `TransactionAborted` の再チェック位置を見直し、異常系で「サイレントにトランザクションが消える」代わりに、明示的な例外 (`ConnectionNotEstablished`, `TransactionAborted`) として表面化させるようにしています。"
+    },
+    {
+      "number": 60666,
+      "title": "Fix `StrictLoadingTest#test_strict_loading_with_has_many_through_preloaded_alone_and_with_nested_association` {#pr-60666}",
+      "url": "https://github.com/rails/rails/pull/60666",
+      "mergedAt": "2026-12-17T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nStrictLoadingTest の特定テストが CI 上で不安定に失敗していた原因（他テストが読み込んだフィクスチャとの干渉）を解消するため、`StrictLoadingTest` に `posts` / `comments` フィクスチャのロードを追加してテストを安定化させる修正です。\n\n2. 変更内容の詳細(あればサンプルコードも含めて)  \n- 対象テスト:  \n  `StrictLoadingTest#test_strict_loading_with_has_many_through_preloaded_alone_and_with_nested_association`\n\n- テストの前提と問題点:\n  - このテストは以下のような前提で動作しています。\n    - author, post, comment, rating をテスト内で新規作成する\n    - `author.comments.first` が「テスト内で作った comment」であることを想定\n  - しかし、別テスト `AutomaticInverseFindingTests` が `comments` フィクスチャだけをロードしており、そのうち 2 件は `post_id: 1` を持っています。\n  - 一方、`StrictLoadingTest` 側では `posts` / `comments` フィクスチャをロードしていないため、DB には以下のような状況が発生していました。\n    - comments フィクスチャのレコードだけが残っている\n    - テスト内で最初に作る post の ID が 1 になる（新規 DB で auto-increment が 1 から始まる）\n    - その結果、`author.comments.first` がテストで作った comment ではなく「フィクスチャ由来の comment（ratings を持たない）」になってしまう\n  - 期待値は `[#<Rating id: 4, comment_id: 14, value: 5>]` であるのに対し、実際は `#<ActiveRecord::Associations::CollectionProxy []>` となりテストが失敗していました。\n\n- 修正内容:\n  - `StrictLoadingTest` に `posts` と `comments` のフィクスチャを追加でロードするよう変更しています（実質 1 行の修正）。\n  - これにより:\n    - posts フィクスチャが DB に挿入され、最初に作成される post の ID が 1 以外の値になる\n    - `post_id: 1` を参照する既存 comments フィクスチャは、テストで作成した author/post/comment とは紐付かない\n    - `author.comments.first` が、テストで作成した comment を正しく指すようになる\n\n- 再現手順・修正確認:\n  - 修正前 (main, 新規作成 DB):\n    ```sh\n    bundle exec rake db:mysql:rebuild\n    ARCONN=mysql2 SEED=29798 bin/test \\\n      test/cases/associations/inverse_associations_test.rb \\\n      test/cases/strict_loading_test.rb \\\n      -i '/^AutomaticInverseFindingTests#test_has_one_and_belongs_to_should_find_inverse_automatically$|preloaded_alone_and_with_nested/'\n    ```\n    結果: 2 runs, 7 assertions, **1 failures**\n  - 修正後:\n    - 上記コマンドで `2 runs, 7 assertions, 0 failures`\n    - `ARCONN=trilogy` や `ARCONN=postgresql`（それぞれ対応する `db:*:rebuild` 実行後）でも同様にグリーン\n\n3. 影響範囲・注意点  \n- 影響範囲:\n  - 変更対象はテストコード (`activerecord/test/cases/strict_loading_test.rb`) のみであり、フレームワーク本体の挙動には影響しません。\n  - 主な効果は CI / ローカルテストの安定化です。\n- 注意点:\n  - この修正は「フィクスチャを追加ロードすることで ID の衝突パターンを避ける」アプローチであり、テスト間で DB 状態を共有している前提が残っています。\n  - 大規模なテストスイートでは、今回のように「他テストが読み込んだフィクスチャが残る」ことによる間接的な依存関係が発生しうるため、\n    - テストごとのフィクスチャ分離\n    - transactional tests / DB リセットの徹底\n    などを考慮する余地があります。\n\n4. 参考情報 (あれば)  \n- 該当 CI 失敗ログ:  \n  https://buildkite.com/rails/rails/builds/139101#01a27c41-adda-4525-a12d-f2a905405301\n- 失敗時の差分:\n  ```diff\n  Failure:\n  StrictLoadingTest#test_strict_loading_with_has_many_through_preloaded_alone_and_with_nested_association\n  --- expected\n  +++ actual\n  @@ -1 +1 @@\n  -[#<Rating id: 4, comment_id: 14, value: 5>]\n  +#<ActiveRecord::Associations::CollectionProxy []>\n  ```"
+    },
     {
       "number": 60650,
       "title": "Fix a load_async deadlock inside a transaction block in transactional tests {#pr-60650}",
@@ -190,267 +451,6 @@
       "author": "yorzi",
       "authorUrl": "https://github.com/yorzi",
       "summary": "1. 概要 (1-2文で)  \nActive Storage の `TransformJob` と `CreateVariantsJob` が、元ファイル（blob の実ファイル）が欠損している場合に延々とリトライしてしまう問題を修正し、`ActiveStorage::FileNotFoundError` 発生時にはジョブを破棄（discard）するようにした PR です。これにより、既に消えているファイルに対して無駄なリトライが発生せず、キューやエラーログの汚染を防ぎます。"
-    },
-    {
-      "number": 60638,
-      "title": "Fix date results in the core extensions guide [ci skip] {#pr-60638}",
-      "url": "https://github.com/rails/rails/pull/60638",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "abdullahjdev",
-      "authorUrl": "https://github.com/abdullahjdev",
-      "summary": "1. 概要 (1-2文で)  \nActive Support のコア拡張ガイドに記載されていた `Date`／`Time` のサンプルコードの「結果表示」が、実際の戻り値と食い違っていたため、それを正しい日付・曜日に修正したドキュメント向けのPRです。挙動そのものではなく、ガイド上の出力例のみが修正されています。"
-    },
-    {
-      "number": 60639,
-      "title": "Fix two example results in the core extensions guide [ci skip] {#pr-60639}",
-      "url": "https://github.com/rails/rails/pull/60639",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "abdullahjdev",
-      "authorUrl": "https://github.com/abdullahjdev",
-      "summary": "1. 概要 (1-2文で)  \nActive SupportのCore Extensionsガイドに掲載されていた2つのコード例の実行結果が、実際のRuby/BigDecimalの挙動と一致していなかったため、それを修正するドキュメントのみのPRです。コード本体には一切変更はなく、ガイド内の結果表示の誤記訂正です。"
-    },
-    {
-      "number": 60634,
-      "title": "Annotate a few more predicates as `bool` {#pr-60634}",
-      "url": "https://github.com/rails/rails/pull/60634",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "fxn",
-      "authorUrl": "https://github.com/fxn",
-      "summary": "1. 概要 (1–2文で)  \nRails各所の「〜?」メソッド（述語メソッド）について、「戻り値が真偽値(Boolean)である」ことを型注釈とテスト表現の両面から明示したPRです。主に `sig`（RBS / Sorbet 互換の型シグネチャ）とテストのアサーション表現を揃え、約50個の述語メソッドを「bool返し」に統一的に扱えるようにしています。"
-    },
-    {
-      "number": 58954,
-      "title": "Prefer mariadb-dump and mariadb for MySQL structure dump and load {#pr-58954}",
-      "url": "https://github.com/rails/rails/pull/58954",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "cestercian",
-      "authorUrl": "https://github.com/cestercian",
-      "summary": "1. 概要 (1-2文で)  \nRails の MySQL 用 DBタスクが、`mysqldump` / `mysql` よりも `mariadb-dump` / `mariadb` を優先的に使うようになり、MariaDB 11 以降での非推奨警告や公式イメージでのダンプ失敗問題を解消する変更です。  \nPATH 上にあるクライアントを Rails 側で自前に探索する共通ロジックが導入され、MariaDB / MySQL クライアント選択のテストも整備されています。"
-    },
-    {
-      "number": 60494,
-      "title": "[8-0-stable] Highlight error locations only when the prism gem matches Ruby's {#pr-60494}",
-      "url": "https://github.com/rails/rails/pull/60494",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.0系で、例外発生時の「エラー位置ハイライト（`spot` 機能）」を、Prism のバージョンや Ruby 本体との対応状況を判別した上でのみ有効にするようにしたバックポートです。あわせて Gemfile の Prism 固定を削除し、テストと CHANGELOG を 8-0-stable 向けに調整しています。"
-    },
-    {
-      "number": 60481,
-      "title": "Fix `explain(:generic_plan)` on PostgreSQL returning the custom plan {#pr-60481}",
-      "url": "https://github.com/rails/rails/pull/60481",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "estevecastells",
-      "authorUrl": "https://github.com/estevecastells",
-      "summary": "1. 概要 (1-2文で)  \nPostgreSQL 16 以降で `Relation#explain(:generic_plan)` を呼び出した際、本来「ジェネリックプラン」を期待すべきところで、実際にはバインド値に依存した「カスタムプラン」が返ってしまう問題を修正しています。`GENERIC_PLAN` 指定時にはバインド値を送らないようにし、PostgreSQL が内部で使う本当のジェネリックプランを Active Record から確認できるようにした PR です。"
-    },
-    {
-      "number": 60631,
-      "title": "Join a postponed Action Cable subscribe instead of sending another {#pr-60631}",
-      "url": "https://github.com/rails/rails/pull/60631",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nAction Cable クライアントで `subscribeCooldownInterval` を利用している場合に、特定のレース条件でサブスクリプションが永遠に接続完了しないバグを修正した PRです。クールダウン中に保留された `subscribe` がある状態で、同じ identifier への新しい `subscribe` が来たときに、それを「合流」させるように挙動を変更しています。"
-    },
-    {
-      "number": 60630,
-      "title": "Document the process: variant option in has_one_attached and has_many_attached [ci skip] {#pr-60630}",
-      "url": "https://github.com/rails/rails/pull/60630",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、Active Storage の `has_one_attached` / `has_many_attached` における `variant` の `process:` オプションについて、APIドキュメント上の説明と使用例を追記するものです。コード挙動の変更はなく、既存機能の公式な文書化が主目的です。"
-    },
-    {
-      "number": 57507,
-      "title": "Fix has_delegated_json not applying normalizations on assignment. {#pr-57507}",
-      "url": "https://github.com/rails/rails/pull/57507",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "ruyrocha",
-      "authorUrl": "https://github.com/ruyrocha",
-      "summary": "1. 概要 (1-2文で)  \n`has_delegated_json` で JSON 属性に値を代入したときに、定義済みの「正規化（normalization）」が適用されず、その結果が元の JSON カラムにも書き戻されていなかった不具合を修正する PRです。`Normalization` を含まない既存の `ActiveModel` ベースの利用ケースは壊さないようガードしつつ、`ActiveRecord` での JSON 属性委譲が期待通りに動作するようになりました。"
-    },
-    {
-      "number": 56268,
-      "title": "Add to_h to SchematizedJson {#pr-56268}",
-      "url": "https://github.com/rails/rails/pull/56268",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "luizkowalski",
-      "authorUrl": "https://github.com/luizkowalski",
-      "summary": "1. 概要 (1-2文で)  \nSchematizedJson に `to_h` メソッドが追加され、`has_json` で定義された JSON 属性の中身を Ruby の Hash として簡単に取り出せるようになりました。これにより、これまで `as_json['schema']` などを経由していた用途が、よりシンプルな API で書けます。"
-    },
-    {
-      "number": 60628,
-      "title": "Backport #60498 to 8-1-stable {#pr-60628}",
-      "url": "https://github.com/rails/rails/pull/60628",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、本家PR #60498 の内容を Rails 8.1 系ブランチ (8-1-stable) にバックポートしたものです。`rails test` ランナー周りの不具合修正と、それを保証するテスト追加、および CHANGELOG 追記が行われています。"
-    },
-    {
-      "number": 60498,
-      "title": "Run directories and globs given along with a test line {#pr-60498}",
-      "url": "https://github.com/rails/rails/pull/60498",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "yorzi",
-      "authorUrl": "https://github.com/yorzi",
-      "summary": "1. 概要 (1-2文で)  \n`bin/rails test` にファイル行指定（`file.rb:line`）とディレクトリ／グロブを同時に渡したとき、ディレクトリ側のテストが「読み込まれるが実行されない」まま静かにスキップされていたバグを修正する PR です。行指定がある場合でも、同時に渡されたディレクトリやグロブ配下のテストが正しく選択・実行されるようになります。"
-    },
-    {
-      "number": 60621,
-      "title": "Raise when a thread uses a connection its owner is using {#pr-60621}",
-      "url": "https://github.com/rails/rails/pull/60621",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)\n- Active Record の DB コネクションは「チェックアウトしたスレッド／ファイバーだけが使う」という契約を破った場合、これまではサイレント／別の形で壊れていたのを、「その場で例外を投げて検出できる」ようにした変更です。\n- 具体的には、デフォルトのコネクションロックが `NullLock` から「並行利用検出専用ロック」`ConcurrentUseCheck` に変わり、他スレッド・他ファイバーが“いま使用中の所有者”のコネクションを触ると `ActiveRecord::ActiveRecordError` を発生させます。"
-    },
-    {
-      "number": 60625,
-      "title": "Keep queries from transaction notifications out of an aborted transaction {#pr-60625}",
-      "url": "https://github.com/rails/rails/pull/60625",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nMySQLでトランザクションがデッドロックなどによりロールバックされた後、通知サブスクライバ内のクエリが「トランザクション外で自動コミットされてしまう」残りパターンを2つ潰し、常に中断済みトランザクションとして `TransactionAborted` を正しく伝播させる変更です。`transaction.active_record` の `:restart` と `start_transaction.active_record` の2種類の通知タイミングの挙動が調整されています。"
-    },
-    {
-      "number": 58950,
-      "title": "Fix `has_json` marking records as changed when attributes are read {#pr-58950}",
-      "url": "https://github.com/rails/rails/pull/58950",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "excid3",
-      "authorUrl": "https://github.com/excid3",
-      "summary": "1. 概要 (1-2文で)  \n`has_json` で定義した JSON 属性を「読むだけ」でレコードが dirty 扱いになる問題を、型デコレーションによるデフォルト適用に変更することで解消した PRです。あわせて `has_json` のスキーマ定義がクラス定義時に検証されるようになり、不正なスキーマは早期に例外になります。"
-    },
-    {
-      "number": 60590,
-      "title": "Don't duplicate the format in URL helpers {#pr-60590}",
-      "url": "https://github.com/rails/rails/pull/60590",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "smasry",
-      "authorUrl": "https://github.com/smasry",
-      "summary": "1. 概要 (1-2文で)  \nRails の URL ヘルパー最適化コードで、`format` がクエリと拡張子の両方に二重指定されてしまう回帰が `main` ブランチに入り込んでいたため、それを 8.1 系と同じ挙動になるよう修正した PRです。`ActionController::Parameters` や `HashWithIndifferentAccess` をそのまま渡したときだけ発生するバグで、未リリースの回帰を無効化しています。"
-    },
-    {
-      "number": 60608,
-      "title": "Raise `TransactionAborted` after MySQL rolls back a transaction {#pr-60608}",
-      "url": "https://github.com/rails/rails/pull/60608",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "petekinnecom",
-      "authorUrl": "https://github.com/petekinnecom",
-      "summary": "1. 概要 (1-2文で)  \nMySQL でトランザクション中にデッドロックが発生してサーバ側でトランザクションがロールバックされた場合、以降のクエリやコミット時に `ActiveRecord::TransactionAborted` を発生させるようにした PR です。これにより、MySQL でも「ロールバックされたトランザクションは以降の操作が必ずエラーになる」という挙動になり、PostgreSQL などとより一貫した動作になります。"
-    },
-    {
-      "number": 60620,
-      "title": "Fix `InstrumentationTest#test_no_instantiation_notification_when_no_records` {#pr-60620}",
-      "url": "https://github.com/rails/rails/pull/60620",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \n`InstrumentationTest#test_no_instantiation_notification_when_no_records` が CI で不安定に落ちていた原因が、別テスト(`TransactionTest`)によるレコード取り残しだったため、そのテスト終了時に作成した `author` と `book` を削除するようにしてテスト間の副作用を解消した PR です。これにより、期待通り「関連なし＝レコード0件」のケースでインストルメンテーション通知が発生しないことが保証されます。"
-    },
-    {
-      "number": 60622,
-      "title": "[8-1-stable] Fix `InstrumentationTest#test_no_instantiation_notification_when_no_records` {#pr-60622}",
-      "url": "https://github.com/rails/rails/pull/60622",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、`InstrumentationTest#test_no_instantiation_notification_when_no_records` が 8-1-stable ブランチで不安定に失敗していた問題を、本家の修正 (#60620) をバックポートすることで解消するものです。`activerecord/test/cases/transactions_test.rb` にテストの安定性向上のための調整が追加されています。"
-    },
-    {
-      "number": 60623,
-      "title": "Clear the pg_stat_activity snapshot without a type warning {#pr-60623}",
-      "url": "https://github.com/rails/rails/pull/60623",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \nPostgreSQL の統計スナップショットをクリアする `pg_stat_clear_snapshot()` を、`select_value` ではなく `execute` で呼ぶように変更し、未知のOID(2278)に関する型警告がテスト実行時に出ないようにしたPRです。テストの挙動自体は変えずに、ログノイズのみを解消しています。"
-    },
-    {
-      "number": 46807,
-      "title": "Invoke `.focus()` on `<trix-editor>` after calling `fill_in_rich_text_area` {#pr-46807}",
-      "url": "https://github.com/rails/rails/pull/46807",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "seanpdoyle",
-      "authorUrl": "https://github.com/seanpdoyle",
-      "summary": "1. 概要 (1-2文で)  \n`fill_in_rich_text_area` が Trix エディタにテキストを入力する際、`Trix.Editor` インスタンスではなく、対応する `<trix-editor>` の DOM 要素に対して `HTMLElement#focus` を呼ぶように変更した PRです。これにより、リッチテキスト入力のテストでフォーカス挙動がブラウザ標準により近い形で再度有効になり、対応するテストも復活しています。"
-    },
-    {
-      "number": 60616,
-      "title": "Backport #60586 to 8-1-stable {#pr-60616}",
-      "url": "https://github.com/rails/rails/pull/60616",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系ブランチに、PostgreSQL 用 `dbconsole` のオプション生成バグ修正 (#60586) をバックポートした PR です。`rails dbconsole` 実行時に付与される PostgreSQL の接続オプションが正しくなるよう修正し、その挙動を検証する回帰テストと CHANGELOG 追記を行っています。"
-    },
-    {
-      "number": 60619,
-      "title": "Mention Rails.error and middleware order in the IP spoofing CHANGELOG entry {#pr-60619}",
-      "url": "https://github.com/rails/rails/pull/60619",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、先行PR #60611 で行われた IP スプーフィング関連の挙動変更について、Action Pack の CHANGELOG 記述を補足・修正するドキュメント更新です。`IpSpoofAttackError` が `Rails.error` に報告されなくなったことと、`ShowExceptions` より後に挿入されたミドルウェアの実行順がロガーより前に来るようになったことが明記されました。"
-    },
-    {
-      "number": 60617,
-      "title": "Backport #60586 to 8-0-stable {#pr-60617}",
-      "url": "https://github.com/rails/rails/pull/60617",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.0系の `ActiveRecord::ConnectionAdapters::PostgreSQLAdapter` に対し、`dbconsole` のコマンドラインオプション生成バグ修正(#60586)をバックポートしたPRです。`db:console` 実行時の PostgreSQL オプション指定が誤っていた問題を1行の修正と回帰テスト追加で解消しています。"
-    },
-    {
-      "number": 60611,
-      "title": "Respond with 400 to requests that fail the IP spoofing check {#pr-60611}",
-      "url": "https://github.com/rails/rails/pull/60611",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "yshmarov",
-      "authorUrl": "https://github.com/yshmarov",
-      "summary": "1. 概要 (1–2文で)  \nこのPRでは、IP スプーフィング検査 (`IpSpoofAttackError`) が発生したリクエストに対して 500 エラーではなく 400 Bad Request を返すようにし、そのために `ShowExceptions` と `Rails::Rack::Logger` のミドルウェア順序を入れ替えています。これにより、`Client-Ip` と `X-Forwarded-For` が矛盾する状況などで、意図せず 500 が返っていたバグを修正しています。"
-    },
-    {
-      "number": 60612,
-      "title": "Don't let a late unpin race a disconnect of the pool {#pr-60612}",
-      "url": "https://github.com/rails/rails/pull/60612",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1–2文で)  \nこのPRは、ConnectionPool における「unpin（固定解除）」処理とプール全体の `disconnect` 系処理が並行実行されたときに起こり得る 3 種類のレアなレースコンディション（デッドロック／例外／他スレッド使用中コネクションの切断）を防ぐためのロック順序・クリティカルセクションの見直しです。`unpin_connection!` と「グループ操作」（`disconnect`, `disconnect!`, `clear_reloadable_connections`, `clear_reloadable_connections!`）の両方を、プールのモニタとコネクションロックの下でより厳密に同期させるようにしました。"
-    },
-    {
-      "number": 60615,
-      "title": "Backport #59172 to 8-1-stable {#pr-60615}",
-      "url": "https://github.com/rails/rails/pull/60615",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nActive Record のコネクションプールで、リーパーの preconnect/keepalive など「メンテナンス中のコネクション」がスタックして応答しない場合に、正常な checkout が巻き添えで `ConnectionTimeoutError` になる問題を修正した PR #59172 を Rails 8.1 系 (`8-1-stable`) にバックポートしたものです。  \nメンテナンス待ちとコネクション返却待ちの待ち時間を「一つのデッドライン」で管理し、スタックしているメンテナンスを検知して新規コネクションを開くようにするなど、コネクションプール周りの待ち処理とシグナル処理が整理されています。"
-    },
-    {
-      "number": 58835,
-      "title": "Active Storage: decide a variant's process mode per record ( Proc / Symbol support )  {#pr-58835}",
-      "url": "https://github.com/rails/rails/pull/58835",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "chaadow",
-      "authorUrl": "https://github.com/chaadow",
-      "summary": "1. 概要 (1-2文で)  \nActive Storage のバリアント生成オプション `process:` で、レコードごとに処理モード（`:immediately`, `:later`, `:lazily`）を動的に決められるよう、`Proc` やレコードメソッド（`Symbol`）を指定できるようにした PR です。これにより、Rails 9.0 で削除予定の `preprocessed:` オプションが持っていた「レコード単位の条件分岐」の機能を、`process:` 側で安全に置き換えられるようになります。"
-    },
-    {
-      "number": 60587,
-      "title": "Fix has_json raising NoMethodError when assigned nil {#pr-60587}",
-      "url": "https://github.com/rails/rails/pull/60587",
-      "mergedAt": "2026-12-16T00:00:00.000Z",
-      "author": "orlandopcr",
-      "authorUrl": "https://github.com/orlandopcr",
-      "summary": "1. 概要 (1-2文で)  \n`has_json` / `has_delegated_json` 属性に `nil` を代入した際に `NoMethodError`（`undefined method 'each' for nil`）が発生していたバグを修正し、`nil` 代入時には属性を「クリア」して再度スキーマデフォルトが効くようにしました。"
     }
   ]
 }
