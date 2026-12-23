@@ -1,7 +1,304 @@
 {
-  "lastUpdated": "2026-12-22T00:15:07.326Z",
+  "lastUpdated": "2026-12-23T00:19:55.277Z",
   "totalCount": 50,
   "items": [
+    {
+      "number": 60791,
+      "title": "Store `has_delegated_json` types off attributes {#pr-60791}",
+      "url": "https://github.com/rails/rails/pull/60791",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "wtn",
+      "authorUrl": "https://github.com/wtn",
+      "summary": "1. 概要 (1–2文)  \n`has_delegated_json` で定義したキーを「Active Record の属性(attribute)」としては扱わないようにし、STI や `cache_version` など既存の属性まわりの仕組みを壊さないようにした変更です。代わりに「属性ではないアクセサ用の型登録フック」を追加し、`has_delegated_json` のキーや `normalizes` からその型情報を利用できるようにしています。"
+    },
+    {
+      "number": 60867,
+      "title": "Keep Action Cable streams stoppable when unsubscribing raises {#pr-60867}",
+      "url": "https://github.com/rails/rails/pull/60867",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1–2文で)  \nAction Cable の 8.1 向けバックポート (#60841 / #60836) によって入り込んだ 3 つの不具合（ストリームのリーク、早すぎる subscription confirm、テストケースでの不正な stub）を修正する PRです。主に `stop_all_streams` / `stream_from` / `ActionCable::Channel::TestCase` 周りの挙動が、例外発生時やテスト環境でも安全かつ一貫したものになるよう調整されています。"
+    },
+    {
+      "number": 56852,
+      "title": "Add `set_current_time_zone_from` to controllers {#pr-56852}",
+      "url": "https://github.com/rails/rails/pull/56852",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "thiagoyoussef",
+      "authorUrl": "https://github.com/thiagoyoussef",
+      "summary": "1. 概要 (1-2文で)  \nRails のコントローラ（`ActionController::Base` / `ActionController::API`）に、リクエストごとに実行時のタイムゾーンを訪問者の情報から自動設定するための `set_current_time_zone_from` が追加されました。これにより、`Time.zone` をユーザーやクライアント環境のタイムゾーンに合わせて安全に切り替えられます。"
+    },
+    {
+      "number": 60837,
+      "title": "Give each parallel test worker its own Active Storage Disk root {#pr-60837}",
+      "url": "https://github.com/rails/rails/pull/60837",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "shouichi",
+      "authorUrl": "https://github.com/shouichi",
+      "summary": "1. 概要 (1-2文で)  \nRails の並列テスト実行時に、各 parallel test worker が同じ Active Storage Disk の `root` ディレクトリを共有していたために発生していたファイル競合問題を、worker ごとに別々の `root` を自動的に割り当てることで解消する変更です。Active Record のテスト用データベース分離と同様に、Active Storage の Disk サービスも worker 単位で隔離されるようになりました。"
+    },
+    {
+      "number": 56637,
+      "title": "Add --package-manager option to rails new {#pr-56637}",
+      "url": "https://github.com/rails/rails/pull/56637",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "dfl",
+      "authorUrl": "https://github.com/dfl",
+      "summary": "1. 概要 (1-2文で)  \n`rails new` コマンドに `--package-manager` オプションが追加され、Railsアプリ作成時に JavaScript 用のパッケージマネージャ（npm / pnpm / yarn / bun）を明示的に選べるようになりました。選択したパッケージマネージャは lockfile の生成・bin/setup・Dockerfile・CI 設定など全体に反映されます。"
+    },
+    {
+      "number": 60866,
+      "title": "Revert \"Reset dependent delete_all association after deleting records\" {#pr-60866}",
+      "url": "https://github.com/rails/rails/pull/60866",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、まだどのリリースにも入っていなかった #60817 の変更（「dependent: :delete_all 等の関連を destroy 後にリセットする」挙動）を丸ごとリバートしています。理由は、その変更によってトランザクションロールバック後に新しく追加した関連レコードがサイレントに保存されなくなるなど、より深刻な不具合が判明したためです。"
+    },
+    {
+      "number": 57762,
+      "title": "Add test coverage for SafeBuffer mutation escaping and as_json {#pr-57762}",
+      "url": "https://github.com/rails/rails/pull/57762",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "hammadxcm",
+      "authorUrl": "https://github.com/hammadxcm",
+      "summary": "1. 概要 (1–2文で)  \nActiveSupport::SafeBuffer のいくつかのメソッドについて、既存の挙動（エスケープポリシーと JSON シリアライズ時の型）を担保するためのテストが追加されています。コード本体には変更はなく、テスト専用の追加です。"
+    },
+    {
+      "number": 60618,
+      "title": "Log exceptions raised by Action Cable streams without a callback {#pr-60618}",
+      "url": "https://github.com/rails/rails/pull/60618",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "smasry",
+      "authorUrl": "https://github.com/smasry",
+      "summary": "1. 概要 (1-2文で)  \nAction Cable で「コールバックなし(stream handler なし)」のストリームがブロードキャスト処理中に例外を投げた場合に、例外がどこにもログ出力されず握りつぶされていた問題を修正し、従来の worker pool 相当の形式でログに残すようにした PR です。  \nworker pool に戻すことなく、adapter スレッド上で実行されるハンドラにログ出力のラッパを噛ませることで挙動を補正しています。"
+    },
+    {
+      "number": 59815,
+      "title": "Add unlogged: option to create_table for PostgreSQL {#pr-59815}",
+      "url": "https://github.com/rails/rails/pull/59815",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "bdewater-thatch",
+      "authorUrl": "https://github.com/bdewater-thatch",
+      "summary": "1. 概要 (1-2文で)  \nPostgreSQL を使う Rails アプリで、`create_table` に `unlogged:` オプションを指定してテーブルごとに UNLOGGED テーブルを作成できるようになりました。これにより、これまで「全テーブル unlogged にする」か「一切使わないか」の二択だったのが、用途に応じて個別に選べるようになります。"
+    },
+    {
+      "number": 60862,
+      "title": "Make ActiveStorage::Service#public? return a boolean {#pr-60862}",
+      "url": "https://github.com/rails/rails/pull/60862",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "fxn",
+      "authorUrl": "https://github.com/fxn",
+      "summary": "1. 概要 (1-2文で)  \nActiveStorage::Service のインターフェースとして定義されている `#public?` メソッドの戻り値を、常に厳密な boolean (`true` / `false`) にするよう仕様を明確化し、それに合わせたテストを追加した PR です。これにより、サービスの公開可否判定の一貫性と型安全性が向上します。"
+    },
+    {
+      "number": 60860,
+      "title": "Fix the Regexp origin example in the Action Cable guide [ci skip] {#pr-60860}",
+      "url": "https://github.com/rails/rails/pull/60860",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "flavorjones",
+      "authorUrl": "https://github.com/flavorjones",
+      "summary": "1. 概要 (1-2文で)  \nAction Cable ガイド内の `allowed_request_origins` のサンプルで使われていた正規表現が、意図しないオリジンを許可／拒否してしまう問題を修正した PR です。`https://*.my-app.com` 的なサブドメイン許可の例を、正しくマッチする正規表現に差し替えています。"
+    },
+    {
+      "number": 60861,
+      "title": "Annotate a batch of initialize methods {#pr-60861}",
+      "url": "https://github.com/rails/rails/pull/60861",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "fxn",
+      "authorUrl": "https://github.com/fxn",
+      "summary": "1. 概要 (1-2文で)  \nRails各コンポーネントの`initialize`メソッド周りに型注釈（RBS用シグネチャ）を追加しつつ、Active Storage S3サービスの`default_digest_type`に対するテスト追加と、`public?`の返り値を厳密に真偽値にするなど、挙動をより明確にするメンテナンスPRです。  \n主に型安全性・ドキュメント性向上と、実装の意図と実際の挙動を揃えるための小さな修正が含まれています。"
+    },
+    {
+      "number": 60856,
+      "title": "Annotate a batch of initialize methods {#pr-60856}",
+      "url": "https://github.com/rails/rails/pull/60856",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "fxn",
+      "authorUrl": "https://github.com/fxn",
+      "summary": "1. 概要 (1–2文で)  \nこのPRは、Rails内部の複数コンポーネントにある `public initialize` メソッドへ型情報・シグネチャ情報の「注釈（annotation）」を追加したものです。挙動変更はほぼなく、主な目的はドキュメント性と型ツール／コードインテリジェンスの精度向上です。"
+    },
+    {
+      "number": 60851,
+      "title": "Visit every record in batches when eager loading matches several rows {#pr-60851}",
+      "url": "https://github.com/rails/rails/pull/60851",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "yorzi",
+      "authorUrl": "https://github.com/yorzi",
+      "summary": "1. 概要 (1-2文で)  \n`eager_load` / `includes` による JOIN を伴ったバッチ処理 (`find_each`, `find_in_batches`, `in_batches(load: true)`) で、実際のレコード数より少ない件数しかループされずに処理が終了してしまう不具合を修正する PR です。JOIN によって 1 レコードが複数行に増えるケースでも、すべてのレコードを訪問できるようにバッチループの終了条件が変更されています。"
+    },
+    {
+      "number": 60829,
+      "title": "Keep the current locale when a job enqueue is deferred {#pr-60829}",
+      "url": "https://github.com/rails/rails/pull/60829",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "yorzi",
+      "authorUrl": "https://github.com/yorzi",
+      "summary": "1. 概要 (1-2文で)  \n`enqueue_after_transaction_commit` が有効な場合でも、「ジョブがキューに積まれた時点の I18n.locale」を正しく引き継ぐようにした修正です。トランザクション内で `perform_later` / `deliver_later` したジョブやメールが、意図せずデフォルトロケールで実行されてしまう問題を解消します。"
+    },
+    {
+      "number": 60850,
+      "title": "Remove the checklist from the pull request template [ci skip] {#pr-60850}",
+      "url": "https://github.com/rails/rails/pull/60850",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nRails リポジトリの Pull Request テンプレートから、本文中に表示されていたチェックリスト部分を削除し、その内容をテンプレート先頭のコメント（非表示部分）に集約した PR です。これにより、貢献ガイドラインは維持しつつ、PR 本文が不要なボイラープレートで埋まらないように整理されています。"
+    },
+    {
+      "number": 60798,
+      "title": "Add a `limits_per_record` option to apply an association scope's `limit`/`offset` per record {#pr-60798}",
+      "url": "https://github.com/rails/rails/pull/60798",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nこのPRでは、関連（`has_many` 等）のスコープに付けた `limit` / `offset` を「レコードごと」に適用するためのオプション `limits_per_record: true` が追加されました。PostgreSQL と MySQL 8.0.14+ では `LATERAL` / `CROSS JOIN LATERAL` を用いて `preload` / `eager_load` 双方で一貫して per-record な制限が効くようになります。"
+    },
+    {
+      "number": 60838,
+      "title": "Suggest discarding only missing records in the job generator template {#pr-60838}",
+      "url": "https://github.com/rails/rails/pull/60838",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "shouichi",
+      "authorUrl": "https://github.com/shouichi",
+      "summary": "1. 概要 (1-2文で)  \nRails の Job ジェネレータが生成する `ApplicationJob` テンプレートに対し、「失敗したジョブを discard する際に、`ActiveRecord::RecordNotFound`（＝既に削除されているレコードのみ）に限定する」という新しい推奨パターンを反映した変更です。以前の PR (#57742) で導入された方針が、このテンプレートには適用されていなかったため、そのフォローアップとして修正されています。"
+    },
+    {
+      "number": 60843,
+      "title": "Test `where` with an association named the same as its join table {#pr-60843}",
+      "url": "https://github.com/rails/rails/pull/60843",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nこのPRでは、`has_and_belongs_to_many` の関連名と中間テーブル名が同じ場合でも、`where` 句で関連名をテーブル別名として正しく解決できることを確認するテストが追加されています。既存機能の挙動に対する回帰防止用のテスト追加のみで、振る舞いの変更はありません。"
+    },
+    {
+      "number": 60817,
+      "title": "Reset dependent delete_all association after deleting records {#pr-60817}",
+      "url": "https://github.com/rails/rails/pull/60817",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "Bindles",
+      "authorUrl": "https://github.com/Bindles",
+      "summary": "1. 概要 (1-2文で)  \n`has_many dependent: :delete_all` を使っているときに、`before_destroy` コールバックで destroy がロールバックされた場合でも、関連のキャッシュが空のままになってしまう不整合を修正する PR です。依存レコード削除後に関連をリセットすることで、ロールバック後には DB 上に残っている子レコードを正しく再読み込みできるようにしています。"
+    },
+    {
+      "number": 60842,
+      "title": "Backport #60831 to 8-1-stable {#pr-60842}",
+      "url": "https://github.com/rails/rails/pull/60842",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系ブランチ（8-1-stable）に対して、Active Record の `calculations` 周りのバグ修正 PR (#60831) をバックポートしたものです。  \n主に計算系メソッド（例: `count`, `sum`, `minimum`, `maximum`, `average` など）でのリレーション/結合時の不具合を、`arel_columns(..., references:)` を用いて安全に扱うようにする修正と、その回帰テスト追加が含まれています。"
+    },
+    {
+      "number": 60841,
+      "title": "Backport #60836 to 8-1-stable {#pr-60841}",
+      "url": "https://github.com/rails/rails/pull/60841",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nAction Cable 8.1 系に対して、ストリーム購読の登録・停止まわりのレースコンディション／回収漏れを修正する PR (#60836) をバックポートしたものです。ハンドラ登録をミューテックスで一元管理し、停止後に完了した登録ハンドラを確実にクリーンアップするようにしたほか、テスト用 API との仕様差異も吸収しています。"
+    },
+    {
+      "number": 60833,
+      "title": "Alias associations with a `:class_name` again in `where.associated` {#pr-60833}",
+      "url": "https://github.com/rails/rails/pull/60833",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "yorzi",
+      "authorUrl": "https://github.com/yorzi",
+      "summary": "1. 概要 (1-2文で)  \n`where.associated` / `where.missing` が `class_name` オプション付きの関連に対して `main` ブランチで壊れていた回帰バグを修正し、7.1系〜8.1系と同じ挙動（関連名ベースの条件生成）に戻す PR です。特に `belongs_to :writer, class_name: \"User\"` のような関連で、JOIN のエイリアス名と `IS NULL` / `IS NOT NULL` 条件のキーが食い違っていた問題を解消しています。"
+    },
+    {
+      "number": 60840,
+      "title": "Backport #60826 to 8-1-stable {#pr-60840}",
+      "url": "https://github.com/rails/rails/pull/60840",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系 (`8-1-stable`) に対して、#60826 で導入された「テーブル名付き `select` の不具合修正」だけをバックポートした PR です。`select` を含む relation の `merge` 時に、片方の relation の `references`/カラム解決状態が壊れてしまう問題を、共通のカラム解決ヘルパを通して解決しています。"
+    },
+    {
+      "number": 60839,
+      "title": "Backport #60822 to 8-1-stable {#pr-60839}",
+      "url": "https://github.com/rails/rails/pull/60839",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1–2文で)  \nRails 8.1 系（8-1-stable）に対して、`reselect` 使用時の不具合を修正する PR #60822 をバックポートしたものです。`reselect`/`reselect!` の引数処理ロジックを既存の実装に合わせて調整しつつ、バグ修正だけを取り込む形で安全に反映しています。"
+    },
+    {
+      "number": 60836,
+      "title": "Stop all Action Cable streams from the same broadcasting {#pr-60836}",
+      "url": "https://github.com/rails/rails/pull/60836",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "yorzi",
+      "authorUrl": "https://github.com/yorzi",
+      "summary": "1. 概要 (1-2文で)  \nAction Cable の `stream_from` を同じ broadcasting に対して複数回呼び出した場合に、`stop_all_streams` などで全てのストリームを止められない不具合を修正する PR です。内部でのハンドラ管理方法を見直し、同一 broadcasting に複数回 subscribe された場合でも、確実に全ハンドラを unsubscribe できるようにしています。"
+    },
+    {
+      "number": 60814,
+      "title": "Report failsafe errors raised by the exceptions app {#pr-60814}",
+      "url": "https://github.com/rails/rails/pull/60814",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "Bindles",
+      "authorUrl": "https://github.com/Bindles",
+      "summary": "1. 概要 (1–2文で)  \n`config.exceptions_app` 自体が例外を投げて failsafe レスポンス（固定 500）が返される場合でも、その「failsafe 側のエラー」を `ActiveSupport.error_reporter` に未処理エラーとして報告するようにした PR です。これにより、従来はログ出力のみで見逃されがちだった例外が、エラーレポーティング基盤からも確実に観測できるようになります。"
+    },
+    {
+      "number": 60799,
+      "title": "Avoid redundant prepared statement cache lookups {#pr-60799}",
+      "url": "https://github.com/rails/rails/pull/60799",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "thomasklemm",
+      "authorUrl": "https://github.com/thomasklemm",
+      "summary": "1. 概要 (1-2文で)  \nPostgreSQL・SQLite3 の prepared statement キャッシュ周りで、同じステートメントを何度も取り直さないようにして無駄なキャッシュ参照を削減する最適化です。これにより、特に PostgreSQL での warm-cache 時の `prepare_statement` キャッシュヒットが約 20% ほど高速化されています。"
+    },
+    {
+      "number": 60832,
+      "title": "Fix `FrozenError` when a savepoint rolls back `destroy` with locking {#pr-60832}",
+      "url": "https://github.com/rails/rails/pull/60832",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`destroy` をネストしたトランザクション(savepoint)内で実行しロールバックした際、楽観的ロック用カラムをリセットしようとして `FrozenError` が発生していた不具合を修正したPRです。`destroy` 済みで属性が freeze されたレコードにはロックカラムのリセットを行わないことで、外側トランザクションの更新が正しくコミットされるようにしています。"
+    },
+    {
+      "number": 60831,
+      "title": "Don't modify the receiver when counting a table-qualified `select` {#pr-60831}",
+      "url": "https://github.com/rails/rails/pull/60831",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`Relation#count` が `\"table.column\"` 形式の `select` を解決する際に元の Relation オブジェクト（レシーバ）を書き換えてしまう不具合を、「spawn した別 Relation 上で計算を行う」ようにすることで解消した PRです。これにより、`count` 呼び出し後に `references_values` が変化したり、既にロード済みの Relation で `ActiveRecord::UnmodifiableRelation` が発生する問題が直ります。"
+    },
+    {
+      "number": 60826,
+      "title": "Fix `merge` modifying the other relation with a table-qualified `select` {#pr-60826}",
+      "url": "https://github.com/rails/rails/pull/60826",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`Relation#merge` に別モデルの Relation を渡したとき、その Relation 側の `select` が副作用で書き換わり、`includes` による eager loading が無効化されたり `ActiveRecord::UnmodifiableRelation` が発生する不具合が修正されました。`distinct_on` についても同様の問題があり、同じアプローチで修正されています。"
+    },
+    {
+      "number": 60821,
+      "title": "Avoid a few per-query allocations {#pr-60821}",
+      "url": "https://github.com/rails/rails/pull/60821",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、Active Record のよく使われるクエリ経路で発生するオブジェクトアロケーションを数個ずつ削減する、5つの小さな最適化を行うものです。SQL の生成結果や挙動は変えずに、`first`, `pluck`, `includes`, `count`, Arel ビルドなどで僅かなメモリアロケーション削減と軽微な性能向上を狙っています。"
+    },
+    {
+      "number": 60815,
+      "title": "Raise RecordInvalid when callbacks raise while saving autosaved associations {#pr-60815}",
+      "url": "https://github.com/rails/rails/pull/60815",
+      "mergedAt": "2026-12-22T00:00:00.000Z",
+      "author": "Bindles",
+      "authorUrl": "https://github.com/Bindles",
+      "summary": "1. 概要 (1-2文で)  \n`has_one` / `belongs_to` の関連先を保存する際に、子オブジェクトのコールバック内で `ActiveRecord::RecordInvalid` が発生した場合の扱いを修正し、「例外が握りつぶされて親だけ保存される」という不整合な挙動を解消する PR です。`save` / `save!` の戻り値・例外が、子オブジェクトの失敗に対して一貫した・直感的な挙動になるよう整理されています。"
+    },
     {
       "number": 60822,
       "title": "Fix `select` and `reselect` with a hash modifying the receiver {#pr-60822}",
@@ -154,303 +451,6 @@
       "author": "yahonda",
       "authorUrl": "https://github.com/yahonda",
       "summary": "1. 概要 (1-2文で)  \nRails 8.0系のブランチで、Ruby起動時にすでに ZJIT が有効な場合は `config.yjit` が YJIT を有効化しないようにする修正です。Ruby の「JITは同時に1つだけ」という制約に合わせて、余計な警告を出さないようにしたガード的な変更で、実行時の挙動自体は変わりません。"
-    },
-    {
-      "number": 60793,
-      "title": "[8-1-stable] Don't enable YJIT when ZJIT is already enabled at boot {#pr-60793}",
-      "url": "https://github.com/rails/rails/pull/60793",
-      "mergedAt": "2026-12-21T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \nRails アプリ起動時に、すでに ZJIT が有効化されている場合は `config.yjit` による YJIT 有効化をスキップする変更です。これにより「Only one JIT can be enabled at the same time.」という警告が出なくなり、挙動はそのままにノイズだけを取り除きます。"
-    },
-    {
-      "number": 60792,
-      "title": "Don't enable a JIT when one is already enabled at boot {#pr-60792}",
-      "url": "https://github.com/rails/rails/pull/60792",
-      "mergedAt": "2026-12-21T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)\nRuby が起動時からすでに JIT（YJIT か ZJIT）のどちらかを有効にしている場合に、Rails 側で改めて別 JIT を有効化しようとして警告が出る問題を解消する PR です。既に何らかの JIT が有効な場合は、`config.yjit` / `config.zjit` による JIT 有効化処理をスキップするように変更されています。"
-    },
-    {
-      "number": 60789,
-      "title": "[8-0-stable] Fix flaky `ServerTest#test_restart_rails_server_with_custom_pid_file_path` {#pr-60789}",
-      "url": "https://github.com/rails/rails/pull/60789",
-      "mergedAt": "2026-12-21T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.0-stable の `ApplicationTests::ServerTest#test_restart_rails_server_with_custom_pid_file_path` が CI でフレークしていた問題を、既存の修正 (#59588, #60003) を 8-0-stable にバックポートすることで解消した PRです。Rails サーバ再起動テストの期待出力を、実際の挙動に合わせて安定するように調整しています。"
-    },
-    {
-      "number": 60790,
-      "title": "[8-1-stable] Fix flaky `ServerTest#test_restart_rails_server_with_custom_pid_file_path` {#pr-60790}",
-      "url": "https://github.com/rails/rails/pull/60790",
-      "mergedAt": "2026-12-21T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1系の `ApplicationTests::ServerTest#test_restart_rails_server_with_custom_pid_file_path` がレースコンディションにより CI で時々落ちる問題に対し、8-0 / 8-1 それぞれに既に取り込まれている修正 (#59588) を 8-1-stable にもバックポートした PRです。Puma の `tmp_restart` プラグインのポーリング開始タイミングに起因するテストの不安定さを解消する目的です。"
-    },
-    {
-      "number": 60784,
-      "title": "Backport #60755 to 8-1-stable {#pr-60784}",
-      "url": "https://github.com/rails/rails/pull/60784",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系ブランチに対して、main に入っていた `WhereClause` と関連スコープ周りのバグ修正 (#60755) をバックポートした PR です。主に関連の join 生成・マージ処理において、where 句がどのテーブルを参照しているかの判定を改善し、特定条件下で返却行が変わってしまうリグレッションを防ぎます。"
-    },
-    {
-      "number": 60783,
-      "title": "Reuse notification groups for a single silenceable subscriber {#pr-60783}",
-      "url": "https://github.com/rails/rails/pull/60783",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "DaniG2k",
-      "authorUrl": "https://github.com/DaniG2k",
-      "summary": "1. 概要 (1-2文で)  \nActiveSupport::Notifications の `Fanout#groups_for` が、単一の「silenceable subscriber」（`silenced?` で動的に無効化されうる購読者）に対してグループを再利用するよう最適化されました。これにより、特に SQL ログなど頻発するイベントでのオブジェクト割り当てと命令数が減り、計測系やログレベル制御を使った場合のオーバーヘッドが削減されます。"
-    },
-    {
-      "number": 60781,
-      "title": "Fix collection helper and _destroy outputs in the form helpers guide [ci skip] {#pr-60781}",
-      "url": "https://github.com/rails/rails/pull/60781",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "wintan1418",
-      "authorUrl": "https://github.com/wintan1418",
-      "summary": "1. 概要 (1-2文で)  \nRails ガイドの「Form Helpers」内で、実際のヘルパー出力と食い違っていたサンプル HTML・説明文を修正するドキュメント専用の PR です。`collection_*` 系ヘルパーの hidden フィールドや name/id、`time_zone_select` の記述を実装どおりに整合させています。"
-    },
-    {
-      "number": 60780,
-      "title": "Remove send_file options that no longer exist from the guide [ci skip] {#pr-60780}",
-      "url": "https://github.com/rails/rails/pull/60780",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "wintan1418",
-      "authorUrl": "https://github.com/wintan1418",
-      "summary": "1. 概要 (1-2文で)  \nRailsガイド中の `send_file` に関する記述から、実際にはもう効いていないオプション `:stream` と `:buffer_size` を削除し、内部実装に合わせてチャンクサイズを 4KB → 16KB に修正したドキュメント修正PRです。挙動自体は既に長年変わっておらず、コード変更は一切なくドキュメントのみの更新です。"
-    },
-    {
-      "number": 60779,
-      "title": "Fix the errors.first.details example in the validations guide [ci skip] {#pr-60779}",
-      "url": "https://github.com/rails/rails/pull/60779",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "wintan1418",
-      "authorUrl": "https://github.com/wintan1418",
-      "summary": "1. 概要 (1-2文で)  \nRails の Active Record バリデーションガイド内にある `errors.first.details` のサンプル出力が、実際の挙動と食い違っていたため、正しい値（`:blank`）に修正したドキュメント専用のPRです。フレームワーク本体の挙動には変更はありません。"
-    },
-    {
-      "number": 60539,
-      "title": "Don't mark an encrypted serialized attribute changed when it's NULL {#pr-60539}",
-      "url": "https://github.com/rails/rails/pull/60539",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "excid3",
-      "authorUrl": "https://github.com/excid3",
-      "summary": "1. 概要 (1-2文で)  \n暗号化かつシリアライズされたカラムが DB 上で NULL のとき、値を読むだけでレコードが「変更あり」と判定されてしまう不具合を修正する PR です。`changed_in_place?` の判定で NULL を正しくデシリアライズして比較することで、`NULL` ↔ `[]` の不整合を解消しています。"
-    },
-    {
-      "number": 60708,
-      "title": "Substitute %Z in TimeWithZone#strftime without a capturing regex {#pr-60708}",
-      "url": "https://github.com/rails/rails/pull/60708",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "sampokuokkanen",
-      "authorUrl": "https://github.com/sampokuokkanen",
-      "summary": "1. 概要 (1–2文で)  \nTimeWithZone#strftime における `%Z`（タイムゾーン名）の置換処理から「キャプチャ付き正規表現」を廃止し、より単純で高速なトークナイズ方式に変えた PR です。これにより `%Z` を含むフォーマットで大きく性能改善しつつ、`\"%Z%Z\"` など一部のフォーマットの挙動も修正されています。"
-    },
-    {
-      "number": 60771,
-      "title": "Match NULL rows for array values normalized to nil {#pr-60771}",
-      "url": "https://github.com/rails/rails/pull/60771",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "yorzi",
-      "authorUrl": "https://github.com/yorzi",
-      "summary": "1. 概要 (1-2文で)  \nnormalizes によって空文字が `nil` に正規化される属性について、配列指定のクエリ (`where(name: [\"\", \"Alice\"])` など) でも `NULL` 行を正しくマッチできるようにした変更です。これにより、単一値の場合と配列の場合で `NULL` の扱いが一貫し、暗号化属性を含むケースでも期待どおりに検索できるようになります。"
-    },
-    {
-      "number": 60754,
-      "title": "Allow `where.associated` and `where.missing` to take a block {#pr-60754}",
-      "url": "https://github.com/rails/rails/pull/60754",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`where.associated` / `where.missing` にブロックを渡して、関連先モデル側に条件を付けた相関サブクエリを組み立てられるようになりました。これにより、`where_association_uses_subquery` 設定有効時でも、安全かつ自然な形で関連先の条件を指定できます。"
-    },
-    {
-      "number": 60770,
-      "title": "Deserialize generated columns returned by UPDATE {#pr-60770}",
-      "url": "https://github.com/rails/rails/pull/60770",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "yorzi",
-      "authorUrl": "https://github.com/yorzi",
-      "summary": "1. 概要 (1-2文で)  \nPostgreSQL で `UPDATE ... RETURNING` によって返される *stored generated columns*（`stored: true` の仮想カラム）を、Active Record が正しく **型に従ってデシリアライズしてから** モデルに反映するように修正した PR です。  \nこれにより、`jsonb` や `bytea` などで、更新直後だけ「DB生の文字列表現」が載ってしまう不整合が解消されます。"
-    },
-    {
-      "number": 60768,
-      "title": "Clear the previous `has_one` inverse when `belongs_to` is changed {#pr-60768}",
-      "url": "https://github.com/rails/rails/pull/60768",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`belongs_to` の関連先を別のレコードに差し替えたときに、以前の所有者側の `has_one` 逆関連が古いレコードを指し続けてしまう不具合を修正する PR です。`nil` を代入した場合と同様に、古い所有者側の逆関連を適切にクリアするようになりました。"
-    },
-    {
-      "number": 60767,
-      "title": "Read `has_one :through` target of a new record from memory {#pr-60767}",
-      "url": "https://github.com/rails/rails/pull/60767",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`has_one :through` の関連について、「オーナー(親)が新規レコードかつ外部キー未設定」の場合でも、すでにメモリ上で `through` 側とそのターゲットが関連付けられていれば、それをちゃんと読めるようにする修正です。これにより DB クエリでは取得不能なケースでも、オブジェクトグラフ上の関連を自然にたどれるようになります。"
-    },
-    {
-      "number": 60710,
-      "title": "Look for `mariadb` before `mysql` in `bin/rails dbconsole` {#pr-60710}",
-      "url": "https://github.com/rails/rails/pull/60710",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \nRails の `bin/rails dbconsole` が MySQL/MariaDB 用のクライアントコマンドを探す順番を「`mysql` → `mariadb`」から「`mariadb` → `mysql`」に変更し、構造ダンプ/ロードと挙動を揃えつつ、MariaDB クライアントを優先的に使うようにした PR です。これにより、MariaDB クライアントを `mysql` シンボリックリンク経由で実行した際の非推奨警告を避けやすくなります。"
-    },
-    {
-      "number": 60753,
-      "title": "Wait for pool maintenance before clearing MigrationTest's statement caches {#pr-60753}",
-      "url": "https://github.com/rails/rails/pull/60753",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、MigrationTest のテスト後処理で `clear_statement_cache` を実行する際に、接続プールのメンテナンス（reaper）が終わるのを待つようにすることで、CI で発生していた MySQL 接続の競合エラーとそれに起因する大量の後続テスト失敗を防ぐ修正です。`#60621` 以降厳格になった接続利用チェックと、非同期 executor 上でのプールメンテナンス処理とのタイミング競合を解消しています。"
-    },
-    {
-      "number": 48640,
-      "title": "fix: Raise an exception on `has_one` failed to autosave {#pr-48640}",
-      "url": "https://github.com/rails/rails/pull/48640",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "wata727",
-      "authorUrl": "https://github.com/wata727",
-      "summary": "1. 概要 (1-2文で)  \n`has_one` 関連を `autosave: true` で使っているときに、コールバックなどで保存が失敗しても `save!` が例外を上げず `nil` を返してしまうバグを修正し、`has_many` と同様に `ActiveRecord::RecordInvalid` を発生させるようにした PR です。これにより、`save!` の一貫した振る舞い（失敗時は必ず例外）が保証されます。"
-    },
-    {
-      "number": 48647,
-      "title": "Fix has_many_inversing records with same references {#pr-48647}",
-      "url": "https://github.com/rails/rails/pull/48647",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "abaldwin88",
-      "authorUrl": "https://github.com/abaldwin88",
-      "summary": "1. 概要 (1-2文で)  \n`has_many_inversing` 有効時に、中間モデルを介して「同じ関連先を持つレコードを複数作成」した場合に、2件目以降の子レコードに不正な外部キーが入る（もしくは NULL になる）問題を修正した PR です。NOT NULL 制約違反を防ぐと同時に、正しい外部キーを最初の INSERT から設定することで余計な UPDATE をなくしています。"
-    },
-    {
-      "number": 60766,
-      "title": "Compare serialized types by their subtype and coder {#pr-60766}",
-      "url": "https://github.com/rails/rails/pull/60766",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`ActiveRecord::Type::Serialized` 同士の等価性判定（`==`）の挙動を修正し、同じ `serialize` 定義に由来するシリアライズ属性はクラスが変わっても「同じ型」とみなされるようにした PR です。これにより、`becomes` を使ったときにシリアライズされた属性が不要に「別型」と判定されて値が共有されなくなる不具合が解消されます。"
-    },
-    {
-      "number": 60757,
-      "title": "Read and write attributes with the new class's types in `becomes` {#pr-60757}",
-      "url": "https://github.com/rails/rails/pull/60757",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`becomes` でクラスを変えたレコードについて、「新しいクラス側で定義された attribute type（特に encrypts や custom attribute）」が正しく使われるようになりました。これにより、`becomes(EncryptedUser)` したオブジェクトでの読み書き・INSERT/UPDATE が、新しいクラスの型定義に基づいて動作します。"
-    },
-    {
-      "number": 60758,
-      "title": "Skip normalization for missing range bounds {#pr-60758}",
-      "url": "https://github.com/rails/rails/pull/60758",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "kha-wogi",
-      "authorUrl": "https://github.com/kha-wogi",
-      "summary": "1. 概要 (1-2文で)  \n`normalizes` に `apply_to_nil: true` を指定した場合でも、範囲オブジェクトの「欠けている端（beginless / endless）」は正規化しないようにし、オープンエンドな条件が正しく SQL に変換されるようにしたバグ修正です。これにより、`100..` や `..100` といった範囲指定で不正な `BETWEEN` 句が生成される問題が解消されます。"
-    },
-    {
-      "number": 60755,
-      "title": "Keep the joins of a middle scope whose where references them {#pr-60755}",
-      "url": "https://github.com/rails/rails/pull/60755",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \nRails の has_many/has_one through における「中間スコープ」の扱いが修正され、スコープ内の where が参照しているテーブルの JOIN が正しく保持されるようになりました。これにより、`through` 先の関連スコープで他テーブルを参照している場合に発生していた「no such column」エラーが解消されます。"
-    },
-    {
-      "number": 53382,
-      "title": "Respect order in Preloader::ThroughAssociation when scoped {#pr-53382}",
-      "url": "https://github.com/rails/rails/pull/53382",
-      "mergedAt": "2026-12-20T00:00:00.000Z",
-      "author": "Hugo-Hache",
-      "authorUrl": "https://github.com/Hugo-Hache",
-      "summary": "1. 概要 (1-2文で)  \n`has_many :through` などの “through” 関連を Preloader で読み込む際、関連にスコープ（特に `where`）が付いている場合でも、元のレコード順が崩れないように順序の扱いが修正されています。これにより、#53380 で報告されていた「プリロード時に順序が乱れる」バグが解消されます。"
-    },
-    {
-      "number": 60752,
-      "title": "Make the fixed SQL literals Rails builds for some queries preparable {#pr-60752}",
-      "url": "https://github.com/rails/rails/pull/60752",
-      "mergedAt": "2026-12-19T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`exists?` や一部の `count` / ロック系クエリなどで Rails が内部的に組み立てている固定 SQL リテラルを「preparable（プリペアドステートメント対象）」としてマークし、クエリ全体でプリペアドステートメントが無効化されてしまう問題を解消するパッチです。これにより、`exists?` なども通常どおりバインドパラメータを使ったプリペアドステートメントとして発行されます。"
-    },
-    {
-      "number": 55833,
-      "title": "[Fix #55582] Skip eager loading strategy for `#pluck`/`#calculate`/`#ids` {#pr-55833}",
-      "url": "https://github.com/rails/rails/pull/55833",
-      "mergedAt": "2026-12-19T00:00:00.000Z",
-      "author": "joshuay03",
-      "authorUrl": "https://github.com/joshuay03",
-      "summary": "1. 概要 (1-2文で)  \n`includes` と `limit`/`offset` を併用した `pluck` / `calculate` / `ids`（および `pick`）で、不要な eager loading 戦略（二段階クエリ）が誤って適用され、集計結果などが不正になるバグを修正した PRです。これにより、空テーブルに対する集計が期待どおり `nil`/0 を返すなど、SQL の集計セマンティクスに沿った結果が得られるようになります。"
-    },
-    {
-      "number": 60746,
-      "title": "Backport #59760 to 8-1-stable {#pr-60746}",
-      "url": "https://github.com/rails/rails/pull/60746",
-      "mergedAt": "2026-12-19T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系に対して、`main` ブランチの PR #59760 で行われた「Actionable Exceptions ミドルウェア」の修正をバックポートした PRです。8.1 で発生していた「パス相対なリクエストへの回帰バグ」を修正しつつ、既存の same-origin 対応のバックポート (#60745) と競合しないように調整されています。"
-    },
-    {
-      "number": 57664,
-      "title": "Fix `where.missing` and `where.associated` with colliding names {#pr-57664}",
-      "url": "https://github.com/rails/rails/pull/57664",
-      "mergedAt": "2026-12-19T00:00:00.000Z",
-      "author": "sampokuokkanen",
-      "authorUrl": "https://github.com/sampokuokkanen",
-      "summary": "1. 概要 (1-2文で)  \n`where.missing` / `where.associated` が、関連の `class_name` とモデル自身のテーブル名が衝突する場合に誤ったテーブルへ `IS NULL` / `IS NOT NULL` 条件を付けてしまうバグを修正する PR です。衝突時に適切なテーブル（関連先）へ条件が付与されるよう、内部のテーブル名解決ロジックが改善されています。"
-    },
-    {
-      "number": 58074,
-      "title": "Fix tuple where conditions on a joined association's table {#pr-58074}",
-      "url": "https://github.com/rails/rails/pull/58074",
-      "mergedAt": "2026-12-19T00:00:00.000Z",
-      "author": "irvanmhndra",
-      "authorUrl": "https://github.com/irvanmhndra",
-      "summary": "1. 概要 (1-2文で)  \nRailsのActive Recordで、関連先テーブルに対するタプル（複数カラム）`where`を使うと `TypeError: can't cast Array` が発生していた不具合を修正したPRです。関連（`joins` / `left_joins`）経由でも、複数カラムをまとめて指定するタプル構文の`where`が正しくSQLに展開されるようになります。"
-    },
-    {
-      "number": 58664,
-      "title": "Reset the autosave callbacks guard on a duplicated record {#pr-58664}",
-      "url": "https://github.com/rails/rails/pull/58664",
-      "mergedAt": "2026-12-19T00:00:00.000Z",
-      "author": "ToxaSenior",
-      "authorUrl": "https://github.com/ToxaSenior",
-      "summary": "1. 概要 (1-2文で)  \n`dup` で複製した Active Record オブジェクトについて、autosave コールバック用のガード変数 `@_already_called` が元オブジェクトの状態を引き継いでしまうバグを修正し、複製レコードでも関連の autosave が正しく実行されるようにした PR です。これにより、autosave 実行中にレコードを複製した場合でも、複製側の関連レコードが保存されないという「サイレントな不具合」が解消されます。"
-    },
-    {
-      "number": 58839,
-      "title": "SqlLiteral Arel nodes can be marked as preparable {#pr-58839}",
-      "url": "https://github.com/rails/rails/pull/58839",
-      "mergedAt": "2026-12-19T00:00:00.000Z",
-      "author": "quentindemetz",
-      "authorUrl": "https://github.com/quentindemetz",
-      "summary": "1. 概要 (1-2文で)  \n`Arel::Nodes::SqlLiteral` に「プリペアドステートメントとして扱えるかどうか」をオプトインで指定できる仕組みが入り、これによりこれまで「unpreparable」と判定されていた多くのクエリがプリペアドステートメントとして実行できるようになりました。あわせて `AliasPredication#as` で作られるエイリアスもプリペアブルとみなされるようになっています。"
-    },
-    {
-      "number": 58841,
-      "title": "Query normalized nil values when apply_to_nil is set {#pr-58841}",
-      "url": "https://github.com/rails/rails/pull/58841",
-      "mergedAt": "2026-12-19T00:00:00.000Z",
-      "author": "Saidbek",
-      "authorUrl": "https://github.com/Saidbek",
-      "summary": "1. 概要 (1-2文で)  \n`normalizes ..., apply_to_nil: true` を使っている属性に対して `where(attr: nil)` を実行したとき、正しく「正規化後の値」を使ってクエリが組み立てられるようにするバグ修正です。これにより、`nil` が `\"\"` など非 `nil` に正規化される場合でも、`IS NULL` ではなく `attr = ''` のような期待通りのSQLになります。"
     }
   ]
 }
