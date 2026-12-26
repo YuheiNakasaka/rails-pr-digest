@@ -1,7 +1,169 @@
 {
-  "lastUpdated": "2026-12-25T00:28:28.656Z",
+  "lastUpdated": "2026-12-26T00:17:03.111Z",
   "totalCount": 50,
   "items": [
+    {
+      "number": 61031,
+      "title": "Add `ActiveRecord::Base.limits_per_record_by_default` {#pr-61031}",
+      "url": "https://github.com/rails/rails/pull/61031",
+      "mergedAt": "2026-12-25T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`has_many` などの関連に対して `limits_per_record: true` を毎回指定しなくても、アプリケーション全体またはモデル単位で「limit をレコードごとに適用する」挙動をデフォルト化できる設定 `ActiveRecord::Base.limits_per_record_by_default`（`config.active_record.limits_per_record_by_default`）が追加されました。  \nデフォルトではオフで、必要なアプリケーション／モデルでのみ明示的に有効化する設計になっています。"
+    },
+    {
+      "number": 61035,
+      "title": "Fix has_json redeclared in a subclass {#pr-61035}",
+      "url": "https://github.com/rails/rails/pull/61035",
+      "mergedAt": "2026-12-25T00:00:00.000Z",
+      "author": "yorzi",
+      "authorUrl": "https://github.com/yorzi",
+      "summary": "1. 概要 (1-2文で)  \n`has_json` を親クラスとサブクラスの両方で同じ属性に対して宣言した場合に、その属性の読み書きが壊れていた不具合を修正した PR です。あわせて、親クラスで定義した JSON スキーマのデフォルト値がサブクラスで正しく「置き換え」られるよう、型ラッパー内からのデフォルト除去ロジックも改善されています。"
+    },
+    {
+      "number": 59944,
+      "title": "Pass attributes encrypted in a parent to subclasses with their own {#pr-59944}",
+      "url": "https://github.com/rails/rails/pull/59944",
+      "mergedAt": "2026-12-25T00:00:00.000Z",
+      "author": "carlosdanielpohlod",
+      "authorUrl": "https://github.com/carlosdanielpohlod",
+      "summary": "1. 概要 (1-2文で)  \nRails の暗号化属性 (`encrypts`) を使うとき、親クラスに後から追加した暗号化属性がサブクラス側の `encrypted_attributes` に反映されず、クエリや `encrypt` / `decrypt` がその属性を扱えない問題を修正した PR です。  \n親 → 子 への暗号化属性の伝播方法を `ActiveSupport::ClassAttribute.update` ベースに変更し、`attr_readonly` やリフレクションと同じ挙動にそろえています。"
+    },
+    {
+      "number": 61034,
+      "title": "Don't mark an encrypted has_json attribute changed when it's NULL {#pr-61034}",
+      "url": "https://github.com/rails/rails/pull/61034",
+      "mergedAt": "2026-12-25T00:00:00.000Z",
+      "author": "yorzi",
+      "authorUrl": "https://github.com/yorzi",
+      "summary": "1. 概要 (1-2文で)  \n`has_json` と `encrypts` を併用した暗号化JSON属性について、DBカラムが `NULL` のときにデフォルト値を読むだけで「変更あり」と判定されてしまう問題を修正するPRです。これにより、`has_json` + `encrypts` な属性で、単に読み出しただけではレコードが変更済み扱いにならなくなります。"
+    },
+    {
+      "number": 60994,
+      "title": "Don't assign a `nil` `deterministic_encrypted_attributes` memo {#pr-60994}",
+      "url": "https://github.com/rails/rails/pull/60994",
+      "mergedAt": "2026-12-25T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、暗号化属性を持たないモデルに対して `deterministic_encrypted_attributes` を呼び出した際のメモ化ロジックを修正し、Ractor 非メインスレッドからのクエリで `Ractor::IsolationError` が出る問題を解消します。あわせて、このメモ化がスキーマ変更後に更新されない不具合も修正しています。"
+    },
+    {
+      "number": 61015,
+      "title": "Fix quoting names through the adapter class on non-main Ractors {#pr-61015}",
+      "url": "https://github.com/rails/rails/pull/61015",
+      "mergedAt": "2026-12-25T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nActive Record の各アダプタが `quote_table_name` / `quote_column_name` で使っていた定数ベースのキャッシュが、非メイン Ractor から参照できずに例外を起こしていた問題を修正した PRです。非メイン Ractor ではキャッシュを使わず毎回クオートするようにし、メイン Ractor ではこれまで通りキャッシュを使いつつ、Ractor 判定のオーバーヘッドのみ受ける構成になっています。"
+    },
+    {
+      "number": 61030,
+      "title": "Read a preload's key beside a `select` that leaves it out {#pr-61030}",
+      "url": "https://github.com/rails/rails/pull/61030",
+      "mergedAt": "2026-12-25T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、`has_many` などの関連のスコープで `select` を使って関連キー(外部キー/主キー)を省いてしまった場合でも、`preload` や `limits_per_record` が正しくレコードを所有者に紐づけられるようにする修正です。関連ロード内部で、関連キーだけは「別枠」で読み込みつつ、最終的にモデルの属性からは見えないように扱う仕組みを整えています。"
+    },
+    {
+      "number": 61029,
+      "title": "Leave a `limits_per_record` scope's column `select` behind in a join {#pr-61029}",
+      "url": "https://github.com/rails/rails/pull/61029",
+      "mergedAt": "2026-12-25T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`has_many ... , limits_per_record: true` な関連に対して `select` を使って一部のカラムだけを選択していると、JOIN を使うロード時に「存在しないカラム」エラーでクエリが壊れていた問題を修正した PR です。  \nJOIN 時には関連スコープの `select` を適切に「捨てる／残す」挙動に揃えることで、`limits_per_record` のサブクエリと実際の JOIN が矛盾しないようにしています。"
+    },
+    {
+      "number": 61028,
+      "title": "Look through the `Hash` form of a scope's `joins` for the association it names {#pr-61028}",
+      "url": "https://github.com/rails/rails/pull/61028",
+      "mergedAt": "2026-12-25T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nRails の has_many :through の内部実装で、スコープ内 `joins` が `Hash` 形式（例: `joins(category: :categorizations)`）の場合に association 名を正しく認識できていなかった問題を修正し、余計な JOIN がついたり PostgreSQL で `PG::UndefinedTable` が発生する不具合を解消する PRです。これにより、シンボル形式 `joins(:category)` と同様に、ハッシュ形式の `joins` を使ったスコープ付き through association でも正しく JOIN 再利用・冗長 JOIN 削除が行われます。"
+    },
+    {
+      "number": 61012,
+      "title": "Avoid a redundant join of the source association's table {#pr-61012}",
+      "url": "https://github.com/rails/rails/pull/61012",
+      "mergedAt": "2026-12-25T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、`has_many :through` などの関連読み取り時に、ソース側テーブル（`source`）が不要にもう一度 JOIN されてしまうケースを検出し、冗長な JOIN を省く最適化を行っています。これにより生成される SQL がシンプルになり、不要な結合によるオーバーヘッドを防ぎつつ、関連スコープの条件は従来どおり正しく適用されます。"
+    },
+    {
+      "number": 61000,
+      "title": "Reuse the through scope's join instead of joining the same table twice {#pr-61000}",
+      "url": "https://github.com/rails/rails/pull/61000",
+      "mergedAt": "2026-12-25T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`has_many :through` で、through 側スコープと source 側の両方が同じテーブルを `joins` すると二重 JOIN になり、一部 DB(PostgreSQL) でエラーになる問題を修正する PRです。`JoinAssociation` のテーブル割り当てロジックを変更し、既に確保したテーブルを再利用することで、余計な JOIN と不正な ON 条件を解消しています。"
+    },
+    {
+      "number": 61026,
+      "title": "Apply a `limits_per_record` limit without a `LATERAL` subquery {#pr-61026}",
+      "url": "https://github.com/rails/rails/pull/61026",
+      "mergedAt": "2026-12-25T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`limits_per_record: true` な関連に対して、これまで `LATERAL` サブクエリでしか正しく動かなかった「レコードごとの limit 適用」を、`ROW_NUMBER()` などのウィンドウ関数を使うことで `LATERAL` をサポートしない SQLite・MariaDB でも動くようにした変更です。`has_many` 直列のケースでは LATERAL なしで動作し、`has_many :through` や `group/distinct/lock` を含むケースは引き続き LATERAL ベース（非対応 DB では無視＋ログ）という整理になっています。"
+    },
+    {
+      "number": 61027,
+      "title": "Require the `Array.wrap` that Arel's `DISTINCT ON` emulation reads {#pr-61027}",
+      "url": "https://github.com/rails/rails/pull/61027",
+      "mergedAt": "2026-12-25T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、Arel の `DISTINCT ON` エミュレーション処理内で利用している `Array.wrap` を明示的に `require` するようにし、Arel 単体実行時に `NoMethodError` が発生していた問題を修正しています。Rails 本体では暗黙に読み込まれていた Active Support のコア拡張に、Arel 自身からも正しく依存関係を宣言する対応です。"
+    },
+    {
+      "number": 60986,
+      "title": "Read a preload's owner key off the row instead of in a second query {#pr-60986}",
+      "url": "https://github.com/rails/rails/pull/60986",
+      "mergedAt": "2026-12-25T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`has_many :through` + `belongs_to` + `limits_per_record: true` のプリロード時に、これまで「2クエリで取っていた関連レコード」を、最初のクエリ結果の行に含まれる「オーナー側のキー」を利用して 1 クエリで完結させる変更です。  \n行からオーナーキーを抜き出すための仕組みが `ActiveRecord::Result` / `Relation` / Preloader に追加され、関連付けのプリロード処理がシンプルかつ往復回数が削減されました。"
+    },
+    {
+      "number": 60711,
+      "title": "Pass MariaDB's TLS options instead of `--ssl-mode` to MariaDB's client {#pr-60711}",
+      "url": "https://github.com/rails/rails/pull/60711",
+      "mergedAt": "2026-12-25T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nRails が MariaDB クライアント（`mariadb`, `mariadb-dump`）を使う際に、`ssl_mode` をそのまま `--ssl-mode` として渡していたためにコマンドが失敗していた問題を修正し、MariaDB 独自の TLS オプションに変換して渡すようにした PR です。これにより、`ssl_mode` を設定している環境でも、スキーマダンプ・ロードおよび `bin/rails dbconsole` が MariaDB クライアントで正しく動作するようになります。"
+    },
+    {
+      "number": 61001,
+      "title": "Add `association_scope_keeps_source_type_condition` to keep the `source_type:` condition of associations {#pr-61001}",
+      "url": "https://github.com/rails/rails/pull/61001",
+      "mergedAt": "2026-12-25T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.2 向けに、`has_many :through` 等のポリモーフィック関連で指定した `source_type:` の条件が、関連スコープ側の `unscope` や `rewhere` で勝手に消されないようにする設定 `config.active_record.association_scope_keeps_source_type_condition` が追加されました。デフォルトで有効（8.2 の `load_defaults` 時）となり、将来的に常時有効化される予定です。"
+    },
+    {
+      "number": 60975,
+      "title": "Let the reaper fill activated pools that have no connections {#pr-60975}",
+      "url": "https://github.com/rails/rails/pull/60975",
+      "mergedAt": "2026-12-25T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \n`ConnectionPool#maintainable?` の条件式のバグにより、`min_connections` が設定された「アクティブだが空のプール」がリーパー対象から外れていた問題を修正し、リーパーが正しくプールを埋めるようにしました。あわせて、接続生成時の例外でリーパー全体が止まってしまう問題も修正し、例外を報告しつつリーパーが継続動作するようにしています。"
+    },
+    {
+      "number": 60976,
+      "title": "Backport #60973 to 8-1-stable {#pr-60976}",
+      "url": "https://github.com/rails/rails/pull/60976",
+      "mergedAt": "2026-12-25T00:00:00.000Z",
+      "author": "rails-bot",
+      "authorUrl": "https://github.com/rails-bot",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系ブランチ（8-1-stable）に対して、PR #60973 の修正をそのままバックポートしたものです。Active Record の接続プール／コネクションリーパー周りのバグを修正し、その回 regresson test を含めて取り込んでいます。"
+    },
     {
       "number": 60977,
       "title": "[8-0-stable] Fix test_precompile_shouldn't_use_the_digests_present_in_manifest.json failure {#pr-60977}",
@@ -289,168 +451,6 @@
       "author": "rails-bot",
       "authorUrl": "https://github.com/rails-bot",
       "summary": "1. 概要 (1-2文で)  \nRails 8.1 系ブランチ（8-1-stable）に対して、メインブランチの PR #60959 で修正された Active Record/Arel 関連の不具合をバックポートした PR です。Arel の `Binary` ノードと関連する内部結合（inner join）周りの回 regresson を修正し、その内容を CHANGELOG に追記しています。"
-    },
-    {
-      "number": 60964,
-      "title": "Fix joining an association after a join on `lateral` with a name {#pr-60964}",
-      "url": "https://github.com/rails/rails/pull/60964",
-      "mergedAt": "2026-12-24T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails の Arel において、`SelectManager#lateral` に「名前付き」で別名を付けた後に `joins` / `includes` で関連を結合すると `NoMethodError` が発生していた問題を修正した PR です。名前付き `lateral` が `TableAlias` を返すように変更し、Active Record が内部で期待している構造と揃えたことで、生成される SQL を変えずにエラーだけを解消しています。"
-    },
-    {
-      "number": 60962,
-      "title": "Backport #60955 to 8-1-stable {#pr-60962}",
-      "url": "https://github.com/rails/rails/pull/60962",
-      "mergedAt": "2026-12-24T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系の `8-1-stable` ブランチに、元 PR #60955 のバグ修正をそのままバックポートした PR です。Active Record の JOIN 周り（特に関連のエイリアス解決と StringJoin の扱い）で発生していた `NoMethodError` を修正し、既存の SQL 生成を変えずに内部的な情報保持を改善しています。"
-    },
-    {
-      "number": 60963,
-      "title": "Backport #60955 to 8-0-stable {#pr-60963}",
-      "url": "https://github.com/rails/rails/pull/60963",
-      "mergedAt": "2026-12-24T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.0系ブランチ (8-0-stable) に、元 PR #60955 の修正がバックポートされています。Active Record における特定の JOIN 周りの不具合（`NoMethodError` が発生するケース）を修正するもので、挙動は元 PR と同一です。"
-    },
-    {
-      "number": 60960,
-      "title": "Backport #60924 to 8-1-stable {#pr-60960}",
-      "url": "https://github.com/rails/rails/pull/60960",
-      "mergedAt": "2026-12-24T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系の Active Record コネクションプールに対して、main ブランチの #60924 で導入された「リー スチェックまわりのバグ修正（スレッド／ファイバー分離環境でのレース）」をバックポートする PR です。8.1 既存の API に合わせた形で lease 周りの実装を調整し、回帰テストを追加しています。"
-    },
-    {
-      "number": 60959,
-      "title": "Fix joining an association after a join on an aliased Arel function {#pr-60959}",
-      "url": "https://github.com/rails/rails/pull/60959",
-      "mergedAt": "2026-12-24T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 以降、エイリアス付きの Arel 関数を `JOIN` したあとで関連を `joins(:association)` や `includes` しようとすると `NoMethodError` が発生していた問題を修正する PR です。`Arel::Nodes::As` に「名前（name）」相当の情報を持たせ、テーブルエイリアスと同様に扱えるようにしています。"
-    },
-    {
-      "number": 60961,
-      "title": "Isolate the cache version pool exhaustion test {#pr-60961}",
-      "url": "https://github.com/rails/rails/pull/60961",
-      "mergedAt": "2026-12-24T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、Active Record の「キャッシュバージョン用プール枯渇テスト（pool exhaustion test）」を他のテストから隔離し、SQLite の共有コネクションプールに副作用を与えないようにするリファクタリングです。`:memory:` データベースを使うことで後続テストへ影響していた問題を、専用の 1コネクションだけを持つ SQLite DB に切り替えることで解消しています。"
-    },
-    {
-      "number": 60958,
-      "title": "Backport #59047 to 8-1-stable {#pr-60958}",
-      "url": "https://github.com/rails/rails/pull/60958",
-      "mergedAt": "2026-12-24T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系ブランチに対して、main ブランチの PR #59047 をバックポートしたものです。Active Record のコネクションプール枯渇（pool exhaustion）に関する不具合検知テストを改善しつつ、キャッシュキー関連の回帰テストを追加し、実装自体は main と同一になるように揃えています。"
-    },
-    {
-      "number": 60955,
-      "title": "Fix `includes` with `joins` on a scope with a string join {#pr-60955}",
-      "url": "https://github.com/rails/rails/pull/60955",
-      "mergedAt": "2026-12-24T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \n`has_many` などの関連に「文字列JOIN + JOIN先テーブルへの条件」を書いている場合に、`includes` と `joins` を併用すると例外が発生していた回帰バグを修正したPRです。Arel内部の`StringJoin`ノードの扱いを見直し、テーブル名検出処理が例外なく動き、生成SQLも変えずに問題を解消しています。"
-    },
-    {
-      "number": 60924,
-      "title": "Clear stale borrowed connection leases after unpinning {#pr-60924}",
-      "url": "https://github.com/rails/rails/pull/60924",
-      "mergedAt": "2026-12-24T00:00:00.000Z",
-      "author": "Tong-bit-art",
-      "authorUrl": "https://github.com/Tong-bit-art",
-      "summary": "1. 概要 (1-2文で)  \nPinned（固定）されたコネクションを unpin した後も、借用側スレッド／コンテキストに「古い lease（借用情報）」が残り続けて不正なコネクション利用や例外が起きる問題を修正した PR です。`ConnectionPool#connection_lease` で lease を読むタイミングで妥当性チェックを行い、古い lease を自動的に捨てることで安全に再チェックアウトさせるようにしています。"
-    },
-    {
-      "number": 60957,
-      "title": "Match four `Table` predicates to their RBS signatures {#pr-60957}",
-      "url": "https://github.com/rails/rails/pull/60957",
-      "mergedAt": "2026-12-24T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \n`ActiveRecord::ConnectionAdapters::Table` の4つの述語メソッド（`foreign_key_exists?`, `check_constraint_exists?`, `exclusion_constraint_exists?`, `unique_constraint_exists?`）のRuby実装を、既存のRBSシグネチャに合わせて修正し、Sorbetで型エラーにならないようにしたPRです。メソッドの受け取り方を `*args` から「実際に許可されている引数のみ」に絞り込むことで、実行時の挙動と型定義を一致させています。"
-    },
-    {
-      "number": 60954,
-      "title": "Make `ImmutableString` a subclass of `String` {#pr-60954}",
-      "url": "https://github.com/rails/rails/pull/60954",
-      "mergedAt": "2026-12-24T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`ActiveModel::Type::ImmutableString` を `ActiveModel::Type::String` のサブクラスに変更し、「文字列型の基本」は常に可変 (`String`)、その特殊形として不変 (`ImmutableString`) を位置づけ直した PR です。型のキャスト・シリアライズ・dirty tracking の挙動は変えず、型階層と `immutable? / mutable?` 判定の意味付けを整理しています。"
-    },
-    {
-      "number": 59047,
-      "title": "Don't check out a connection in `cache_version` {#pr-59047}",
-      "url": "https://github.com/rails/rails/pull/59047",
-      "mergedAt": "2026-12-24T00:00:00.000Z",
-      "author": "namespaceMarcello",
-      "authorUrl": "https://github.com/namespaceMarcello",
-      "summary": "1. 概要 (1-2文で)  \n`cache_version` が毎回 DB コネクションをプールから checkout していた問題を解消し、特に SQLite3 利用時のパフォーマンス悪化と `ActiveRecord::ConnectionTimeoutError` 発生を防ぐ変更です。デフォルトタイムゾーン情報の取得元を「接続オブジェクト」から「データベース設定」に切り替えることで、接続を使わずにキャッシュバージョン判定を行えるようにしています。"
-    },
-    {
-      "number": 59377,
-      "title": "Avoid unnecessary join construction in Relation#eager_loading? {#pr-59377}",
-      "url": "https://github.com/rails/rails/pull/59377",
-      "mergedAt": "2026-12-24T00:00:00.000Z",
-      "author": "kehra",
-      "authorUrl": "https://github.com/kehra",
-      "summary": "1. 概要 (1-2文で)  \n`Relation#eager_loading?` が不要な JOIN ツリーを構築してしまうケースを避ける最適化が入り、`includes` + `joins` + `references` を組み合わせたクエリのオブジェクト生成数と実行時間が削減されています。機能的な挙動はほぼ維持しつつ、「無駄に JOIN を組み立てない」ようにしてパフォーマンスと一部のエラーパスを改善する変更です。"
-    },
-    {
-      "number": 60953,
-      "title": "Use the database default for `nil` in `NOT NULL` default function columns {#pr-60953}",
-      "url": "https://github.com/rails/rails/pull/60953",
-      "mergedAt": "2026-12-24T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \n`partial_inserts` 無効時に、「関数的なデフォルト値を持つ NOT NULL カラム」に `nil` を明示的に渡した場合も、エラーにせず DB のデフォルト値が使われるように挙動を修正した PRです。これにより Rails 8.1 と同様の挙動（NOT NULL かつ DB 側が値を埋めるカラムでは DB デフォルトを優先）が維持されます。"
-    },
-    {
-      "number": 60683,
-      "title": "Mention key source in a DecryptionError message {#pr-60683}",
-      "url": "https://github.com/rails/rails/pull/60683",
-      "mergedAt": "2026-12-24T00:00:00.000Z",
-      "author": "skatkov",
-      "authorUrl": "https://github.com/skatkov",
-      "summary": "1. 概要 (1-2文で)  \nRails の暗号化設定/credentials を復号できなかったときに投げられる `ActiveSupport::EncryptedConfiguration::DecryptionError` のエラーメッセージに、「どのキーソース（key ファイル or ENV 変数）」を使ったかが表示されるようになりました。これにより、環境別 credentials や `RAILS_MASTER_KEY` 周りのトラブルシュートがしやすくなっています。"
-    },
-    {
-      "number": 60951,
-      "title": "Prepare `INSERT ... RETURNING` on SQLite {#pr-60951}",
-      "url": "https://github.com/rails/rails/pull/60951",
-      "mergedAt": "2026-12-24T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nSQLite アダプタにおいて `INSERT ... RETURNING` を再び「プリペアドステートメント」として扱えるようにし、`create!` 実行時の CPU 使用率を 4〜10% 程度削減する最適化が入っています。これに伴い、`RETURNING` 句で使うカラム名リテラルを「プリペア可能」とマークし直し、SQLite でも `INSERT` がステートメントプールに乗るようになりました。"
-    },
-    {
-      "number": 60952,
-      "title": "Backport #60933 to 8-1-stable {#pr-60952}",
-      "url": "https://github.com/rails/rails/pull/60952",
-      "mergedAt": "2026-12-24T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系（`8-1-stable`）に対して、`main` に入った「翻訳ヘルパー周りの HTML エスケープ挙動修正 (#60933)」をバックポートした PR です。`*_html` な翻訳キーや `:default` オプション経由で渡される HTML の扱いがより安全になり、テストとガイドもそれに合わせて更新されています。"
-    },
-    {
-      "number": 59306,
-      "title": "Skip the blob lookup when attaching a new file with `has_one_attached` {#pr-59306}",
-      "url": "https://github.com/rails/rails/pull/59306",
-      "mergedAt": "2026-12-24T00:00:00.000Z",
-      "author": "andrewfader",
-      "authorUrl": "https://github.com/andrewfader",
-      "summary": "1. 概要 (1-2文で)  \n`has_one_attached` で「新しいファイル」を添付する際に発生していた不要な blob 検索クエリをスキップし、無駄な `SELECT` を1回減らしてパフォーマンスを改善する変更です。既存の blob や signed ID を添付するケースの挙動は変えず、互換性を保ったまま最適化しています。"
     }
   ]
 }
