@@ -1,7 +1,340 @@
 {
-  "lastUpdated": "2026-12-28T00:16:36.586Z",
+  "lastUpdated": "2026-12-29T00:20:22.423Z",
   "totalCount": 50,
   "items": [
+    {
+      "number": 61121,
+      "title": "Use PostgreSQL 19 for both server and client in devcontainers {#pr-61121}",
+      "url": "https://github.com/rails/rails/pull/61121",
+      "mergedAt": "2026-12-29T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nRails の devcontainer 環境で PostgreSQL を使う際に、サーバーとクライアントのメジャーバージョン不一致で `pg_dump` が失敗していた問題を、両方とも PostgreSQL 19 を使うように統一して解消した PR です。`rails new --devcontainer --database=postgresql` で生成される設定と、Rails 自身の devcontainer 設定が対象です。"
+    },
+    {
+      "number": 61137,
+      "title": "Support a limited relation as a condition on MySQL {#pr-61137}",
+      "url": "https://github.com/rails/rails/pull/61137",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nMySQL / MariaDB で `LIMIT` を含むリレーションを `IN` / `NOT IN` 条件にそのまま使うとエラーになっていた問題を、サブクエリを一段ネストした「派生テーブル」として発行することで解消する対応です。これにより `Post.where(id: Post.order(:created_at).limit(20))` のような書き方が MySQL 系でも素直に動くようになりました。"
+    },
+    {
+      "number": 60467,
+      "title": "Restore enum validation and previous scheme serialization for encrypted enums {#pr-60467}",
+      "url": "https://github.com/rails/rails/pull/60467",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "MIbtehajNasar",
+      "authorUrl": "https://github.com/MIbtehajNasar",
+      "summary": "1. 概要 (1-2文で)  \n暗号化された enum 属性に対して、enum の値検証と「previous:」による古い暗号スキーム向けシリアライズ挙動が壊れていたバグを修正する PR です。`encrypts` の後に宣言された enum でも、従来どおりのバリデーションと値マッピング (シンボル/文字列 → 整数等) が正しく動作するようにしています。"
+    },
+    {
+      "number": 61136,
+      "title": "Annotate writers and one-argument predicates {#pr-61136}",
+      "url": "https://github.com/rails/rails/pull/61136",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "fxn",
+      "authorUrl": "https://github.com/fxn",
+      "summary": "1. 概要 (1-2文で)  \nこのPR #61136 は、Rails コードベース全体で「writer メソッド（セッタ）」と「引数を1つ取る述語メソッド（`?`メソッド）」に型注釈（RBS/YARD 由来のアノテーション）を追加・整理するバッチ作業です。機能追加というよりは、型情報・静的解析・ドキュメンテーションの精度向上を目的とした内部的なメンテナンス変更です。"
+    },
+    {
+      "number": 61135,
+      "title": "Annotate documented attributes {#pr-61135}",
+      "url": "https://github.com/rails/rails/pull/61135",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "fxn",
+      "authorUrl": "https://github.com/fxn",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、既にドキュメント化されている属性（インスタンス変数やメンバ）に対して「型や役割がわかる形で注釈（アノテーション）」を追加・整備した変更です。主にコメントやYARD/RDocスタイルのドキュメントを整えることで、コードリーディングと補完・型推論の精度を上げています。"
+    },
+    {
+      "number": 60232,
+      "title": "Restore record state when the savepoint it was remembered in rolls back {#pr-60232}",
+      "url": "https://github.com/rails/rails/pull/60232",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "tbsvttr",
+      "authorUrl": "https://github.com/tbsvttr",
+      "summary": "1. 概要 (1-2文で)  \n`requires_new` トランザクション（セーブポイント）内だけで変更された Active Record オブジェクトが、そのセーブポイントのロールバック後も不正な状態のまま残ってしまう不具合を修正する PR です。  \nトランザクション開始時に記録する「レコードのスナップショット」に、どのトランザクションで撮られたものかを紐付けることで、セーブポイントのロールバック時に正しく状態を復元できるようにしています。"
+    },
+    {
+      "number": 61133,
+      "title": "Embed a limited `eager_load` of singular associations without its joins {#pr-61133}",
+      "url": "https://github.com/rails/rails/pull/61133",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`eager_load` に `limit` を組み合わせたとき、`belongs_to` / `has_one` のような単数関連でも、不要な JOIN をサブクエリから取り除くように変更し、MySQL で `LIMIT` を含む `IN` サブクエリがエラーになる問題と、`has_one` + `limit` で取得件数が想定より少なくなる問題を修正した PRです。  \nJOIN が不要なケースでは「id だけを LIMIT 付きで先に絞り、その後で eager load する」構造になります。"
+    },
+    {
+      "number": 60461,
+      "title": "Restore record state after a rolled-back `delete` or `destroy` {#pr-60461}",
+      "url": "https://github.com/rails/rails/pull/60461",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "azmi2409",
+      "authorUrl": "https://github.com/azmi2409",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、トランザクションのロールバック後に `delete` / `destroy` を呼んだ Active Record オブジェクトの状態が不整合になる不具合を修正し、実際には行が存在するのに `destroyed?` が `true` のまま・オブジェクトが frozen のままになる問題を解消します。あわせて、`reload` がレコード再読込時に `destroyed?` を正しくクリアするように調整されています。"
+    },
+    {
+      "number": 61131,
+      "title": "Embed a limited `eager_load` without reading its ids first {#pr-61131}",
+      "url": "https://github.com/rails/rails/pull/61131",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`eager_load` を含むサブクエリ + `limit` を条件に使ったときに、「外側の relation を組み立てた瞬間に ID だけ先に取りにいく」非効率なクエリが発行されていた問題を修正し、外側の relation を実際に読み込むタイミングまでレコード取得を遅延できるようにした PR です。  \nこれにより、特に `eager_load(:comments, :tags)` のような多テーブル join と `limit` を組み合わせたケースで、不要な join を省きつつ、DB が効率よく limit・ソートできる形の SQL が発行され、性能が大幅に改善されます。"
+    },
+    {
+      "number": 61130,
+      "title": "Apply a `through` association's own limit when its source has conditions {#pr-61130}",
+      "url": "https://github.com/rails/rails/pull/61130",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`has_many :through` に `limits_per_record` を付けて preload した際、source 側や through 側のスコープに条件があるとレコード数制限が効かず「取り過ぎる」バグがあり、それを修正した PRです。制限を source のロードクエリ側で適用できるようクエリ構築方法が見直されています。"
+    },
+    {
+      "number": 61129,
+      "title": "Read the scope of each link in a `limits_per_record` preload {#pr-61129}",
+      "url": "https://github.com/rails/rails/pull/61129",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)\nRails の `has_many :through` + `limits_per_record` を使ったプリロードで、関連スコープ内の `joins` や条件が正しく反映されずエラーや誤った結果が出ていた問題を修正する PR です。各リンク（関連）のスコープを正しく読み込み、実際に関連をロードする場合と同じ条件・JOIN 構造で `limits_per_record` のクエリが組み立てられるようになりました。"
+    },
+    {
+      "number": 61127,
+      "title": "Read one record of a `has_one` source for each record in between {#pr-61127}",
+      "url": "https://github.com/rails/rails/pull/61127",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "chaadow",
+      "authorUrl": "https://github.com/chaadow",
+      "summary": "1. 概要 (1-2文で)\n- `has_one` に `limits_per_record: true` を付けた関連を `has_many :through` の source にした場合に、`preload` / 通常ロード / `eager_load` / `joins` で「各中間レコードにつき1件だけ」読むよう挙動を揃えた PR です。  \n- これにより、`has_many :through` 経由でも、本来の `has_one` の意図どおり「各親レコードに対して最初の1件のみ」が返り、不要なレコード読み込みも削減されます。"
+    },
+    {
+      "number": 61128,
+      "title": "Fix `limits_per_record` associations whose scope joins a table read outside {#pr-61128}",
+      "url": "https://github.com/rails/rails/pull/61128",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`limits_per_record: true` を使った関連で、スコープ内の `joins` が外側クエリと同じテーブルを参照する場合に、  \n- 1件/レコードのはずが全体で1件しか返らない  \n- DBによってはエラーになる  \n- `preload` 時に `limit` が効かない  \nといった不正な挙動を修正した PR です。`has_many :through` や `has_one` 連鎖＋`eager_load/preload` でも正しくレコードを取得できるようになりました。"
+    },
+    {
+      "number": 50386,
+      "title": "Fix issue with destroy after RestartParentTransaction and SavepointTransaction rollback {#pr-50386}",
+      "url": "https://github.com/rails/rails/pull/50386",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "mguan2020",
+      "authorUrl": "https://github.com/mguan2020",
+      "summary": "1. 概要 (1–2文で)  \nRestartParentTransaction / SavepointTransaction を使ったトランザクション内で `destroy` を呼んだ際、DB上の行が削除されないケースがあるバグを修正した PR です。`@_trigger_destroy_callback` の状態に応じた `destroy_row` 実行条件を見直し、コールバック実行後も確実にレコードが削除されるようにしています。"
+    },
+    {
+      "number": 61123,
+      "title": "Restore the right `lock_version` after a rollback {#pr-61123}",
+      "url": "https://github.com/rails/rails/pull/61123",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nトランザクション内・セーブポイント内で楽観的ロック対象レコードを複数回更新した後にロールバックした際、`lock_version` が不正な値に戻ってしまい、その後の保存で `ActiveRecord::StaleObjectError` が発生していた問題を修正する PR です。`save` と `increment!` の両方で、トランザクション／セーブポイント単位で正しい `lock_version` を記録・復元する仕組みに変更されています。"
+    },
+    {
+      "number": 61126,
+      "title": "Keep the joins of a scope that compares its own column with their tables {#pr-61126}",
+      "url": "https://github.com/rails/rails/pull/61126",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nActive Record の関連スコープが「自分自身のカラム」と「JOIN している別テーブルのカラム」を比較している場合に、その JOIN がクエリから落ちてしまう不具合を修正する PRです。これにより、`joins` / `eager_load` / `has_many :through` でそのようなスコープを用いても、必要な JOIN が正しく保持され、`no such column` などのエラーが出にくくなります。"
+    },
+    {
+      "number": 61124,
+      "title": "Leave unreferenced joins out of the query for limited ids {#pr-61124}",
+      "url": "https://github.com/rails/rails/pull/61124",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)\n- `eager_load` を使ったコレクション関連 + `limit` のクエリで、最初に ID を取得するサブクエリから不要な `JOIN` と `DISTINCT` を外し、特定の条件下でクエリを大幅に軽量化する最適化が入りました。\n- 外部結合のみ・並び替えと条件が基準テーブルのカラムに限定されている場合に適用され、PostgreSQL / MySQL で 3〜10 倍程度の速度改善が確認されています。"
+    },
+    {
+      "number": 61125,
+      "title": "Load `author_addresses` in `AssociationScopeLimitQualifiedNameTest` {#pr-61125}",
+      "url": "https://github.com/rails/rails/pull/61125",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nPostgreSQL 18 から「fixtures 挿入後に外部キー制約が再度有効化される」挙動により、`AssociationScopeLimitQualifiedNameTest` が `authors` の fixture を読み込む際に、参照先の `author_addresses` が未ロードだと外部キー制約違反で落ちる問題が発生していました。  \nこの PR は、そのテストで `author_addresses` も明示的にロードするように修正し、外部キー制約違反を解消しています。"
+    },
+    {
+      "number": 61120,
+      "title": "Restore `lock_version` when `increment!` is rolled back {#pr-61120}",
+      "url": "https://github.com/rails/rails/pull/61120",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`increment!` を楽観ロック付きモデルで使ったとき、トランザクション/セーブポイントのロールバック後に `lock_version` が元に戻らず、以降の保存で `ActiveRecord::StaleObjectError` が誤って発生していた問題を修正する PR です。ロールバック時に `increment!` 実行前の `lock_version` をモデルオブジェクト側にも正しく復元するようになりました。"
+    },
+    {
+      "number": 61119,
+      "title": "Bump Postgres client to 19 in devcontainer {#pr-61119}",
+      "url": "https://github.com/rails/rails/pull/61119",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "cjjoel",
+      "authorUrl": "https://github.com/cjjoel",
+      "summary": "1. 概要 (1-2文で)  \n開発用 devcontainer 内で使用している PostgreSQL クライアントのバージョンを 18 から 19 に更新し、サーバー側（`postgres:latest` = 19）とのバージョン不整合で発生していたテストエラーを解消する PR です。Rails 本体の機能変更ではなく、開発環境設定 (.devcontainer) のメンテナンスになります。"
+    },
+    {
+      "number": 61118,
+      "title": "[8-1-stable] Use bcrypt from GitHub to run tests on Ruby master built with RUBY_DEBUG {#pr-61118}",
+      "url": "https://github.com/rails/rails/pull/61118",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nRails 8-1-stable ブランチのテストが、RUBY_DEBUG 付き Ruby master 環境で bcrypt 3.1.22 に起因して失敗していた問題に対し、Gemfile を修正して GitHub 上の bcrypt master ブランチを使うようにした PR です。bcrypt 側の修正（bcrypt-ruby/bcrypt-ruby#306）はまだ gem としてリリースされていないため、その修正版を直接参照する一時対応になります。"
+    },
+    {
+      "number": 61076,
+      "title": "Apply limit to records when eager loading orders by a has_many {#pr-61076}",
+      "url": "https://github.com/rails/rails/pull/61076",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "victor-studios",
+      "authorUrl": "https://github.com/victor-studios",
+      "summary": "1. 概要 (1-2文で)  \n`has_many` を eager load し、その関連のカラムで `order` しつつ `limit` を指定したときに、レコード数が不足したり誤った結果になる問題 (#44776, #33239) を修正する PR です。PostgreSQL / MySQL で `limit` が “行数（JOIN 行）” を数えてしまっていた挙動を、”親レコード数” ベースで正しく数えるようにクエリ生成を変更しています。"
+    },
+    {
+      "number": 61115,
+      "title": "[8-1-stable] Fix `LazyRouteSetTest` loading another app's `config/application.rb` {#pr-61115}",
+      "url": "https://github.com/rails/rails/pull/61115",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nRails 8-1-stableブランチに対して、`LazyRouteSetTest` が別アプリケーションの `config/application.rb` を誤って読み込んでしまう問題を修正した PR #61113 をバックポートしたものです。あわせて、コンフリクト解消のために Bootsnap のバージョンが main ブランチと同じ 1.27.1 に更新されています。"
+    },
+    {
+      "number": 61117,
+      "title": "[8-1-stable] Fix `AdapterThreadSafetyTest#test_#active?_is_synchronized` for SQLite {#pr-61117}",
+      "url": "https://github.com/rails/rails/pull/61117",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nRails 8.1-stable ブランチにおいて、`AdapterThreadSafetyTest#test_#active?_is_synchronized` が SQLite で失敗していた問題を、main ブランチ (#61116) の修正をバックポートして解消する PR です。SQLite アダプタの `active?` の実装と、その振る舞いを検証するテストが同期・スレッドセーフな形になるよう調整されています。"
+    },
+    {
+      "number": 61116,
+      "title": "Fix `AdapterThreadSafetyTest#test_#active?_is_synchronized` for SQLite {#pr-61116}",
+      "url": "https://github.com/rails/rails/pull/61116",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nSQLite3 アダプタの `disconnect!` 実装を見直し、コネクションのロックを保持したまま生のコネクションをクローズするように変更することで、`AdapterThreadSafetyTest#test_#active?_is_synchronized` が特定タイミングで失敗する問題を修正した PR です。あわせて、ロックが正しく保持されていることを確認するテストが追加されています。"
+    },
+    {
+      "number": 61114,
+      "title": "Update why `EncryptableRecordRactorTest` disables GC {#pr-61114}",
+      "url": "https://github.com/rails/rails/pull/61114",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`EncryptableRecordRactorTest` 内で GC（ガーベジコレクタ）を無効化している理由のコメントが、現状の挙動に即した内容へと更新されました。mysql2 の接続喪失回避ではなく、Ruby 4.1 以降での fork 時のメモリ使用量増大を回避するために GC.disable が必要である、という説明に差し替えています。"
+    },
+    {
+      "number": 61113,
+      "title": "Fix `LazyRouteSetTest` loading another app's `config/application.rb` {#pr-61113}",
+      "url": "https://github.com/rails/rails/pull/61113",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nRails の `LazyRouteSetTest` などで、生成アプリ同士が Bootsnap のコンパイルキャッシュを誤共有することで別アプリの `config/application.rb` をロードしてしまい、`require \"plugin\"` が失敗する不具合を修正する PR です。テスト用に生成する各アプリごとに Bootsnap のアプリケーションルートを分離しつつ、Bootsnap 自体も 1.27.1 に更新しています。"
+    },
+    {
+      "number": 61109,
+      "title": "Read one record in between when a `has_one` link orders them {#pr-61109}",
+      "url": "https://github.com/rails/rails/pull/61109",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "chaadow",
+      "authorUrl": "https://github.com/chaadow",
+      "summary": "1. 概要 (1-2文で)  \n`has_one` に `limits_per_record: true` と `order` が付いていて、それが `through` 経由の関連のリンクとして使われる場合に、プリロード時も「オーナーごと1件だけ」中間テーブルを読むように最適化した変更です。あわせて、その中間の `has_one` 関連をオーナー側にもキャッシュ（left load）するように挙動が揃えられました。"
+    },
+    {
+      "number": 61105,
+      "title": "Use the default timeout in RedisCacheStore tests {#pr-61105}",
+      "url": "https://github.com/rails/rails/pull/61105",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \nRedisCacheStore のテストで明示的に指定していた非常に短い接続タイムアウト (`timeout: 0.1`) をやめ、`redis-client` のデフォルトタイムアウト(約1秒)を使うように変更した PR です。これにより、CI 環境で断続的に発生していた `RedisClient::CannotConnectError` を抑止し、テストの安定性を向上させています。"
+    },
+    {
+      "number": 61111,
+      "title": "Don't connect to return an unused connection of a gone Ractor {#pr-61111}",
+      "url": "https://github.com/rails/rails/pull/61111",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n他の Ractor で借りられたまま未使用で残った DB 接続をプールに戻す際、「わざわざ DB に接続し直してから reset! する」挙動をやめて、DB に触らずに破棄するように変更した PR です。これにより無駄な接続確立を避けつつ、未使用トランザクションのクリーンアップは維持されます。"
+    },
+    {
+      "number": 61112,
+      "title": "Name a `limits_per_record` subquery without the schema of its table {#pr-61112}",
+      "url": "https://github.com/rails/rails/pull/61112",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`limits_per_record` を使った関連のサブクエリで、テーブル名にスキーマ付き名（例: `public.posts`）を使うと、生成される SQL のサブクエリ別名が不正になり PostgreSQL / MySQL でエラーになる問題を修正した PRです。スキーマ付きテーブル名を扱う際に、サブクエリのエイリアス命名と、そのエイリアスを使った JOIN / preload の読み出しロジックが改善されています。"
+    },
+    {
+      "number": 61110,
+      "title": "Wait for Ractor connections to be returned in the leak check {#pr-61110}",
+      "url": "https://github.com/rails/rails/pull/61110",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、Active Record のテストで行っている「コネクションリーク検知」が、Ractor 間で非同期に返却されるコネクションを「リーク」と誤判定してしまう問題を修正するものです。テスト終了前に、バックグラウンドでコネクションをプールに戻すスレッドの処理完了を待ってからリークチェックするように変更しています。"
+    },
+    {
+      "number": 61106,
+      "title": "Leave a global optimizer hint out of a `limits_per_record` subquery {#pr-61106}",
+      "url": "https://github.com/rails/rails/pull/61106",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`limits_per_record: true` な関連で生成される「各レコードごとのサブクエリ」に、トップレベル専用の optimizer hint（例: `MAX_EXECUTION_TIME`）が紛れ込まないように制御する変更です。MySQL の仕様に合わせて、テーブル単位のヒントだけをサブクエリ側に残し、グローバルなヒントは外側のクエリ側にだけ付くようになります。"
+    },
+    {
+      "number": 61107,
+      "title": "Fix the Ractor connection proxy on Ruby 4.1 {#pr-61107}",
+      "url": "https://github.com/rails/rails/pull/61107",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nRuby 4.1 環境で Active Record の Ractor 用コネクションプロキシが例外を出してスレッドが死に、コネクションが返却されない不具合を修正した PR です。`Ractor#monitor` の挙動変更（戻り値がシンボルから配列になった）に追随し、監視スレッド側の判定ロジックを修正しています。"
+    },
+    {
+      "number": 61056,
+      "title": "Serve each caller of the Ractor connection proxy on its own thread {#pr-61056}",
+      "url": "https://github.com/rails/rails/pull/61056",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nRails の Ractor 対応において、すべての Ractor からの DB 操作が「メイン Ractor 上の単一スレッド」に詰め込まれていたために、接続プールの枯渇や行ロック待ちで簡単にデッドロック／タイムアウトに陥る問題がありました。今回の変更では「呼び出し元スレッドごとにメイン Ractor 側で専用スレッドを割り当てる」方式に変えることで、Ractor 間のクエリを真に並列実行できるようにし、接続返却やロック待ちの挙動を改善しています。"
+    },
+    {
+      "number": 61059,
+      "title": "Keep discarded mysql2 clients from being freed in a forked child {#pr-61059}",
+      "url": "https://github.com/rails/rails/pull/61059",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nmacOSなどkqueueを使う環境で、`fork` 後の子プロセスが MySQL の新規接続を失ってしまう問題を、mysql2 クライアントオブジェクトを「破棄せず保持する」ことで回避する修正です。これにより、子プロセス側で GC が走った際に誤って新しいコネクションのソケットが閉じられる状況を防ぎます。"
+    },
+    {
+      "number": 61103,
+      "title": "Match a picked record by its whole composite key {#pr-61103}",
+      "url": "https://github.com/rails/rails/pull/61103",
+      "mergedAt": "2026-12-28T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`limits_per_record` や `has_one` を含む関連で、主キー／外部キーが複合キー（composite key）の場合に JOIN が正しく絞り込めていなかった問題を修正し、クエリ戦略（preload / eager_load / joins）間で一貫して、選択されたレコードだけが関連として取得されるようにした PR です。単一カラム前提だったマッチ処理を「複合キーのタプル比較」に拡張しています。"
+    },
     {
       "number": 61091,
       "title": "Let the source of a chain pick its records for each record in between {#pr-61091}",
@@ -118,339 +451,6 @@
       "author": "rails-bot",
       "authorUrl": "https://github.com/rails-bot",
       "summary": "1. 概要 (1-2文で)  \nRails 8.1 の stable ブランチに対して未リリースの暗号化関連バックポート (#60299 / #60295) を取り消し、直前リリースと同じ暗号化挙動に戻す PR です。これにより、継承関係にあるモデル同士で暗号化属性を扱う際のクエリ挙動が、8.1 の最新リリースと同一に保たれるようになりました。"
-    },
-    {
-      "number": 61082,
-      "title": "Let a link stop a chain at the records its `limit` picks {#pr-61082}",
-      "url": "https://github.com/rails/rails/pull/61082",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)\nRails の `has_many :through` チェーンにおいて、中間の関連スコープに書いた `limit` を「各オーナーごと」に正しく適用できるようにした変更です。`limits_per_record: true` を指定したリンク(関連)に限り、そのリンクが選んだ中間レコードだけを後続の関連チェーンが辿るようになり、`preload` / `eager_load` でも一貫して動作します。"
-    },
-    {
-      "number": 61085,
-      "title": "Backport #60636 to 8-0-stable {#pr-61085}",
-      "url": "https://github.com/rails/rails/pull/61085",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nActive Storage のジョブ (`PreviewImageJob` と `TransformJob`) について、存在しないファイルに対して実行された場合に `ActiveStorage::FileNotFoundError` を捨てる（discard）ようにし、8-0-stable にバックポートした PR です。これにより、ファイル削除や欠損があっても不要なリトライやエラーでジョブキューが詰まらないようになります。"
-    },
-    {
-      "number": 61083,
-      "title": "Backport #59885 to 8-1-stable {#pr-61083}",
-      "url": "https://github.com/rails/rails/pull/61083",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系ブランチに対して、#59885 の修正をバックポートした PR です。アイドル接続の切断時にアダプタ側で例外が起きても、接続プールのリーパー(Reaper)が止まらずにフラッシュ処理を継続するようになります。"
-    },
-    {
-      "number": 61084,
-      "title": "Backport #60636 to 8-1-stable {#pr-61084}",
-      "url": "https://github.com/rails/rails/pull/61084",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、Active Storage のバックグラウンドジョブでファイルが見つからない場合にエラーで落ちないようにする本流PR(#60636)を Rails 8.1 系ブランチにバックポートしたものです。`PreviewImageJob` と `TransformJob` が `ActiveStorage::FileNotFoundError` を捨てるようになり、ファイル欠如時のリトライループやエラーを防ぎます。"
-    },
-    {
-      "number": 61081,
-      "title": "Deprecate streaming from the same broadcasting twice in a channel {#pr-61081}",
-      "url": "https://github.com/rails/rails/pull/61081",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nAction Cable のチャンネル内で、同じブロードキャスト元に対して `stream_from` / `stream_for` を 2 回以上呼び出すことが非推奨になりました。Rails 8.3 からはこれをエラー扱いに引き上げる予定で、現時点では警告を出しつつ動作は維持されます。"
-    },
-    {
-      "number": 61080,
-      "title": "Remove dead checks from generator hook lookup {#pr-61080}",
-      "url": "https://github.com/rails/rails/pull/61080",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails のジェネレータでフック（hook）を解決する際に行っていた不要な条件チェックを削除し、コードを簡潔にした PR です。挙動は変えずに、「どうせ通らない（=デッド）な条件分岐」を取り除いています。"
-    },
-    {
-      "number": 61065,
-      "title": "Backport #59828 to 8-0-stable {#pr-61065}",
-      "url": "https://github.com/rails/rails/pull/61065",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.0 系の「association routes を持たない」`has_many :through` + `disable_joins` 周りに、ポリモーフィック関連を正しく解決できない不具合があり、それを #59828 の内容を 8-0-stable 向けにバックポートした PRです。ポリモーフィック型カラムを持つ関連で、`as:` オプション等を使った場合のスコープ生成が 8.0 でも正しく動くように修正されています。"
-    },
-    {
-      "number": 60854,
-      "title": "Keep Bootsnap's cache in the devcontainer {#pr-60854}",
-      "url": "https://github.com/rails/rails/pull/60854",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "namespaceMarcello",
-      "authorUrl": "https://github.com/namespaceMarcello",
-      "summary": "1. 概要 (1–2文で)\nRails の `--devcontainer` オプションで生成される開発コンテナにおいて、Bootsnap のキャッシュ (`tmp/cache`) をホスト共有ディレクトリではなく Docker ボリューム上に置くように変更し、特に Windows + Docker Desktop 環境でのアプリケーション起動時間を大幅に短縮する PRです。Bootsnap 使用時に自動でボリュームをマウントし、パーミッションやキャッシュクリア動作も壊さない形で調整されています。"
-    },
-    {
-      "number": 61073,
-      "title": "Backport #61042 to 8-1-stable {#pr-61073}",
-      "url": "https://github.com/rails/rails/pull/61073",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系に対して、MySQL まわりのスキーマ生成時に「制約名」を正しくクオートできておらず発生していたリグレッション（退行バグ）を修正する PR のバックポートです。あわせて、SQLite 8.1 アダプタが外部キー名を扱わないことに起因するテスト失敗を回避し、Active Record の CHANGELOG を更新しています。"
-    },
-    {
-      "number": 61077,
-      "title": "Bump Ruby version to 4.1.0 in devcontainer {#pr-61077}",
-      "url": "https://github.com/rails/rails/pull/61077",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1–2文で)  \nRails の開発用コンテナ（devcontainer）で使用する Ruby のバージョンが 4.1.0 に更新されました。これにより、VS Code Dev Containers / GitHub Codespaces などで立ち上がる Rails 開発環境が Ruby 4.1.0 ベースになります。"
-    },
-    {
-      "number": 61075,
-      "title": "Run `EncryptableRecordRactorTest` without copying the heap of the parent {#pr-61075}",
-      "url": "https://github.com/rails/rails/pull/61075",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \n`EncryptableRecordRactorTest` がフォークプロセス内で `GC.start` を呼ぶことで、Ruby 4.1 以降の挙動変更と組み合わさって親プロセスのヒープコピーが大量発生し、メモリ不足で nightly build が落ちていた問題を回避するための修正です。`GC.start` 呼び出しを削除し、代わりに `GC.disable` を利用する前提のテスト構成に合わせて、ヒープコピーを引き起こさない形でテストが動くようにしています。"
-    },
-    {
-      "number": 61064,
-      "title": "Backport #59828 to 8-1-stable {#pr-61064}",
-      "url": "https://github.com/rails/rails/pull/61064",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1系に対して、本家PR #59828 をバックポートし、「disable_joins な has_many :through + ポリモーフィック関連」での関連レコード解決が誤る問題を修正するPRです。ポリモーフィック関連の type カラムを使った絞り込みロジックを 8.1 の実装に合わせて調整し、新しい回帰テストを追加しています。"
-    },
-    {
-      "number": 61074,
-      "title": "Backport #60651 to 8-0-stable {#pr-61074}",
-      "url": "https://github.com/rails/rails/pull/61074",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.0 系 (8-0-stable) に対して、本流 PR #60651 の「expires_now が private な Cache-Control を上書きしてしまう問題」の修正をバックポートした PR です。`Cache-Control: private` をデフォルトにしているアプリで `expires_now` を呼んだ際に、`no-cache` だけでなく `private, no-cache` が送られるようになります。"
-    },
-    {
-      "number": 61072,
-      "title": "Fix three signatures that don't match the code {#pr-61072}",
-      "url": "https://github.com/rails/rails/pull/61072",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、実際の挙動と型シグネチャ(RBS / Sorbet的なインターフェース定義)が食い違っていた3箇所を修正し、`ActiveRecord::Base.filter_attributes` などの戻り値・引数の型定義を実装に合わせて整合させたものです。併せて `filter_attributes` のランタイム挙動も「必ず Array を返す」ように安全側に修正されています。"
-    },
-    {
-      "number": 61071,
-      "title": "Backport #61062 to 8-1-stable {#pr-61071}",
-      "url": "https://github.com/rails/rails/pull/61071",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系ブランチ（8-1-stable）の GitHub Actions ワークフロー `.github/workflows/rails-new-docker.yml` に、Ruby コンテナイメージ選択ロジックの改良（#61062 のバックポート）が導入されました。これにより、Ruby の slim イメージの取得に失敗しにくくなり、`rails-new-docker` ワークフローの安定性が向上します。"
-    },
-    {
-      "number": 61070,
-      "title": "Require `active_support` first in the core extensions guide {#pr-61070}",
-      "url": "https://github.com/rails/rails/pull/61070",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \nRailsガイド「Active Support Core Extensions」のサンプルコードにおいて、`active_support` を先に `require` しないと実行時にエラーになる問題があり、その説明とコード例を修正したPRです。ドキュメントのみの変更で、実装コードには手が入っていません。"
-    },
-    {
-      "number": 61069,
-      "title": "Require `active_support` in `rails/railtie` {#pr-61069}",
-      "url": "https://github.com/rails/rails/pull/61069",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`rails/railtie` を単体で `require` した場合に `ActiveSupport::DescendantsTracker::WeakSet` の定数が未定義になる問題を、`rails/railtie` 側で `active_support` を明示的に読み込むようにすることで解消した PR です。あわせて、一時的なワークアラウンドとして `descendants_tracker` に追加されていた `active_support/weak_set` の直接 `require` を削除しています。"
-    },
-    {
-      "number": 61066,
-      "title": "Let a `has_one` link stop a chain at the record it reads {#pr-61066}",
-      "url": "https://github.com/rails/rails/pull/61066",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`has_one` を経由した `has_many :through` の読み方が修正され、eager_load / includes などでロードした場合でも、「owner が持つ全レコード」ではなく「`has_one` が実際に選んだ 1 レコード」だけを起点に関連先が読み込まれるようになりました。これにより `has_one` 経由の関連の挙動が `preload` / `eager_load` / 単体ロードで統一され、期待どおりの結果になるようになります。"
-    },
-    {
-      "number": 61061,
-      "title": "Require what `ActiveSupport::ClassAttribute.update` depends on {#pr-61061}",
-      "url": "https://github.com/rails/rails/pull/61061",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`ActiveSupport::ClassAttribute.update` が内部で `Class#descendants` を呼んでいるにもかかわらず、その定義元や依存クラスが読み込まれていなかったため、単体実行時にテストが落ちる問題を解消する PR です。`descendants_tracker` とそれが依存する `WeakSet` を明示的に `require` することで、`active_support/core_ext/class/attribute` を単独で読み込んでもエラーにならないようにしています。"
-    },
-    {
-      "number": 61063,
-      "title": "Read one record for each owner where a `has_one` scope orders them {#pr-61063}",
-      "url": "https://github.com/rails/rails/pull/61063",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`has_one` で scope に `order` だけを書いている関連を preload する際、今までは各 owner ごとの全レコードを DB から読み込んで Ruby 側で「先頭1件」に絞っていましたが、PR #61063 により DB クエリ自体が「各 owner につき1件だけ」を返すよう最適化されました。これにより無駄な読み込みが減り、パフォーマンスが大幅に改善されます。"
-    },
-    {
-      "number": 61060,
-      "title": "Wait for `ractor/dispatch` to load in `ActiveSupport::Ractors.on_main` {#pr-61060}",
-      "url": "https://github.com/rails/rails/pull/61060",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`ActiveSupport::Ractors.on_main` が複数 Ractor からほぼ同時に初回呼び出しされた場合に、`Ractor::Dispatch.main` 未定義の状態を踏んで稀に `NoMethodError` が発生していた問題を修正した PR です。`require` の条件判定を「定数があるか」から「必要なメソッドが定義されているか」に変更し、かつパフォーマンス劣化を避けつつ安全にロードを待つようにしています。"
-    },
-    {
-      "number": 61062,
-      "title": "Fall back to `ruby:slim` in the rails-new-docker job {#pr-61062}",
-      "url": "https://github.com/rails/rails/pull/61062",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \nRuby 4.1.0 のリリース以降、CI の `rails-new-docker` ジョブが対応する Docker イメージ不在で落ちていた問題に対し、最終的に `ruby:slim` イメージへフォールバックできるようにした PR です。Rails の Docker 用テンプレート生成ジョブを、Ruby 新シリーズ初回リリース時でも継続して動かせるようにするためのワークアラウンドです。"
-    },
-    {
-      "number": 61058,
-      "title": "Let a `has_one` scope's `order` pick the record per owner {#pr-61058}",
-      "url": "https://github.com/rails/rails/pull/61058",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`has_one` にスコープで `order` を指定した場合、`eager_load`（JOIN を使った読み込み）でも「各親レコードごとに order に基づいて 1 件だけ」確実に取得されるようにした PRです。これにより、DBごと（SQLite / PostgreSQL など）の内部実装の違いで、どのレコードが関連として選ばれるかがブレないようになります。"
-    },
-    {
-      "number": 60879,
-      "title": "Use `bigint` for generated references to `bigserial` primary keys {#pr-60879}",
-      "url": "https://github.com/rails/rails/pull/60879",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1–2文で)  \nこのPRは、PostgreSQLで `primary_key_type: :bigserial` を使った場合に、自動生成される外部キー( references / belongs_to )のカラム型を `bigserial` ではなく `bigint` に変更するものです。これにより、NOT NULL な外部キーがシーケンスによって勝手に補われてしまう誤動作を防ぎます。"
-    },
-    {
-      "number": 61055,
-      "title": "Fix `preload` to read past a record in between for a `limits_per_record` chain {#pr-61055}",
-      "url": "https://github.com/rails/rails/pull/61055",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`has_one` など「間に1件だけ読む関連」を含む through 連鎖に対して `limits_per_record: true` を付けて `preload` した場合に、所有者(Authorなど)ごとのレコードが正しく取得・紐付けされない不具合を修正したPRです。PostgreSQL などで `LATERAL` サブクエリ／ウィンドウ関数を使うケースで、owners がレコードをまったく取れなかったり、間のテーブル側で行番号が振られてしまう問題を解消しています。"
-    },
-    {
-      "number": 61053,
-      "title": "Allow a `has_one` to apply its scope's `limit` per record {#pr-61053}",
-      "url": "https://github.com/rails/rails/pull/61053",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`has_one` 関連に対しても `limits_per_record: true` オプションを使えるようにし、スコープ内の `limit` / `offset` を「各親レコードごと」に適用できるようにした PR です。これにより、`has_one` + `preload` / `eager_load` でスコープに `limit` / `offset` を含めた場合でも、期待どおりに「各親の n 番目の関連レコード」を取得できるようになります。"
-    },
-    {
-      "number": 61054,
-      "title": "Save associated records on non-main Ractors {#pr-61054}",
-      "url": "https://github.com/rails/rails/pull/61054",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、メイン Ractor 以外で ActiveRecord のレコードを保存・削除する際に、関連（association）オプションに起因して `Ractor::IsolationError` が発生していた問題を修正し、Ractor モードでも安全に関連付きレコードを保存・削除できるようにしたものです。`belongs_to` の `dependent:`, `default:`, `counter_cache:` + `touch:`, および association callbacks や `accepts_nested_attributes_for` のオプションが Ractor で共有可能（shareable）になるよう実装が見直されています。"
-    },
-    {
-      "number": 60877,
-      "title": "Include in-memory records in has_many through on new owners {#pr-60877}",
-      "url": "https://github.com/rails/rails/pull/60877",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "Bindles",
-      "authorUrl": "https://github.com/Bindles",
-      "summary": "1. 概要 (1-2文で)  \n`has_many :through` を持つ「まだ保存していないレコード(new record)」に対して、中間テーブル経由でメモリ上に build した関連オブジェクトが `has_many :through` から見えず、常に空配列になる不具合を修正した PR です。新規オーナー对象に対しても、中間の `through` 関連をたどってメモリ上のレコードを `has_many :through` の結果に正しく含めるようにしています。"
-    },
-    {
-      "number": 61052,
-      "title": "Recompile the callback sequences when freezing a `CallbackChain` {#pr-61052}",
-      "url": "https://github.com/rails/rails/pull/61052",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`ActiveSupport::Callbacks` の `CallbackChain` を freeze した際に、既に一度コンパイル済みだった「コールバック実行用シーケンス」も再コンパイルされるようにし、Ractor 共有可能性（shareability）まわりのエラーを解消する変更です。  \nこれにより、Ractor モードを有効化する前に一度でもコールバックを実行していたクラスを `freeze` しても、`Ractor::IsolationError` が発生しにくくなります。"
-    },
-    {
-      "number": 61050,
-      "title": "Trim the `limits_per_record` documentation to what a reader can act on {#pr-61050}",
-      "url": "https://github.com/rails/rails/pull/61050",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`limits_per_record` オプションのガイドと `has_many` の RDoc から、内部実装寄りの説明を削り、開発者が「何ができて / できなくて / いつ効かないか」をすぐ把握できるようにドキュメントを整理した PR です。機能自体の変更はなく、挙動の整理と制約条件の明文化が中心です。"
-    },
-    {
-      "number": 61049,
-      "title": "Fix loading associations on non-main Ractors {#pr-61049}",
-      "url": "https://github.com/rails/rails/pull/61049",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、メイン Ractor 以外で ActiveRecord の関連（association）をクエリ・ロードした際に `Ractor::IsolationError` が発生していた問題を修正し、読み取り専用の関連ロードが Ractor セーフになるようにしたものです。主に `AssociationScope` や関連リフレクションの共有可能化（shareable 化）と、その副作用として発生していた freeze 周りのバグ修正が含まれます。"
-    },
-    {
-      "number": 60242,
-      "title": "Don't return a stale original for `encrypts ignore_case: true` {#pr-60242}",
-      "url": "https://github.com/rails/rails/pull/60242",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "tbsvttr",
-      "authorUrl": "https://github.com/tbsvttr",
-      "summary": "1. 概要 (1-2文で)  \n`encrypts ..., ignore_case: true` を使った暗号化カラムに対して、DBを直接書き換える系メソッド実行後に、リーダーが古い値（もしくは nil）を返してしまう不具合を修正するPRです。暗号化属性のリーダーが「元の大文字小文字付きコピー」を返す条件を見直し、実際に保存されている値と不整合が起きないようにしています。"
-    },
-    {
-      "number": 61048,
-      "title": "Define attribute methods from non-main Ractors {#pr-61048}",
-      "url": "https://github.com/rails/rails/pull/61048",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \nこのPRは、RailsのマルチRactor環境で、まだ一度も使われていないモデルをメインRactor以外から初回インスタンス化しようとすると `Ractor::IsolationError` が起きていた問題を修正します。属性メソッドの定義を「メインRactorで安全に行う」ようにし、どのRactorからでも問題なくモデルを生成できるようにしています。"
-    },
-    {
-      "number": 61046,
-      "title": "Support models with encrypted attributes on non-main Ractors {#pr-61046}",
-      "url": "https://github.com/rails/rails/pull/61046",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`encrypts` を使ったモデル（暗号化属性付きモデル）が、main Ractor 以外でも安全にクエリ・利用できるようにする変更です。暗号化属性の型定義や関連情報を「Ractor 共有可能（shareable）」な形に再設計し、Ruby 4.0 以降での `Ractor::IsolationError` を解消しています。"
-    },
-    {
-      "number": 61047,
-      "title": "Apply a `limits_per_record` limit to a `distinct` or a grouped scope {#pr-61047}",
-      "url": "https://github.com/rails/rails/pull/61047",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`has_many ... limits_per_record: true` を `distinct` や `GROUP BY` を含むスコープにも正しく適用できるようにし、各オーナー（親レコード）ごとの件数制限がウィンドウ関数＋`GROUP BY` で正しく動作するようにした変更です。これにより、`distinct` な関連スコープに `limit` を書いても「全体に対する limit」ではなく「各親レコードごとの limit」として期待通り振る舞うケースが増えます。"
-    },
-    {
-      "number": 61039,
-      "title": "Avoid `SELECT DISTINCT table.*` subquery for ordered `distinct.count` queries {#pr-61039}",
-      "url": "https://github.com/rails/rails/pull/61039",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kehra",
-      "authorUrl": "https://github.com/kehra",
-      "summary": "1. 概要 (1-2文で)  \n`distinct.count` を order 付きで呼んだときに、これまで発行されていた「`SELECT DISTINCT table.*` を使うサブクエリ」構造を避け、可能な場合は主キーだけで `COUNT(DISTINCT ...)` するようにして、パフォーマンスを大幅に改善する変更です。ページネーションなどで典型的な `joins + distinct + order + count` パターンが特に高速化されます。"
-    },
-    {
-      "number": 61044,
-      "title": "Apply a `limits_per_record` limit through a chain without `LATERAL` {#pr-61044}",
-      "url": "https://github.com/rails/rails/pull/61044",
-      "mergedAt": "2026-12-26T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`has_many :through` に対して `limits_per_record: true` を指定したときのクエリ生成方法が改善され、`LATERAL` サブクエリを使わなくても「オーナーごとの上限件数」が正しく適用されるようになりました。これにより SQLite3 や MariaDB でも `limits_per_record` が動作し、`preload` / `eager_load` 双方で安定して使えるようになります。"
     }
   ]
 }
