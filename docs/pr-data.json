@@ -1,7 +1,151 @@
 {
-  "lastUpdated": "2026-12-29T00:20:22.423Z",
+  "lastUpdated": "2026-12-30T00:12:46.309Z",
   "totalCount": 50,
   "items": [
+    {
+      "number": 61163,
+      "title": "Fix typos in Active Support Core Extensions guide {#pr-61163}",
+      "url": "https://github.com/rails/rails/pull/61163",
+      "mergedAt": "2026-12-29T00:00:00.000Z",
+      "author": "neumayr",
+      "authorUrl": "https://github.com/neumayr",
+      "summary": "1. 概要 (1-2文で)  \nActive Support Core Extensions ガイド中の軽微なタイプミスを修正する、ドキュメント専用の PR です。Rails 本体の挙動や API には一切影響しません。\n\n2. 変更内容の詳細  \n- 対象ファイル: `guides/source/active_support_core_extensions.md` のみ  \n- 具体的な修正点:\n  - 「The guide …」の箇所に含まれていた余分なスペースを削除  \n  - 「the *breath* of methods」のように書かれていた部分を、意味として正しい「the *breadth* of methods」に修正  \n\nここでの \"breadth\" は「幅広さ・多様さ」という意味で、Active Support が Ruby に追加するメソッド群の「広い範囲」を表現するために用いられています。英単語としては \"breath\"（呼吸）とは別物であり、その意味上の誤りを修正しています。\n\nコード例や API 仕様の変更はなく、テキスト表現のみの微修正です。\n\n3. 影響範囲・注意点  \n- 影響範囲:\n  - Rails ガイド（Active Support Core Extensions ガイド）の英語ドキュメントのみ。\n  - ランタイム挙動、テスト、既存アプリケーションのコードには一切影響なし。\n- 注意点:\n  - ドキュメントの表現がわずかに正確になっただけなので、特にバージョンアップ時の互換性対策やコード修正は不要です。\n  - ドキュメントを翻訳している場合、\"breath\"→\"breadth\" の修正を追従しておくと訳の整合性が取りやすくなります。\n\n4. 参考情報 (あれば)  \n- このタイプミスは、以前のガイド更新 PR [#58670](https://github.com/rails/rails/pull/58670) で新たに混入したものを修正したものです。  \n- PR 自身の説明にもある通り:\n  - “Breath” = 吸ったり吐いたりする「息」  \n  - “Breadth” = 「幅」「（対象の）広がり・多様さ」  \n であり、「Rails が追加するメソッド群の広さ」を表す文脈では \"breadth\" が正しい用語です。"
+    },
+    {
+      "number": 61160,
+      "title": "Annotate and strictly test html_safe? {#pr-61160}",
+      "url": "https://github.com/rails/rails/pull/61160",
+      "mergedAt": "2026-12-29T00:00:00.000Z",
+      "author": "fxn",
+      "authorUrl": "https://github.com/fxn",
+      "summary": "1. 概要 (1-2文で)  \n`html_safe?` メソッドまわりの型アノテーション（RBS / Sorbet 的なもの）を最後まできちんと付け切り、それに合わせてテストも「厳密な期待値」に更新した PR です。結果として、Rails 内部で「文字列が HTML セーフかどうか」の判定仕様が明確化され、安全性チェックのテストがより厳格になっています。"
+    },
+    {
+      "number": 61159,
+      "title": "Annotate published methods of the connection adapters {#pr-61159}",
+      "url": "https://github.com/rails/rails/pull/61159",
+      "mergedAt": "2026-12-29T00:00:00.000Z",
+      "author": "fxn",
+      "authorUrl": "https://github.com/fxn",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、ActiveRecord の各種コネクションアダプタ（抽象アダプタ＋各DBアダプタ）の「公開APIとして使われるメソッド」に対して YARD 形式の型注釈（`sig` 的なコメント）を追加し、テスト側もそれに合わせて整理したものです。新機能や挙動変更はほぼなく、ドキュメント性・型情報の明確化・リーダビリティ向上が主目的です。"
+    },
+    {
+      "number": 61157,
+      "title": "Annotate string, name, and path methods with one argument {#pr-61157}",
+      "url": "https://github.com/rails/rails/pull/61157",
+      "mergedAt": "2026-12-29T00:00:00.000Z",
+      "author": "fxn",
+      "authorUrl": "https://github.com/fxn",
+      "summary": "1. 概要 (1-2文で)  \nRails 全体の「文字列・名前・パス系メソッド」のうち、**引数を1つだけ取るメソッドに型風アノテーション**を追加した PRです。特に `html_escape` / `html_escape_once` については、**整数など `to_s` できる値も公式サポートする意図を明文化し、テストも追加**しています。"
+    },
+    {
+      "number": 61152,
+      "title": "Read the conditions of a link's scope from its own joins {#pr-61152}",
+      "url": "https://github.com/rails/rails/pull/61152",
+      "mergedAt": "2026-12-29T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`has_many :through` の読み込み時に、経由元の関連スコープ内で指定した条件が誤ったテーブルに適用されてしまう不具合を修正する PR です。`joins` / `eager_load` と同様に、スコープが自分自身で定義した `joins` に基づいて正しいテーブル(or エイリアス)へ条件が付くように AssociationScope の生成ロジックが改善されています。"
+    },
+    {
+      "number": 61142,
+      "title": "Ignore blank phrases in `highlight` {#pr-61142}",
+      "url": "https://github.com/rails/rails/pull/61142",
+      "mergedAt": "2026-12-29T00:00:00.000Z",
+      "author": "MIbtehajNasar",
+      "authorUrl": "https://github.com/MIbtehajNasar",
+      "summary": "1. 概要 (1-2文で)  \nRails の `ActionView::Helpers::TextHelper#highlight` において、「空文字列の検索語を配列で渡したとき」に全文が細切れでハイライトされてしまうバグを修正し、空文字列はパターン生成前に無視するようにした PR です。これにより、フォーム由来の空入力などが `highlight` に混ざっても意図しないハイライトが発生しなくなります。"
+    },
+    {
+      "number": 61150,
+      "title": "Read the conditions on a `through` table from its alias {#pr-61150}",
+      "url": "https://github.com/rails/rails/pull/61150",
+      "mergedAt": "2026-12-29T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`has_many :through` にスコープで `through` テーブルへの条件がある場合、`eager_load` と同時に同じテーブルを `joins` していると誤ったレコードが読み込まれる不具合を修正した PR です。`through` テーブルが別名で JOIN されている場合でも、そのエイリアスを正しく使って条件を適用するようになりました。"
+    },
+    {
+      "number": 61122,
+      "title": "Keep the AUTOINCREMENT sequence when a SQLite table is altered {#pr-61122}",
+      "url": "https://github.com/rails/rails/pull/61122",
+      "mergedAt": "2026-12-29T00:00:00.000Z",
+      "author": "victor-studios",
+      "authorUrl": "https://github.com/victor-studios",
+      "summary": "1. 概要 (1-2文で)  \nこのPRは、SQLiteでテーブルを「コピーして作り直す」タイプのALTER（`change_column_null`, `remove_column`, `add_foreign_key` など）を行う際に、`AUTOINCREMENT` の**シーケンス値（次に使われるID）まで正しく引き継ぐ**ようにする修正です。これにより、マイグレーション後に**削除済みIDが再利用されてしまう問題**を防ぎます。"
+    },
+    {
+      "number": 61148,
+      "title": "Read a link's scope by the names of the associations that it joins {#pr-61148}",
+      "url": "https://github.com/rails/rails/pull/61148",
+      "mergedAt": "2026-12-29T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`has_many :through` で「中間側の関連スコープが、自身の `joins` した関連名で条件を指定している」場合に発生していた `PG::UndefinedTable` エラーを解消するため、関連スコープの `references` 情報を正しく引き継いで JOIN 句のエイリアスが期待どおり付くようにした変更です。結果として、`has_many :through` ＋ スコープ付き中間テーブルの組み合わせでも、安定してクエリが生成されるようになります。"
+    },
+    {
+      "number": 61149,
+      "title": "Remove `@_touch_attr_names` {#pr-61149}",
+      "url": "https://github.com/rails/rails/pull/61149",
+      "mergedAt": "2026-12-29T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`_touch_row` 周りで使われていたインスタンス変数 `@_touch_attr_names` を廃止し、楽観的ロック用のカラム追加処理を、引数として渡された属性名配列に対して直接行うように整理した PR です。これにより、touch 時にロックカラムをインクリメントするかどうかの判定ロジックが一箇所に集約され、コードが簡潔かつ一貫したものになっています。"
+    },
+    {
+      "number": 57557,
+      "title": "Fix nested touch_later parent touches leaking to next transaction {#pr-57557}",
+      "url": "https://github.com/rails/rails/pull/57557",
+      "mergedAt": "2026-12-29T00:00:00.000Z",
+      "author": "Cr1stal",
+      "authorUrl": "https://github.com/Cr1stal",
+      "summary": "1. 概要 (1-2文で)  \nネストした関連で `touch: true` と `touch_later` を併用した際に、親レコードへの遅延 touch が次のトランザクションに持ち越されてしまい、手動で設定したタイムスタンプが上書きされるバグを修正するPRです。`touch_later` の処理中は、Rails標準の関連経由の自動 touch 伝播を抑止することで、「無限に続く deferred touch」の連鎖を止めています。"
+    },
+    {
+      "number": 61147,
+      "title": "Read the conditions of a scope from the tables its joins take under an alias {#pr-61147}",
+      "url": "https://github.com/rails/rails/pull/61147",
+      "mergedAt": "2026-12-29T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nRails の Active Record で、スコープ内の `joins` が別名付きテーブルを使う場合に、さらにそのスコープ経由で `joins` / `left_joins` / `eager_load` するとテーブル名解決が壊れてエラーや誤ったフィルタがかかっていた問題を修正する PR です。`AliasTracker` と `WhereClause` を拡張し、「どのテーブル別名に紐づく条件か」を正しく追跡してクエリを組み立てるようになりました。"
+    },
+    {
+      "number": 60431,
+      "title": "Discard deferred association touches on rollback {#pr-60431}",
+      "url": "https://github.com/rails/rails/pull/60431",
+      "mergedAt": "2026-12-29T00:00:00.000Z",
+      "author": "ozamasa",
+      "authorUrl": "https://github.com/ozamasa",
+      "summary": "1. 概要 (1–2文で)\n- `belongs_to ..., touch: true` でスケジュールされた「親レコードの遅延 touch」が、トランザクションのロールバック後にもメモリ上に残ってしまい、次回の `save` で誤って実行されてしまうバグを修正する PR です。  \n- 各「遅延 touch」をどのトランザクション状態で登録したかと紐付け、ロールバックされたトランザクション由来の touch を破棄するようにしています。"
+    },
+    {
+      "number": 61146,
+      "title": "Don't shadow an application's `Deletion` model inside models {#pr-61146}",
+      "url": "https://github.com/rails/rails/pull/61146",
+      "mergedAt": "2026-12-29T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \nRails 7.2 で追加予定だった `ActiveRecord::Transactions::Deletion`（および `Locking::Optimistic::LockHistory`）が、アプリケーション側の同名モデルを定数探索で“潰して”しまう問題を解消するため、`ActiveRecord::Deletion` / `ActiveRecord::LockHistory` に移動した PR です。  \nこれにより、アプリケーション内で `Deletion` や `LockHistory` という ActiveRecord モデルを安全に定義・利用できるようになります。"
+    },
+    {
+      "number": 61145,
+      "title": "Reuse the outer joins of a scope for the source of a `through` association {#pr-61145}",
+      "url": "https://github.com/rails/rails/pull/61145",
+      "mergedAt": "2026-12-29T00:00:00.000Z",
+      "author": "kamipo",
+      "authorUrl": "https://github.com/kamipo",
+      "summary": "1. 概要 (1-2文で)  \n`has_many :through` の「source 側にスコープで outer join（left_joins / includes / eager_load）をかけている」場合でも、その join を再利用して正しく SQL を組み立てるようにし、今まで発生していた `PG::UndefinedTable` などのエラーを解消する変更です。従来は `joins` だけが正しく動いていましたが、この PR によって `left_joins` や eager loading でも同様の挙動になるよう改善されています。"
+    },
+    {
+      "number": 61139,
+      "title": "Install the same PostgreSQL client with tools/devcontainer {#pr-61139}",
+      "url": "https://github.com/rails/rails/pull/61139",
+      "mergedAt": "2026-12-29T00:00:00.000Z",
+      "author": "yahonda",
+      "authorUrl": "https://github.com/yahonda",
+      "summary": "1. 概要 (1-2文で)  \ndevcontainer (`tools/devcontainer up`) で立ち上げた環境でも、`devcontainer.json` で指定している PostgreSQL クライアントのバージョン（現在は 19）を使うように統一する修正です。これにより、クライアントとサーバのバージョン不整合で `pg_dump` が失敗していたテストが通るようになります。"
+    },
     {
       "number": 61121,
       "title": "Use PostgreSQL 19 for both server and client in devcontainers {#pr-61121}",
@@ -307,150 +451,6 @@
       "author": "kamipo",
       "authorUrl": "https://github.com/kamipo",
       "summary": "1. 概要 (1-2文で)  \nRuby 4.1 環境で Active Record の Ractor 用コネクションプロキシが例外を出してスレッドが死に、コネクションが返却されない不具合を修正した PR です。`Ractor#monitor` の挙動変更（戻り値がシンボルから配列になった）に追随し、監視スレッド側の判定ロジックを修正しています。"
-    },
-    {
-      "number": 61056,
-      "title": "Serve each caller of the Ractor connection proxy on its own thread {#pr-61056}",
-      "url": "https://github.com/rails/rails/pull/61056",
-      "mergedAt": "2026-12-28T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \nRails の Ractor 対応において、すべての Ractor からの DB 操作が「メイン Ractor 上の単一スレッド」に詰め込まれていたために、接続プールの枯渇や行ロック待ちで簡単にデッドロック／タイムアウトに陥る問題がありました。今回の変更では「呼び出し元スレッドごとにメイン Ractor 側で専用スレッドを割り当てる」方式に変えることで、Ractor 間のクエリを真に並列実行できるようにし、接続返却やロック待ちの挙動を改善しています。"
-    },
-    {
-      "number": 61059,
-      "title": "Keep discarded mysql2 clients from being freed in a forked child {#pr-61059}",
-      "url": "https://github.com/rails/rails/pull/61059",
-      "mergedAt": "2026-12-28T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \nmacOSなどkqueueを使う環境で、`fork` 後の子プロセスが MySQL の新規接続を失ってしまう問題を、mysql2 クライアントオブジェクトを「破棄せず保持する」ことで回避する修正です。これにより、子プロセス側で GC が走った際に誤って新しいコネクションのソケットが閉じられる状況を防ぎます。"
-    },
-    {
-      "number": 61103,
-      "title": "Match a picked record by its whole composite key {#pr-61103}",
-      "url": "https://github.com/rails/rails/pull/61103",
-      "mergedAt": "2026-12-28T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`limits_per_record` や `has_one` を含む関連で、主キー／外部キーが複合キー（composite key）の場合に JOIN が正しく絞り込めていなかった問題を修正し、クエリ戦略（preload / eager_load / joins）間で一貫して、選択されたレコードだけが関連として取得されるようにした PR です。単一カラム前提だったマッチ処理を「複合キーのタプル比較」に拡張しています。"
-    },
-    {
-      "number": 61091,
-      "title": "Let the source of a chain pick its records for each record in between {#pr-61091}",
-      "url": "https://github.com/rails/rails/pull/61091",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1-2文で)  \n`has_many :through` チェーンにおいて、「中間の関連（throughで渡されるレコード）ごとに source 側の `limit` を適用する」挙動が正式にサポートされ、`preload` / `eager_load` / 通常のリーダメソッドで一貫して動作するように修正されました。これにより、`limits_per_record: true` を付けた `has_many` を `through` でつないだ場合でも、各中間レコードにつき N 件だけを正しく取得できます。"
-    },
-    {
-      "number": 61101,
-      "title": "Keep the order a `LATERAL` subquery reads in {#pr-61101}",
-      "url": "https://github.com/rails/rails/pull/61101",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1–2文で)  \n`LATERAL` サブクエリを使った関連ロード（特に `eager_load`）で、関連側スコープの `order` が結果の並び順に反映されない問題を修正し、`preload` や「非 LATERAL 環境」と同等に安定した順序でレコードを取得できるようにしたPRです。  \n同時に、`ROW_NUMBER()` による番号付けの扱いを整理し、`DISTINCT` や `count` などの集計系クエリでのグルーピングエラーを避けるようにしています。"
-    },
-    {
-      "number": 61095,
-      "title": "Keep one row when eager loading a has_one with an offset {#pr-61095}",
-      "url": "https://github.com/rails/rails/pull/61095",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "Hashim1999164",
-      "authorUrl": "https://github.com/Hashim1999164",
-      "summary": "1. 概要 (1-2文で)  \n`has_one` アソシエーションに `offset` を指定して eager load (`eager_load`) した際、誤ったレコードが紐づく可能性があったバグを修正する PR です。`has_one` かつ `limits_per_record` 有効・`offset` 指定・`limit` 未指定の場合に、サブクエリへ `LIMIT 1` を適切に付与するように変更されています。"
-    },
-    {
-      "number": 61100,
-      "title": "Backport #60853 to 8-1-stable {#pr-61100}",
-      "url": "https://github.com/rails/rails/pull/61100",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 系に対して、複合主キー + eager loading + limit/offset 周りのバグ修正 (#60853) をバックポートした PR です。複合主キー使用時に `limit` / `offset` が各カラムを独立にマッチさせてしまう問題を修正し、キーのタプル（組）として扱うように変更しています。"
-    },
-    {
-      "number": 61094,
-      "title": "Freeze SecureRandom alphabet constants for Ractors {#pr-61094}",
-      "url": "https://github.com/rails/rails/pull/61094",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "kehra",
-      "authorUrl": "https://github.com/kehra",
-      "summary": "1. 概要 (1-2文で)  \nSecureRandomのBase58/Base36/Base32用アルファベット定数を「Ractorで共有可能」なオブジェクトにするため、配列と要素文字列をfreezeしたPRです。これにより、非メインRactorから `SecureRandom.base58/base36/base32` を呼び出しても `Ractor::IsolationError` が発生しなくなります。"
-    },
-    {
-      "number": 61092,
-      "title": "Skip two Ractor tests that fail on Ruby 4.1 {#pr-61092}",
-      "url": "https://github.com/rails/rails/pull/61092",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \nRuby 4.1 で失敗する 2つの Ractor 関連テストを、Rails CI でスキップするようにした PRです。通常の `skip` では CI 上で失敗扱いになるため、Buildkite 向けに `force_skip` を使っている点がポイントです。"
-    },
-    {
-      "number": 61079,
-      "title": "Don't mutate the result of Integer#to_s in SchemaDumper#formatted_version {#pr-61079}",
-      "url": "https://github.com/rails/rails/pull/61079",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "femto",
-      "authorUrl": "https://github.com/femto",
-      "summary": "1. 概要 (1-2文で)  \n`SchemaDumper#formatted_version` で `Integer#to_s` の返り値を直接ミューテートしていた箇所を修正し、`Integer#to_s` が凍結文字列を返す環境（ZRuby など）でも `rails db:migrate` / `db/schema.rb` のダンプが動作するようにした PR です。  \nCRuby では挙動・パフォーマンスともにほぼ変化なく、将来的な `Integer#to_s` の凍結にも備える修正です。"
-    },
-    {
-      "number": 61090,
-      "title": "Backport #60827 to 8-1-stable {#pr-61090}",
-      "url": "https://github.com/rails/rails/pull/61090",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1–2文で)  \nRails 8.1系の `ActiveRecord::Coders::YAMLColumn`（YAML シリアライザ）に対して、YAML のロード／ダンプ周りの不具合修正をバックポートした PR です。Psych 5.1 以降を前提に、ネストした `HashWithIndifferentAccess` や permitted なサブクラス（Strong Parameters 由来など）を正しく扱えるようにしつつ、既存の挙動との後方互換性も維持しています。"
-    },
-    {
-      "number": 61078,
-      "title": "Use bcrypt from GitHub to run tests on Ruby master built with RUBY_DEBUG {#pr-61078}",
-      "url": "https://github.com/rails/rails/pull/61078",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "yahonda",
-      "authorUrl": "https://github.com/yahonda",
-      "summary": "1. 概要 (1-2文で)  \nRails のテストが Ruby 本体の `RUBY_DEBUG` ビルド環境で `free(): invalid pointer` により異常終了する問題を回避するため、bcrypt を Rubygems のリリース版ではなく GitHub 上の修正版ブランチから取得するように Gemfile を変更した PRです。bcrypt 側の修正が正式リリースされたら元に戻せる一時的なワークアラウンドです。"
-    },
-    {
-      "number": 60956,
-      "title": "Keep a serialized Hash as it is in a `store_accessor` {#pr-60956}",
-      "url": "https://github.com/rails/rails/pull/60956",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "kamipo",
-      "authorUrl": "https://github.com/kamipo",
-      "summary": "1. 概要 (1–2文で)\nRails の `serialize` と `store_accessor` の組み合わせで、シリアライズされた Hash を「元のキー形式のまま」「非破壊的に」扱うように整理した PRです。これにより、アクセサ経由の読み書きで Hash のキー形式が書き換わってしまう問題と、JSON/YAML シリアライズ時の例外発生パターンが修正される一方、8.1→8.2 で Hash のキーアクセス挙動に互換性破壊が発生します。"
-    },
-    {
-      "number": 61086,
-      "title": "Backport #59513 to 8-1-stable {#pr-61086}",
-      "url": "https://github.com/rails/rails/pull/61086",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1系（8-1-stable）に対して、Active Storage のストリーミング機能が受け付ける `disposition` を `attachment` と `inline` のみに制限し、それ以外が渡された場合は `inline` にフォールバックする変更をバックポートした PR です。`send_blob_stream` / `send_blob_byte_range_data` の挙動を、リダイレクト経由や Disk service URL の挙動と揃えるものです。"
-    },
-    {
-      "number": 61088,
-      "title": "Revert the #60295 backport on 8-0-stable {#pr-61088}",
-      "url": "https://github.com/rails/rails/pull/61088",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.0系の stable ブランチに対して未リリースのバックポート(#60300 / #60295)を取り消し、前回リリース時点の暗号化属性の挙動に戻す PR です。これにより、親クラスとサブクラスで暗号化属性を定義している場合のクエリ挙動が、前回リリースと同じ動作に復元されます。"
-    },
-    {
-      "number": 61087,
-      "title": "Revert the #60295 backport on 8-1-stable {#pr-61087}",
-      "url": "https://github.com/rails/rails/pull/61087",
-      "mergedAt": "2026-12-27T00:00:00.000Z",
-      "author": "rails-bot",
-      "authorUrl": "https://github.com/rails-bot",
-      "summary": "1. 概要 (1-2文で)  \nRails 8.1 の stable ブランチに対して未リリースの暗号化関連バックポート (#60299 / #60295) を取り消し、直前リリースと同じ暗号化挙動に戻す PR です。これにより、継承関係にあるモデル同士で暗号化属性を扱う際のクエリ挙動が、8.1 の最新リリースと同一に保たれるようになりました。"
     }
   ]
 }
